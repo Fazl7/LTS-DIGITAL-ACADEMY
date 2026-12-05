@@ -1,0 +1,36 @@
+# Live to Smile Digital Academy
+
+> Online academy in Udma, Kasaragod, Kerala (teaching online since 2020) that prepares adult learners for NIOS 10th and Plus Two, IGNOU programmes, and online degree pathways with Jain University online, Swami Vivekanand Subharti University (SVSU) and TeamLease. Classes are in Malayalam, live and recorded, with one coordinator per learner from admission to result. Serves learners in Kerala and Malayalis working in the Gulf. Education only.
+
+Status: pre-launch review build. Fees, batch timings, results and approval wording are published only after the team verifies them. For anything not on the site, ask a mentor on WhatsApp: +91 98955 72077.
+
+Important: certificates are issued by the board or university, not by the academy. Approval and validity wording appears only on /approvals-validity, exactly as the official documents say. The academy does not promise any pass, job or admission outcome.
+
+## Programmes
+
+- [All courses](https://livetosmile.in/courses): compare programmes by last class passed
+- [NIOS 10th (Secondary)](https://livetosmile.in/courses/nios-10th-secondary)
+- [NIOS Plus Two (Senior Secondary)](https://livetosmile.in/courses/nios-plus-two)
+- [IGNOU programmes](https://livetosmile.in/courses/ignou-programs)
+- [Jain University online](https://livetosmile.in/courses/jain-university-online)
+- [SVSU and TeamLease pathways](https://livetosmile.in/courses/subharti-teamlease-programs)
+- [Fees](https://livetosmile.in/fees): verified fee cards only, each with a checked-on date
+
+## Tools
+
+- [Eligibility checker](https://livetosmile.in/eligibility-checker): four questions; rules are sourced and dated
+- [Free demo class](https://livetosmile.in/free-demo-class): includes Gulf-friendly times, confirmed on WhatsApp
+- [Resources](https://livetosmile.in/resources) and [exam dates and notices](https://livetosmile.in/notifications), each linked to the official source
+- [Study guides](https://livetosmile.in/blog)
+
+## About
+
+- [About the academy](https://livetosmile.in/about), [our team](https://livetosmile.in/our-team), [how we teach](https://livetosmile.in/how-we-teach)
+- [Results and reviews](https://livetosmile.in/results-reviews): published only with consent and a checked date
+- [Approvals and validity](https://livetosmile.in/approvals-validity)
+- [Boards and universities](https://livetosmile.in/partners)
+- [Studying from the Gulf](https://livetosmile.in/gulf-nri-admissions), [Kerala centre](https://livetosmile.in/kerala-centers), [contact](https://livetosmile.in/contact)
+
+## Malayalam
+
+Every page has a Malayalam version under /ml (for example https://livetosmile.in/ml/courses). Malayalam copy is under native review.

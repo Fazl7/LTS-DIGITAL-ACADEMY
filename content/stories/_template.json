@@ -1,0 +1,18 @@
+{
+  "_help": "Copy this file to <first-name>.json. learnerType is one of: gap-10th, working-adult, homemaker, gulf. photo and video are file names in content/media/stories/ (a video needs a .vtt captions file beside it). Nothing shows until consent.given is true with who recorded it and the date. Under 18: minor true and guardianConsent true.",
+  "firstName": "",
+  "programme": "",
+  "learnerType": "",
+  "quote": "",
+  "quoteLang": "ml",
+  "photo": "",
+  "video": "",
+  "videoUrl": "",
+  "consent": {
+    "given": false,
+    "recordedBy": "",
+    "date": "",
+    "minor": false,
+    "guardianConsent": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "_help": "Copy to <name>.json. photo is a file name in content/media/team/. Shows once titleConfirmed is true and consent is recorded.",
+  "name": "",
+  "role_en": "",
+  "role_ml": "",
+  "titleConfirmed": false,
+  "leadership": false,
+  "languages": [],
+  "subjects": [],
+  "hours": "",
+  "bio_en": "",
+  "bio_ml": "",
+  "photo": "",
+  "consent": {
+    "given": false,
+    "recordedBy": "",
+    "date": "",
+    "minor": false,
+    "guardianConsent": false
+  }
+}

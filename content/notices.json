@@ -1,0 +1,13 @@
+{
+  "_help": "Exam dates and alerts from official pages only. date is the exam or deadline date (optional).",
+  "items": [
+    {
+      "title_en": "",
+      "title_ml": "",
+      "board": "",
+      "officialUrl": "",
+      "date": "",
+      "checkedOn": ""
+    }
+  ]
+}

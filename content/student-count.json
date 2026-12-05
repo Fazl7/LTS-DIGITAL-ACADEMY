@@ -1,0 +1,9 @@
+{
+  "_help": "The learner count shown on Home, About and programme pages. Shown only when every field is filled and permissionToPublish is true. Never round up.",
+  "count": 5000,
+  "graduates": 3000,
+  "startYear": 2020,
+  "asOf": "2026-12-05",
+  "checkedBy": "Academy owner (training-files/FILE 1.docx, G03)",
+  "permissionToPublish": true
+}

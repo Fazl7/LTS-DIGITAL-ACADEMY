@@ -1,0 +1,18 @@
+{
+  "_help": "From the live site (\"Dr. Mohasin A\", MSc Psychology 1st Year). Held back until written consent is recorded below (G04). Check programme and learnerType.",
+  "firstName": "Mohasin",
+  "programme": "other",
+  "learnerType": "",
+  "quote": "I wanted to know more about psychology ever since I learned that it deals with understanding common people rather than their abnormalities. And doing MSc Psychology in LTS digital academy is a wonderful experience. It enhances our academic and personal skills in a truly professional manner.",
+  "quoteLang": "en",
+  "photo": "",
+  "video": "",
+  "videoUrl": "",
+  "consent": {
+    "given": false,
+    "recordedBy": "",
+    "date": "",
+    "minor": false,
+    "guardianConsent": false
+  }
+}

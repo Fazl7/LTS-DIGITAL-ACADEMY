@@ -1,0 +1,24 @@
+{
+  "_help": "Named in the spec. Needs a photo, short bio and consent.",
+  "name": "Abdul Rahman Erol",
+  "role_en": "Director",
+  "role_ml": "",
+  "titleConfirmed": false,
+  "leadership": true,
+  "languages": [
+    "Malayalam",
+    "English"
+  ],
+  "subjects": [],
+  "hours": "",
+  "bio_en": "",
+  "bio_ml": "",
+  "photo": "",
+  "consent": {
+    "given": false,
+    "recordedBy": "",
+    "date": "",
+    "minor": false,
+    "guardianConsent": false
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "_help": "Downloads. Put PDFs in content/media/resources/ and name them in file, or give an https url. kind is one of: tma-guide, previous-paper, template, brochure, guide. gated true asks for name and number once (brochure).",
+  "items": [
+    {
+      "title_en": "",
+      "title_ml": "",
+      "kind": "",
+      "file": "",
+      "url": "",
+      "gated": false,
+      "checkedOn": "",
+      "source": ""
+    }
+  ]
+}

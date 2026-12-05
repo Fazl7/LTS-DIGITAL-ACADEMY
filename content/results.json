@@ -1,0 +1,14 @@
+{
+  "_help": "Pass figures per batch and exam session. Each row needs a source and date. Never a bare percentage: the site shows 'passed of appeared'.",
+  "items": [
+    {
+      "programme": "",
+      "examSession": "",
+      "batch": "",
+      "appeared": null,
+      "passed": null,
+      "asOf": "",
+      "source": ""
+    }
+  ]
+}

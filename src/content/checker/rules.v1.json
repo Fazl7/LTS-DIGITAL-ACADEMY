@@ -1,0 +1,494 @@
+{
+  "version": "1.0.0-draft",
+  "status": "draft",
+  "lastChecked": "2026-12-05",
+  "reviewNote": "Agent-checked against the sources below on 2026-12-05. Sources disagree on some details (marked). A mentor must verify every rule and flip status to 'verified' before launch.",
+  "facts": {
+    "niosSecondaryMinAge": {
+      "value": 14,
+      "text": "NIOS Secondary: minimum age 14. Class VIII pass, or a self-certificate that you can follow the secondary course.",
+      "sources": [
+        "https://sdmis.nios.ac.in/home/faqs",
+        "https://rcjaipur.nios.ac.in/faqs.html"
+      ],
+      "conflict": "Age cut-off date differs between sources (31 July / 31 January).",
+      "textMl": "NIOS സെക്കൻഡറി: കുറഞ്ഞ പ്രായം 14. 8-ാം ക്ലാസ് ജയം, അല്ലെങ്കിൽ സെക്കൻഡറി കോഴ്സ് പഠിക്കാൻ കഴിയും എന്ന സ്വയം സാക്ഷ്യപത്രം."
+    },
+    "niosSeniorSecondaryMinAge": {
+      "value": 15,
+      "text": "NIOS Senior Secondary: minimum age 15 and a Class 10 pass from a recognised board.",
+      "sources": [
+        "https://rcdehradun.nios.ac.in/faqs.html"
+      ],
+      "textMl": "NIOS സീനിയർ സെക്കൻഡറി: കുറഞ്ഞ പ്രായം 15, അംഗീകൃത ബോർഡിൽ നിന്ന് 10-ാം ക്ലാസ് ജയം."
+    },
+    "niosTocMaxSubjects": {
+      "value": 2,
+      "text": "NIOS Transfer of Credit (TOC): up to 2 subjects you already passed at another recognised board can be carried over.",
+      "sources": [
+        "https://nios.ac.in/student-information-section/admission-procedure.aspx",
+        "https://www.nios.ac.in/media/documents/sss/TOC%20-%202014%20(13-11-2014).pdf"
+      ],
+      "textMl": "NIOS ട്രാൻസ്ഫർ ഓഫ് ക്രെഡിറ്റ് (TOC): മറ്റൊരു അംഗീകൃത ബോർഡിൽ നേരത്തെ ജയിച്ച 2 വിഷയങ്ങൾ വരെ മാറ്റിയെടുക്കാം."
+    },
+    "niosTocWindowYears": {
+      "value": 5,
+      "text": "TOC applies to subjects passed in roughly the last 5 years.",
+      "sources": [
+        "https://www.nios.ac.in/media/documents/sss/TOC%20-%202014%20(13-11-2014).pdf"
+      ],
+      "conflict": "Former NIOS learners re-admitting may carry up to 4 subjects over a longer window; sources differ.",
+      "textMl": "ഏകദേശം കഴിഞ്ഞ 5 വർഷത്തിനുള്ളിൽ ജയിച്ച വിഷയങ്ങൾക്കാണ് TOC ബാധകം."
+    },
+    "keralaSslcSayMaxSubjects": {
+      "value": 3,
+      "text": "Kerala SSLC SAY exam: open to students who did not clear 1 to 3 subjects in that year's SSLC exam.",
+      "sources": [
+        "https://news.careers360.com/kerala-sslc-say-2025-exam-from-may-28-eligibility-criteria-hall-ticket-date-sheet-sslcexam-kerala-gov-in"
+      ],
+      "conflict": "Secondary source only. Confirm on sslcexam.kerala.gov.in before verifying.",
+      "textMl": "കേരള SSLC SAY പരീക്ഷ: ആ വർഷത്തെ SSLC പരീക്ഷയിൽ 1 മുതൽ 3 വരെ വിഷയങ്ങൾ ജയിക്കാത്തവർക്ക്."
+    },
+    "keralaPlusTwoSay": {
+      "value": null,
+      "text": "Kerala Plus Two has a SAY/improvement exam after the March results. Subject limits vary by year; the school will confirm.",
+      "sources": [
+        "https://www.onmanorama.com/kerala/top-news/2026/05/26/kerala-plus-two-say-exam-date-check-improvement-exams-and-revaluation-proces.html"
+      ],
+      "conflict": "Subject limit not confirmed from an official source.",
+      "textMl": "മാർച്ചിലെ ഫലത്തിനു ശേഷം കേരള പ്ലസ് ടുവിന് SAY/ഇംപ്രൂവ്മെന്റ് പരീക്ഷയുണ്ട്. വിഷയങ്ങളുടെ പരിധി ഓരോ വർഷവും മാറാം; സ്കൂൾ സ്ഥിരീകരിക്കും."
+    }
+  },
+  "milestones": {
+    "admission": {
+      "en": "Admission",
+      "ml": "അഡ്മിഷൻ"
+    },
+    "toc": {
+      "en": "Carry over passed subjects (TOC)",
+      "ml": "ജയിച്ച വിഷയങ്ങൾ മാറ്റിയെടുക്കൽ (TOC)"
+    },
+    "first-class": {
+      "en": "First live class",
+      "ml": "ആദ്യ ലൈവ് ക്ലാസ്"
+    },
+    "first-assignment": {
+      "en": "First assignment",
+      "ml": "ആദ്യ അസൈൻമെന്റ്"
+    },
+    "exam-week": {
+      "en": "Exam week",
+      "ml": "പരീക്ഷാ ആഴ്ച"
+    },
+    "result": {
+      "en": "Result",
+      "ml": "റിസൾട്ട്"
+    },
+    "next-step": {
+      "en": "Next step",
+      "ml": "അടുത്ത ചുവട്"
+    },
+    "say-apply": {
+      "en": "Apply through your school",
+      "ml": "സ്കൂൾ വഴി അപേക്ഷിക്കാം"
+    },
+    "say-exam": {
+      "en": "SAY exam",
+      "ml": "SAY പരീക്ഷ"
+    },
+    "talk-to-mentor": {
+      "en": "Talk it through with a mentor",
+      "ml": "മെന്ററുമായി സംസാരിക്കാം"
+    }
+  },
+  "routes": {
+    "nios-secondary": {
+      "name": {
+        "en": "NIOS Secondary (10th)",
+        "ml": "NIOS സെക്കൻഡറി (10-ാം ക്ലാസ്)"
+      },
+      "offeredByAcademy": true,
+      "programSlug": "nios-10th-secondary",
+      "milestones": [
+        "admission",
+        "first-class",
+        "first-assignment",
+        "exam-week",
+        "result",
+        "next-step"
+      ]
+    },
+    "nios-secondary-toc": {
+      "name": {
+        "en": "NIOS Secondary (10th) with credit transfer",
+        "ml": "NIOS സെക്കൻഡറി (10-ാം ക്ലാസ്), ക്രെഡിറ്റ് ട്രാൻസ്ഫറോടെ"
+      },
+      "offeredByAcademy": true,
+      "programSlug": "nios-10th-secondary",
+      "milestones": [
+        "admission",
+        "toc",
+        "first-class",
+        "first-assignment",
+        "exam-week",
+        "result",
+        "next-step"
+      ]
+    },
+    "nios-senior-secondary": {
+      "name": {
+        "en": "NIOS Plus Two",
+        "ml": "NIOS പ്ലസ് ടു"
+      },
+      "offeredByAcademy": true,
+      "programSlug": "nios-plus-two",
+      "milestones": [
+        "admission",
+        "first-class",
+        "first-assignment",
+        "exam-week",
+        "result",
+        "next-step"
+      ]
+    },
+    "nios-senior-secondary-toc": {
+      "name": {
+        "en": "NIOS Plus Two with credit transfer",
+        "ml": "NIOS പ്ലസ് ടു, ക്രെഡിറ്റ് ട്രാൻസ്ഫറോടെ"
+      },
+      "offeredByAcademy": true,
+      "programSlug": "nios-plus-two",
+      "milestones": [
+        "admission",
+        "toc",
+        "first-class",
+        "first-assignment",
+        "exam-week",
+        "result",
+        "next-step"
+      ]
+    },
+    "kerala-sslc-say": {
+      "name": {
+        "en": "Kerala SSLC SAY exam",
+        "ml": "കേരള SSLC SAY പരീക്ഷ"
+      },
+      "offeredByAcademy": false,
+      "milestones": [
+        "say-apply",
+        "say-exam",
+        "result",
+        "next-step"
+      ]
+    },
+    "kerala-plus-two-say": {
+      "name": {
+        "en": "Kerala Plus Two SAY / improvement exam",
+        "ml": "കേരള പ്ലസ് ടു SAY / ഇംപ്രൂവ്മെന്റ് പരീക്ഷ"
+      },
+      "offeredByAcademy": false,
+      "milestones": [
+        "say-apply",
+        "say-exam",
+        "result",
+        "next-step"
+      ]
+    },
+    "ug-degree": {
+      "name": {
+        "en": "Undergraduate degree (IGNOU or a UGC-DEB online degree)",
+        "ml": "ബിരുദം (IGNOU അല്ലെങ്കിൽ UGC-DEB ഓൺലൈൻ ഡിഗ്രി)"
+      },
+      "offeredByAcademy": true,
+      "programSlug": "ignou-programs",
+      "milestones": [
+        "admission",
+        "first-class",
+        "first-assignment",
+        "exam-week",
+        "result",
+        "next-step"
+      ]
+    },
+    "pg-degree": {
+      "name": {
+        "en": "Postgraduate degree (IGNOU or online MBA/MA)",
+        "ml": "ബിരുദാനന്തര ബിരുദം (IGNOU അല്ലെങ്കിൽ ഓൺലൈൻ MBA/MA)"
+      },
+      "offeredByAcademy": true,
+      "programSlug": "ignou-programs",
+      "milestones": [
+        "admission",
+        "first-class",
+        "first-assignment",
+        "exam-week",
+        "result",
+        "next-step"
+      ]
+    },
+    "talk-first": {
+      "name": {
+        "en": "Let's talk it through first",
+        "ml": "ആദ്യം ഒന്ന് സംസാരിക്കാം"
+      },
+      "offeredByAcademy": true,
+      "milestones": [
+        "talk-to-mentor",
+        "admission",
+        "first-class",
+        "next-step"
+      ]
+    }
+  },
+  "reasons": {
+    "secondary-entry": {
+      "fact": "niosSecondaryMinAge",
+      "en": "NIOS 10th accepts a Class 8 pass. If you don't have that certificate, a self-declaration can work, as long as you are 14 or older.",
+      "ml": "8-ാം ക്ലാസ് ജയിച്ചവർക്ക് NIOS 10-ാം ക്ലാസിന് ചേരാം. സർട്ടിഫിക്കറ്റ് ഇല്ലെങ്കിൽ, 14 വയസ്സ് കഴിഞ്ഞവർക്ക് സ്വയം സാക്ഷ്യപ്പെടുത്തിയ പ്രസ്താവന മതിയാകും."
+    },
+    "senior-entry": {
+      "fact": "niosSeniorSecondaryMinAge",
+      "en": "With a 10th pass, you can start NIOS Plus Two (Science, Commerce or Humanities).",
+      "ml": "10-ാം ക്ലാസ് ജയിച്ചതുകൊണ്ട് NIOS പ്ലസ് ടു (സയൻസ്, കൊമേഴ്സ്, ഹ്യുമാനിറ്റീസ്) തുടങ്ങാം."
+    },
+    "toc-carry": {
+      "fact": "niosTocMaxSubjects",
+      "en": "Subjects you already passed are not wasted. NIOS can carry over up to 2 of them, so you study fewer subjects.",
+      "ml": "ജയിച്ച വിഷയങ്ങൾ പാഴാകില്ല. അവയിൽ 2 എണ്ണം വരെ NIOS-ലേക്ക് മാറ്റിയെടുക്കാം, പഠിക്കേണ്ട വിഷയങ്ങൾ കുറയും."
+    },
+    "toc-too-old": {
+      "fact": "niosTocWindowYears",
+      "en": "Credit transfer usually covers subjects passed in about the last 5 years, so you may need to take all subjects. That is fine, and a mentor will check your case.",
+      "ml": "ഏകദേശം 5 വർഷത്തിനുള്ളിൽ ജയിച്ച വിഷയങ്ങൾക്കാണ് സാധാരണ ക്രെഡിറ്റ് ട്രാൻസ്ഫർ. എല്ലാ വിഷയങ്ങളും എഴുതേണ്ടി വന്നേക്കാം. അതിൽ പ്രശ്നമില്ല, മെന്റർ പരിശോധിക്കും."
+    },
+    "say-cheaper": {
+      "fact": "keralaSslcSayMaxSubjects",
+      "en": "Honest note: if you wrote the Kerala SSLC this year and have 1 to 3 subjects left, the SAY exam through your school may be faster and cheaper than joining us.",
+      "ml": "സത്യസന്ധമായി പറയട്ടെ: ഈ വർഷം കേരള SSLC എഴുതി 1 മുതൽ 3 വരെ വിഷയങ്ങൾ മാത്രമാണ് ബാക്കിയെങ്കിൽ, സ്കൂൾ വഴിയുള്ള SAY പരീക്ഷ ഞങ്ങളോടൊപ്പം ചേരുന്നതിനേക്കാൾ വേഗത്തിലും ചെലവ് കുറഞ്ഞും ആകാം."
+    },
+    "say-plus-two": {
+      "fact": "keralaPlusTwoSay",
+      "en": "Honest note: if you wrote the Kerala Plus Two this year, ask your school about the SAY or improvement exam first. It may be the quickest way.",
+      "ml": "സത്യസന്ധമായി പറയട്ടെ: ഈ വർഷം കേരള പ്ലസ് ടു എഴുതിയെങ്കിൽ, ആദ്യം സ്കൂളിൽ SAY / ഇംപ്രൂവ്മെന്റ് പരീക്ഷയെക്കുറിച്ച് ചോദിക്കൂ. അതായിരിക്കാം ഏറ്റവും വേഗമുള്ള വഴി."
+    },
+    "ug-entry": {
+      "fact": null,
+      "en": "With Plus Two done, a degree is open to you. IGNOU and UGC-DEB approved online degrees let you study while you work.",
+      "ml": "പ്ലസ് ടു കഴിഞ്ഞതുകൊണ്ട് ഡിഗ്രി പഠിക്കാം. ജോലിയോടൊപ്പം IGNOU അല്ലെങ്കിൽ UGC-DEB അംഗീകൃത ഓൺലൈൻ ഡിഗ്രി ചെയ്യാം."
+    },
+    "pg-entry": {
+      "fact": null,
+      "en": "With a degree, postgraduate study (MA, MCom, MBA, MA Psychology) is open to you.",
+      "ml": "ഡിഗ്രി ഉള്ളതുകൊണ്ട് MA, MCom, MBA, MA സൈക്കോളജി പോലുള്ള ബിരുദാനന്തര പഠനം സാധ്യമാണ്."
+    },
+    "below-8": {
+      "fact": "niosSecondaryMinAge",
+      "en": "You can often start NIOS 10th with a self-declaration even without a Class 8 certificate, if you are 14 or older. A mentor will check what fits you.",
+      "ml": "8-ാം ക്ലാസ് സർട്ടിഫിക്കറ്റ് ഇല്ലെങ്കിലും, 14 വയസ്സ് കഴിഞ്ഞവർക്ക് സ്വയം സാക്ഷ്യപ്പെടുത്തി NIOS 10-ാം ക്ലാസ് തുടങ്ങാൻ പലപ്പോഴും കഴിയും. ഏതാണ് അനുയോജ്യമെന്ന് മെന്റർ പരിശോധിക്കും."
+    },
+    "unsure": {
+      "fact": null,
+      "en": "Not sure? That's common. A short chat with a mentor sorts it out, and there's no fee for asking.",
+      "ml": "ഉറപ്പില്ലേ? അത് സാധാരണമാണ്. മെന്ററുമായി ഒരു ചെറിയ സംസാരം മതി, ചോദിക്കുന്നതിന് ഫീസില്ല."
+    }
+  },
+  "cautions": {
+    "rules-change": {
+      "en": "Board rules change. A mentor will confirm this with you before anything is final.",
+      "ml": "ബോർഡ് നിയമങ്ങൾ മാറാറുണ്ട്. എല്ലാം ഉറപ്പിക്കും മുമ്പ് മെന്റർ ഇത് നിങ്ങളോടൊപ്പം പരിശോധിക്കും."
+    },
+    "recognition": {
+      "en": "For government jobs, check recognition wording on our Approvals page and with the employer.",
+      "ml": "സർക്കാർ ജോലിക്ക്, ഞങ്ങളുടെ അംഗീകാര പേജിലെ വിവരങ്ങളും ജോലിദാതാവിന്റെ നിബന്ധനകളും പരിശോധിക്കുക."
+    },
+    "gulf-attest": {
+      "en": "For Gulf jobs or visas, certificate attestation and equivalence rules differ by country. A mentor will check what applies to you.",
+      "ml": "ഗൾഫ് ജോലിക്കോ വിസയ്ക്കോ, സർട്ടിഫിക്കറ്റ് അറ്റസ്റ്റേഷനും തുല്യതാ നിയമങ്ങളും ഓരോ രാജ്യത്തും വ്യത്യസ്തമാണ്. നിങ്ങൾക്ക് ബാധകമായത് മെന്റർ പരിശോധിക്കും."
+    }
+  },
+  "decisions": [
+    {
+      "id": "unsure-class",
+      "when": {
+        "last": [
+          "unsure"
+        ]
+      },
+      "route": "talk-first",
+      "reasons": [
+        "unsure"
+      ]
+    },
+    {
+      "id": "below-8",
+      "when": {
+        "last": [
+          "below-8"
+        ]
+      },
+      "route": "nios-secondary",
+      "reasons": [
+        "below-8"
+      ]
+    },
+    {
+      "id": "class-8",
+      "when": {
+        "last": [
+          "8"
+        ]
+      },
+      "route": "nios-secondary",
+      "reasons": [
+        "secondary-entry"
+      ]
+    },
+    {
+      "id": "sslc-say",
+      "when": {
+        "last": [
+          "10-pending"
+        ],
+        "board": [
+          "kerala"
+        ],
+        "attempted": [
+          "this-year"
+        ],
+        "pending": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "route": "kerala-sslc-say",
+      "reasons": [
+        "say-cheaper"
+      ],
+      "alternatives": [
+        "nios-secondary-toc"
+      ]
+    },
+    {
+      "id": "10-toc",
+      "when": {
+        "last": [
+          "10-pending"
+        ],
+        "attempted": [
+          "this-year",
+          "within-5"
+        ]
+      },
+      "route": "nios-secondary-toc",
+      "reasons": [
+        "toc-carry"
+      ]
+    },
+    {
+      "id": "10-old",
+      "when": {
+        "last": [
+          "10-pending"
+        ]
+      },
+      "route": "nios-secondary",
+      "reasons": [
+        "toc-too-old"
+      ]
+    },
+    {
+      "id": "class-10",
+      "when": {
+        "last": [
+          "10"
+        ]
+      },
+      "route": "nios-senior-secondary",
+      "reasons": [
+        "senior-entry"
+      ]
+    },
+    {
+      "id": "plus-two-say",
+      "when": {
+        "last": [
+          "12-pending"
+        ],
+        "board": [
+          "kerala"
+        ],
+        "attempted": [
+          "this-year"
+        ]
+      },
+      "route": "kerala-plus-two-say",
+      "reasons": [
+        "say-plus-two"
+      ],
+      "alternatives": [
+        "nios-senior-secondary-toc"
+      ]
+    },
+    {
+      "id": "12-toc",
+      "when": {
+        "last": [
+          "12-pending"
+        ],
+        "attempted": [
+          "this-year",
+          "within-5"
+        ]
+      },
+      "route": "nios-senior-secondary-toc",
+      "reasons": [
+        "toc-carry"
+      ]
+    },
+    {
+      "id": "12-old",
+      "when": {
+        "last": [
+          "12-pending"
+        ]
+      },
+      "route": "nios-senior-secondary",
+      "reasons": [
+        "toc-too-old"
+      ]
+    },
+    {
+      "id": "class-12",
+      "when": {
+        "last": [
+          "12"
+        ]
+      },
+      "route": "ug-degree",
+      "reasons": [
+        "ug-entry"
+      ]
+    },
+    {
+      "id": "graduate",
+      "when": {
+        "last": [
+          "degree"
+        ]
+      },
+      "route": "pg-degree",
+      "reasons": [
+        "pg-entry"
+      ]
+    }
+  ],
+  "goalCautions": {
+    "govt-exam": [
+      "recognition"
+    ],
+    "gulf": [
+      "gulf-attest"
+    ]
+  }
+}

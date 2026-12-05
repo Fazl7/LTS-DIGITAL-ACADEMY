@@ -1,0 +1,405 @@
+{
+  "_help": "Class timings in India time. Source: FILE 1.docx (G02): five evening batches, 5 PM to 10 PM IST. DAYS ARE ASSUMED Mon-Sat: confirm. programme is one of: nios-10th-secondary, nios-plus-two, ignou-programs, jain-university-online, subharti-teamlease-programs.",
+  "items": [
+    {
+      "programme": "nios-10th-secondary",
+      "label_en": "Batch 1",
+      "label_ml": "ബാച്ച് 1",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "start": "17:00",
+      "end": "18:00",
+      "gulfFriendly": true
+    },
+    {
+      "programme": "nios-10th-secondary",
+      "label_en": "Batch 2",
+      "label_ml": "ബാച്ച് 2",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "start": "18:00",
+      "end": "19:00",
+      "gulfFriendly": true
+    },
+    {
+      "programme": "nios-10th-secondary",
+      "label_en": "Batch 3",
+      "label_ml": "ബാച്ച് 3",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "start": "19:00",
+      "end": "20:00",
+      "gulfFriendly": true
+    },
+    {
+      "programme": "nios-10th-secondary",
+      "label_en": "Batch 4",
+      "label_ml": "ബാച്ച് 4",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "start": "20:00",
+      "end": "21:00",
+      "gulfFriendly": true
+    },
+    {
+      "programme": "nios-10th-secondary",
+      "label_en": "Batch 5",
+      "label_ml": "ബാച്ച് 5",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "start": "21:00",
+      "end": "22:00",
+      "gulfFriendly": true
+    },
+    {
+      "programme": "nios-plus-two",
+      "label_en": "Batch 1",
+      "label_ml": "ബാച്ച് 1",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "start": "17:00",
+      "end": "18:00",
+      "gulfFriendly": true
+    },
+    {
+      "programme": "nios-plus-two",
+      "label_en": "Batch 2",
+      "label_ml": "ബാച്ച് 2",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "start": "18:00",
+      "end": "19:00",
+      "gulfFriendly": true
+    },
+    {
+      "programme": "nios-plus-two",
+      "label_en": "Batch 3",
+      "label_ml": "ബാച്ച് 3",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "start": "19:00",
+      "end": "20:00",
+      "gulfFriendly": true
+    },
+    {
+      "programme": "nios-plus-two",
+      "label_en": "Batch 4",
+      "label_ml": "ബാച്ച് 4",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "start": "20:00",
+      "end": "21:00",
+      "gulfFriendly": true
+    },
+    {
+      "programme": "nios-plus-two",
+      "label_en": "Batch 5",
+      "label_ml": "ബാച്ച് 5",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "start": "21:00",
+      "end": "22:00",
+      "gulfFriendly": true
+    },
+    {
+      "programme": "ignou-programs",
+      "label_en": "Batch 1",
+      "label_ml": "ബാച്ച് 1",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "start": "17:00",
+      "end": "18:00",
+      "gulfFriendly": true
+    },
+    {
+      "programme": "ignou-programs",
+      "label_en": "Batch 2",
+      "label_ml": "ബാച്ച് 2",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "start": "18:00",
+      "end": "19:00",
+      "gulfFriendly": true
+    },
+    {
+      "programme": "ignou-programs",
+      "label_en": "Batch 3",
+      "label_ml": "ബാച്ച് 3",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "start": "19:00",
+      "end": "20:00",
+      "gulfFriendly": true
+    },
+    {
+      "programme": "ignou-programs",
+      "label_en": "Batch 4",
+      "label_ml": "ബാച്ച് 4",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "start": "20:00",
+      "end": "21:00",
+      "gulfFriendly": true
+    },
+    {
+      "programme": "ignou-programs",
+      "label_en": "Batch 5",
+      "label_ml": "ബാച്ച് 5",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "start": "21:00",
+      "end": "22:00",
+      "gulfFriendly": true
+    },
+    {
+      "programme": "jain-university-online",
+      "label_en": "Batch 1",
+      "label_ml": "ബാച്ച് 1",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "start": "17:00",
+      "end": "18:00",
+      "gulfFriendly": true
+    },
+    {
+      "programme": "jain-university-online",
+      "label_en": "Batch 2",
+      "label_ml": "ബാച്ച് 2",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "start": "18:00",
+      "end": "19:00",
+      "gulfFriendly": true
+    },
+    {
+      "programme": "jain-university-online",
+      "label_en": "Batch 3",
+      "label_ml": "ബാച്ച് 3",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "start": "19:00",
+      "end": "20:00",
+      "gulfFriendly": true
+    },
+    {
+      "programme": "jain-university-online",
+      "label_en": "Batch 4",
+      "label_ml": "ബാച്ച് 4",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "start": "20:00",
+      "end": "21:00",
+      "gulfFriendly": true
+    },
+    {
+      "programme": "jain-university-online",
+      "label_en": "Batch 5",
+      "label_ml": "ബാച്ച് 5",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "start": "21:00",
+      "end": "22:00",
+      "gulfFriendly": true
+    },
+    {
+      "programme": "subharti-teamlease-programs",
+      "label_en": "Batch 1",
+      "label_ml": "ബാച്ച് 1",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "start": "17:00",
+      "end": "18:00",
+      "gulfFriendly": true
+    },
+    {
+      "programme": "subharti-teamlease-programs",
+      "label_en": "Batch 2",
+      "label_ml": "ബാച്ച് 2",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "start": "18:00",
+      "end": "19:00",
+      "gulfFriendly": true
+    },
+    {
+      "programme": "subharti-teamlease-programs",
+      "label_en": "Batch 3",
+      "label_ml": "ബാച്ച് 3",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "start": "19:00",
+      "end": "20:00",
+      "gulfFriendly": true
+    },
+    {
+      "programme": "subharti-teamlease-programs",
+      "label_en": "Batch 4",
+      "label_ml": "ബാച്ച് 4",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "start": "20:00",
+      "end": "21:00",
+      "gulfFriendly": true
+    },
+    {
+      "programme": "subharti-teamlease-programs",
+      "label_en": "Batch 5",
+      "label_ml": "ബാച്ച് 5",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "start": "21:00",
+      "end": "22:00",
+      "gulfFriendly": true
+    }
+  ]
+}

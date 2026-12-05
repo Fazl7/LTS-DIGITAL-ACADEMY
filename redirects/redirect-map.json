@@ -1,0 +1,817 @@
+{
+ "generated": "2026-12-05",
+ "source": "https://livetosmile.in/sitemap.xml (Yoast index, 12 sub-sitemaps)",
+ "note": "Out-of-scope pages return 410 Gone, never a redirect into academy pages (spec v2 §1). Domain decision is gap G14.",
+ "entries": [
+  {
+   "from": "/",
+   "action": "redirect",
+   "to": "/",
+   "reason": "Home: academy takes the root (confirm, see open question 1)"
+  },
+  {
+   "from": "/about-us/",
+   "action": "redirect",
+   "to": "/about",
+   "reason": "About"
+  },
+  {
+   "from": "/account/",
+   "action": "redirect",
+   "to": "/student-portal",
+   "reason": "Old WP account"
+  },
+  {
+   "from": "/admin-earns-scholarship/",
+   "action": "gone",
+   "to": null,
+   "reason": "WordPress theme demo or test content: 410 Gone"
+  },
+  {
+   "from": "/article-24-april/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article-alone/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article-depression/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article-july-6/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article1/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article10/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article11/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article12/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article13/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article14/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article15/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article16/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article17/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article18/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article19/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article2/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article20/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article21/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article22/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article23/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article24/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article27/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article28/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article29/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article3/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article30/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article31/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article32/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article35/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article4/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article5/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article6/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article7/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article8/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/article9/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/articleaugust-8/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/articles/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/author/admin/",
+   "action": "gone",
+   "to": null,
+   "reason": "WordPress theme demo or test content: 410 Gone"
+  },
+  {
+   "from": "/becoming-a-better-designer/",
+   "action": "gone",
+   "to": null,
+   "reason": "WordPress theme demo or test content: 410 Gone"
+  },
+  {
+   "from": "/blog/",
+   "action": "redirect",
+   "to": "/blog",
+   "reason": "Blog"
+  },
+  {
+   "from": "/booked-events/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/cart/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/category/articles/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/category/blog/",
+   "action": "redirect",
+   "to": "/blog",
+   "reason": "Blog category"
+  },
+  {
+   "from": "/category/business/",
+   "action": "gone",
+   "to": null,
+   "reason": "WordPress theme demo or test content: 410 Gone"
+  },
+  {
+   "from": "/category/design-branding/",
+   "action": "gone",
+   "to": null,
+   "reason": "WordPress theme demo or test content: 410 Gone"
+  },
+  {
+   "from": "/category/uncategorized/",
+   "action": "gone",
+   "to": null,
+   "reason": "WordPress theme demo or test content: 410 Gone"
+  },
+  {
+   "from": "/checkout/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/consultancy/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/contact/",
+   "action": "redirect",
+   "to": "/contact",
+   "reason": "Contact"
+  },
+  {
+   "from": "/courses/",
+   "action": "redirect",
+   "to": "/courses",
+   "reason": "Courses directory (live URL also used by LearnDash tests; academy wins)"
+  },
+  {
+   "from": "/courses/career-interest-survey/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/courses/couple-personality-test/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/courses/enneagram-partner-test/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/courses/enneagram-primary-partner-test/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/courses/test-course/",
+   "action": "gone",
+   "to": null,
+   "reason": "WordPress theme demo or test content: 410 Gone"
+  },
+  {
+   "from": "/digital-academy/",
+   "action": "redirect",
+   "to": "/",
+   "reason": "Academy landing page"
+  },
+  {
+   "from": "/edit-profile/",
+   "action": "redirect",
+   "to": "/student-portal",
+   "reason": "Old WP account"
+  },
+  {
+   "from": "/educationwp/",
+   "action": "gone",
+   "to": null,
+   "reason": "WordPress theme demo or test content: 410 Gone"
+  },
+  {
+   "from": "/faqs/",
+   "action": "redirect",
+   "to": "/contact",
+   "reason": "No /faqs in new IA; FAQ lives on /contact and program pages"
+  },
+  {
+   "from": "/forensic-team-earns-several/",
+   "action": "gone",
+   "to": null,
+   "reason": "WordPress theme demo or test content: 410 Gone"
+  },
+  {
+   "from": "/forgot-password/",
+   "action": "redirect",
+   "to": "/student-portal",
+   "reason": "Old WP account"
+  },
+  {
+   "from": "/hello-world/",
+   "action": "gone",
+   "to": null,
+   "reason": "WordPress theme demo or test content: 410 Gone"
+  },
+  {
+   "from": "/introducing-dr-deniz-zeynep-2/",
+   "action": "gone",
+   "to": null,
+   "reason": "WordPress theme demo or test content: 410 Gone"
+  },
+  {
+   "from": "/learning/",
+   "action": "review",
+   "to": null,
+   "reason": "Post of unclear origin (theme demo or real article?): human to classify"
+  },
+  {
+   "from": "/lessons/career-interest-survey-hindi/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/lessons/career-interest-survey-kannada/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/lessons/career-interest-survey-tamil/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/lessons/career-interest-survey/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/lessons/first-person/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/lessons/sample-testing/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/lessons/second-person/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/life-is-good/",
+   "action": "review",
+   "to": null,
+   "reason": "Post of unclear origin (theme demo or real article?): human to classify"
+  },
+  {
+   "from": "/lms-wordpress-plugin/",
+   "action": "gone",
+   "to": null,
+   "reason": "WordPress theme demo or test content: 410 Gone"
+  },
+  {
+   "from": "/log-in/",
+   "action": "redirect",
+   "to": "/student-portal",
+   "reason": "Old WP login"
+  },
+  {
+   "from": "/my-account/",
+   "action": "redirect",
+   "to": "/student-portal",
+   "reason": "Old WooCommerce account"
+  },
+  {
+   "from": "/online-learning-glossary/",
+   "action": "review",
+   "to": null,
+   "reason": "Post of unclear origin (theme demo or real article?): human to classify"
+  },
+  {
+   "from": "/our-books/",
+   "action": "review",
+   "to": null,
+   "reason": "Post of unclear origin (theme demo or real article?): human to classify"
+  },
+  {
+   "from": "/our-classes/",
+   "action": "review",
+   "to": null,
+   "reason": "Post of unclear origin (theme demo or real article?): human to classify"
+  },
+  {
+   "from": "/our_team/",
+   "action": "redirect",
+   "to": "/about",
+   "reason": "Team lives on /about"
+  },
+  {
+   "from": "/our_team/abdu/",
+   "action": "redirect",
+   "to": "/about",
+   "reason": "Team member"
+  },
+  {
+   "from": "/our_team/ahammedshareen/",
+   "action": "redirect",
+   "to": "/about",
+   "reason": "Team member"
+  },
+  {
+   "from": "/our_team/irfad-mayippadi/",
+   "action": "redirect",
+   "to": "/about",
+   "reason": "Team member"
+  },
+  {
+   "from": "/our_team_category/our-team/",
+   "action": "redirect",
+   "to": "/about",
+   "reason": "Team taxonomy"
+  },
+  {
+   "from": "/presentation-2015/",
+   "action": "gone",
+   "to": null,
+   "reason": "WordPress theme demo or test content: 410 Gone"
+  },
+  {
+   "from": "/pricing-policy/",
+   "action": "review",
+   "to": null,
+   "reason": "No pricing page in IA; fees must be verified first. Suggest /terms or /courses"
+  },
+  {
+   "from": "/privacy-policy-2/",
+   "action": "redirect",
+   "to": "/privacy-policy",
+   "reason": "Duplicate legal page"
+  },
+  {
+   "from": "/privacy-policy/",
+   "action": "redirect",
+   "to": "/privacy-policy",
+   "reason": "Legal"
+  },
+  {
+   "from": "/product-category/uncategorized/",
+   "action": "gone",
+   "to": null,
+   "reason": "WordPress theme demo or test content: 410 Gone"
+  },
+  {
+   "from": "/product/career-interest-survey/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/product/enneagram-couple-test/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/product/online-and-distance-courses/",
+   "action": "redirect",
+   "to": "/courses",
+   "reason": "Academy product page"
+  },
+  {
+   "from": "/product/test-course/",
+   "action": "gone",
+   "to": null,
+   "reason": "WordPress theme demo or test content: 410 Gone"
+  },
+  {
+   "from": "/reading/",
+   "action": "review",
+   "to": null,
+   "reason": "Post of unclear origin (theme demo or real article?): human to classify"
+  },
+  {
+   "from": "/register/",
+   "action": "redirect",
+   "to": "/student-portal",
+   "reason": "Old WP registration"
+  },
+  {
+   "from": "/registration-cancelled/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/registration-checkout/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/relaxing-after-work/",
+   "action": "review",
+   "to": null,
+   "reason": "Post of unclear origin (theme demo or real article?): human to classify"
+  },
+  {
+   "from": "/reset-password/",
+   "action": "redirect",
+   "to": "/student-portal",
+   "reason": "Old WP account"
+  },
+  {
+   "from": "/return-policy/",
+   "action": "redirect",
+   "to": "/refund-policy",
+   "reason": "Legal"
+  },
+  {
+   "from": "/seo-from-media/",
+   "action": "gone",
+   "to": null,
+   "reason": "WordPress theme demo or test content: 410 Gone"
+  },
+  {
+   "from": "/services/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/shop/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/smile-courses/",
+   "action": "review",
+   "to": null,
+   "reason": "Unclear: academy courses or counselling courses? Check content"
+  },
+  {
+   "from": "/smile-events/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/story/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/tag/behavior/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/tag/course/",
+   "action": "gone",
+   "to": null,
+   "reason": "WordPress theme demo or test content: 410 Gone"
+  },
+  {
+   "from": "/tag/designer/",
+   "action": "gone",
+   "to": null,
+   "reason": "WordPress theme demo or test content: 410 Gone"
+  },
+  {
+   "from": "/tag/seo/",
+   "action": "gone",
+   "to": null,
+   "reason": "WordPress theme demo or test content: 410 Gone"
+  },
+  {
+   "from": "/tag/thimpress/",
+   "action": "gone",
+   "to": null,
+   "reason": "WordPress theme demo or test content: 410 Gone"
+  },
+  {
+   "from": "/tag/wordpress/",
+   "action": "gone",
+   "to": null,
+   "reason": "WordPress theme demo or test content: 410 Gone"
+  },
+  {
+   "from": "/terms-conditions/",
+   "action": "redirect",
+   "to": "/terms",
+   "reason": "Legal"
+  },
+  {
+   "from": "/testimonials/",
+   "action": "redirect",
+   "to": "/results-reviews",
+   "reason": "Stories"
+  },
+  {
+   "from": "/testimonials/anas-shihabudheen/",
+   "action": "redirect",
+   "to": "/results-reviews",
+   "reason": "Individual story"
+  },
+  {
+   "from": "/testimonials/aysha-shami/",
+   "action": "redirect",
+   "to": "/results-reviews",
+   "reason": "Individual story"
+  },
+  {
+   "from": "/testimonials/dr-mohasin-a/",
+   "action": "redirect",
+   "to": "/results-reviews",
+   "reason": "Individual story"
+  },
+  {
+   "from": "/testimonials/mohammed-yasar/",
+   "action": "redirect",
+   "to": "/results-reviews",
+   "reason": "Individual story"
+  },
+  {
+   "from": "/testimonials/saleem-ellikkottil/",
+   "action": "redirect",
+   "to": "/results-reviews",
+   "reason": "Individual story"
+  },
+  {
+   "from": "/testimonials/sandya-p-l/",
+   "action": "redirect",
+   "to": "/results-reviews",
+   "reason": "Individual story"
+  },
+  {
+   "from": "/testimonials/surya-mahesh/",
+   "action": "redirect",
+   "to": "/results-reviews",
+   "reason": "Individual story"
+  },
+  {
+   "from": "/testimonials/ummu-kulsu/",
+   "action": "redirect",
+   "to": "/results-reviews",
+   "reason": "Individual story"
+  },
+  {
+   "from": "/thank-you/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/tips-to-succeed-in-an-online-course/",
+   "action": "review",
+   "to": null,
+   "reason": "Post of unclear origin (theme demo or real article?): human to classify"
+  },
+  {
+   "from": "/transactions/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/unknown-love-part-1/",
+   "action": "gone",
+   "to": null,
+   "reason": "Legacy non-academic page: 410 Gone (spec v2 §1, out of scope)"
+  },
+  {
+   "from": "/user-account/",
+   "action": "redirect",
+   "to": "/student-portal",
+   "reason": "Old WP account"
+  },
+  {
+   "from": "/user-login/",
+   "action": "redirect",
+   "to": "/student-portal",
+   "reason": "Old WP login"
+  },
+  {
+   "from": "/user-register/",
+   "action": "redirect",
+   "to": "/student-portal",
+   "reason": "Old WP registration"
+  },
+  {
+   "from": "/why-you-should-read-every-day/",
+   "action": "review",
+   "to": null,
+   "reason": "Post of unclear origin (theme demo or real article?): human to classify"
+  },
+  {
+   "from": "/working/",
+   "action": "review",
+   "to": null,
+   "reason": "Post of unclear origin (theme demo or real article?): human to classify"
+  }
+ ]
+}

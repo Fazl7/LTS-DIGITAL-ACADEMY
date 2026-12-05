@@ -1,0 +1,4 @@
+{
+  "_help": "Help-desk hours in India time, one line per day, like \"Mon 09:00-18:00\". Leave a day out when closed. Source: FILE 1.docx (G07).",
+  "rows": ["Mon 09:00-17:00", "Tue 09:00-17:00", "Wed 09:00-17:00", "Thu 09:00-17:00", "Fri 09:00-17:00", "Sat 09:00-17:00"]
+}

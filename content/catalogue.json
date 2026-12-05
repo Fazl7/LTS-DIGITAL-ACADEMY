@@ -1,0 +1,122 @@
+{
+  "_help": "Course catalogue. Source: FILE 1.docx (G17). 'SHUBHARATHI' in the file is Swami Vivekanand Subharti University (SVSU), confirmed by the academy 2026-12-05. level: 10th, plus-two, degree or pg.",
+  "items": [
+    {
+      "level": "10th",
+      "course": "10th (Secondary)",
+      "duration_en": "6 months",
+      "duration_ml": "6 മാസം",
+      "universities": [
+        "NIOS",
+        "BOSSE (online)",
+        "Jamia (online)"
+      ]
+    },
+    {
+      "level": "plus-two",
+      "course": "Plus Two (Senior Secondary)",
+      "duration_en": "6 months",
+      "duration_ml": "6 മാസം",
+      "universities": [
+        "NIOS",
+        "BOSSE (online)",
+        "Jamia (online)"
+      ]
+    },
+    {
+      "level": "degree",
+      "course": "BA English",
+      "duration_en": "3 years",
+      "duration_ml": "3 വർഷം",
+      "universities": [
+        "IGNOU"
+      ]
+    },
+    {
+      "level": "degree",
+      "course": "BA Sociology",
+      "duration_en": "3 years",
+      "duration_ml": "3 വർഷം",
+      "universities": [
+        "IGNOU"
+      ]
+    },
+    {
+      "level": "degree",
+      "course": "BCom",
+      "duration_en": "3 years",
+      "duration_ml": "3 വർഷം",
+      "universities": [
+        "IGNOU",
+        "SVSU (online)",
+        "Jain (online)"
+      ]
+    },
+    {
+      "level": "degree",
+      "course": "BBA",
+      "duration_en": "3 years",
+      "duration_ml": "3 വർഷം",
+      "universities": [
+        "IGNOU",
+        "SVSU (online)",
+        "Jain (online)"
+      ]
+    },
+    {
+      "level": "degree",
+      "course": "BA (Triple Main)",
+      "duration_en": "3 years",
+      "duration_ml": "3 വർഷം",
+      "universities": [
+        "SVSU (online)"
+      ]
+    },
+    {
+      "level": "degree",
+      "course": "BCA",
+      "duration_en": "3 years",
+      "duration_ml": "3 വർഷം",
+      "universities": [
+        "Jain (online)"
+      ]
+    },
+    {
+      "level": "pg",
+      "course": "MBA",
+      "duration_en": "2 years",
+      "duration_ml": "2 വർഷം",
+      "universities": [
+        "Jain (online)",
+        "IGNOU"
+      ]
+    },
+    {
+      "level": "pg",
+      "course": "MCA",
+      "duration_en": "2 years",
+      "duration_ml": "2 വർഷം",
+      "universities": [
+        "Jain (online)"
+      ]
+    },
+    {
+      "level": "pg",
+      "course": "MA English",
+      "duration_en": "2 years",
+      "duration_ml": "2 വർഷം",
+      "universities": [
+        "IGNOU"
+      ]
+    },
+    {
+      "level": "pg",
+      "course": "MCom",
+      "duration_en": "2 years",
+      "duration_ml": "2 വർഷം",
+      "universities": [
+        "IGNOU"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "_help": "Applies to every photo and video in this folder. A photo's own <name>.json (same name, .json) overrides it. Learner photos publish only with consent recorded.",
+  "caption_en": "",
+  "caption_ml": "",
+  "programme": "",
+  "place": "",
+  "consent": {
+    "given": false,
+    "recordedBy": "",
+    "date": "",
+    "minor": false,
+    "guardianConsent": false
+  }
+}
