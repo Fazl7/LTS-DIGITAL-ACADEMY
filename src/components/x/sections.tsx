@@ -21,6 +21,7 @@ import { ThemeToggle } from "@/components/v3/ThemeToggle";
 import { Icon, type IconName } from "@/components/v3/art";
 import { Kicker, Logo, Mark, Title } from "./brand";
 import { SunnyArt } from "./SunnyArt";
+import { ConvoArt } from "./ConvoArt";
 
 const copyOf = (lang: Lang) => EXEC[lang] as ExecCopy;
 
@@ -177,6 +178,7 @@ export function Hero({
         <i className="x-blob x-blob-3" />
         <i className="x-grid-lines" />
         <SunnyArt />
+        <ConvoArt />
       </div>
       <div className="x-wrap x-hero-grid">
         <div className="x-hero-copy">

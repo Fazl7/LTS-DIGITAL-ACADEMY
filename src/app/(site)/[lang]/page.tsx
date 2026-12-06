@@ -17,6 +17,7 @@ import { getBatches, getCatalogue, getPhotos, getStories, getStudentCount } from
 import { orgJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/site/ui";
 import { RoutePicker } from "@/components/x/RoutePicker";
+import { SmileRibbon } from "@/components/x/ConvoArt";
 import { Kicker, Title } from "@/components/x/brand";
 import { Batches, Catalogue } from "@/components/x/interactive";
 import { Contact, Convocations, Faq, Fees, Hero, Journey, Proof, Section, Stories, Unis, Who } from "@/components/x/sections";
@@ -113,6 +114,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </Section>
 
       <Stories lang={lang} stories={getStories()} />
+      <SmileRibbon />
       <Convocations lang={lang} photos={getPhotos("convocation")} />
       <Fees lang={lang} />
       <Faq lang={lang} items={x.faq.items} />

@@ -14,7 +14,9 @@
  * the web font is used from cache on the next page.
  */
 import {
+  Allura,
   Anek_Malayalam,
+  Anton,
   Baloo_Chettan_2,
   Fraunces,
   Instrument_Serif,
@@ -79,5 +81,16 @@ const inter = Inter({ subsets: ["latin"], weight: "variable", variable: "--f-int
 export const sunnyFonts = {
   className: `${outfit.variable} ${inter.variable} ${notoSans.variable}`,
   display: "var(--f-outfit), var(--f-noto-sans), system-ui, sans-serif",
+  text: "var(--f-inter), var(--f-noto-sans), system-ui, sans-serif",
+};
+
+/* Convocation skin (src/design/skin.ts): Anton (condensed, convocation-badge style) for Latin headlines,
+   Anek Malayalam for Malayalam headlines, Inter + Noto Sans Malayalam for text, Allura script for the
+   brand tagline only. All SIL OFL 1.1. Anton is listed first so Latin glyphs never fall to Anek. */
+const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--f-anton", display: "swap", preload: false });
+const allura = Allura({ subsets: ["latin"], weight: "400", variable: "--f-allura", display: "swap", preload: false });
+export const convocationFonts = {
+  className: `${anton.variable} ${anek.variable} ${inter.variable} ${notoSans.variable} ${allura.variable}`,
+  display: "var(--f-anton), var(--f-anek), Impact, system-ui, sans-serif",
   text: "var(--f-inter), var(--f-noto-sans), system-ui, sans-serif",
 };
