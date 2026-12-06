@@ -1,23 +1,20 @@
 {
-  "_help": "Named in the spec. Needs a photo, short bio and consent.",
+  "_help": "Leadership. Title and photo confirmed by the academy (2026-12-06).",
   "name": "Irfad Mayippadi",
   "role_en": "Academic Director",
-  "role_ml": "",
-  "titleConfirmed": false,
+  "role_ml": "അക്കാദമിക് ഡയറക്ടർ",
+  "titleConfirmed": true,
   "leadership": true,
-  "languages": [
-    "Malayalam",
-    "English"
-  ],
+  "languages": [],
   "subjects": [],
   "hours": "",
   "bio_en": "",
   "bio_ml": "",
-  "photo": "",
+  "photo": "irfad-mayippadi.jpeg",
   "consent": {
-    "given": false,
-    "recordedBy": "",
-    "date": "",
+    "given": true,
+    "recordedBy": "Live to Smile Digital Academy office",
+    "date": "2026-12-06",
     "minor": false,
     "guardianConsent": false
   }

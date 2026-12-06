@@ -12,6 +12,7 @@ import { getBatchSlots, getHours } from "@/lib/trust";
 import { shift } from "@/lib/hours";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
 import { siteCopy } from "@/content/copy/site";
+import { UAE_ADDRESS, UAE_DISPLAY, UAE_TEL, UAE_WHATSAPP_NUMBER } from "@/content/contact";
 import { CtaRow, Gap, JsonLd, PageHeader, Section, Sources, Steps, WhatsAppButton } from "@/components/site/ui";
 
 export const revalidate = 3600;
@@ -27,6 +28,10 @@ const C = {
       { title: "One coordinator", body: "The same person follows up with you on WhatsApp from admission to result." },
       { title: "Exams", body: "Exams are held at centres the board or university lists. Check the official list for centres near you before you join." },
     ],
+    deskH: "Our UAE helpdesk",
+    desk: "Talk to someone in the Gulf, in Malayalam. Our UAE helpdesk in Karama, Dubai takes calls and WhatsApp messages.",
+    deskWa: "WhatsApp the UAE helpdesk",
+    batchesNote: "Classes run 5 to 11 PM India time (3:30 to 9:30 PM in the UAE). Most Gulf learners join these last two batches after work, or watch the recordings. Want to see a class first? A counsellor can book you a demo any time.",
     batchesH: "Gulf-friendly batches",
     batchesGap: "Gulf batch timings",
     hoursH: "When you can reach us, in Gulf time",
@@ -51,14 +56,18 @@ const C = {
   },
   ml: {
     title: "ഗൾഫിൽ നിന്ന് പഠിക്കാം: NRI അഡ്മിഷൻ",
-    meta: "UAE-യിൽ നിന്നോ സൗദിയിൽ നിന്നോ ഗൾഫിലെവിടെ നിന്നോ 10-ാം ക്ലാസ്, പ്ലസ് ടു, ഡിഗ്രി പൂർത്തിയാക്കാം. മലയാളത്തിൽ ക്ലാസുകൾ, റെക്കോർഡിങ്ങുകൾ.",
-    intro: "നാട്ടിൽ തുടങ്ങിയ 10-ാം ക്ലാസോ പ്ലസ് ടുവോ ഡിഗ്രിയോ പൂർത്തിയാക്കാൻ ഗൾഫിലുള്ള പല മലയാളികളും ആഗ്രഹിക്കുന്നു. ജോലി ചെയ്യുന്നിടത്തു നിന്നുതന്നെ ഞങ്ങളോടൊപ്പം പഠിക്കാം.",
+    meta: "UAE-യിൽ നിന്നോ സൗദിയിൽ നിന്നോ ഗൾഫിലെവിടെ നിന്നോ പത്താം ക്ലാസ്, പ്ലസ് ടു, ഡിഗ്രി പൂർത്തിയാക്കാം. മലയാളത്തിൽ ക്ലാസുകൾ, റെക്കോർഡിങ്ങുകൾ.",
+    intro: "നാട്ടിൽ തുടങ്ങിയ പത്താം ക്ലാസോ പ്ലസ് ടുവോ ഡിഗ്രിയോ പൂർത്തിയാക്കാൻ ഗൾഫിലുള്ള പല മലയാളികളും ആഗ്രഹിക്കുന്നു. ജോലി ചെയ്യുന്നിടത്തു നിന്നുതന്നെ ഞങ്ങളോടൊപ്പം പഠിക്കാം.",
     howH: "ഗൾഫിൽ നിന്ന് എങ്ങനെ",
     how: [
       { title: "ലൈവ് ക്ലാസുകൾ, റെക്കോർഡിങ്ങോടെ", body: "ഓരോ ലൈവ് ക്ലാസും റെക്കോർഡ് ചെയ്യും; ഷിഫ്റ്റ് മാറിയാലും ക്ലാസ് നഷ്ടമാകില്ല." },
       { title: "ഒരു കോർഡിനേറ്റർ", body: "അഡ്മിഷൻ മുതൽ റിസൾട്ട് വരെ ഒരേ ആൾ WhatsApp-ൽ ഫോളോ-അപ്പ് ചെയ്യും." },
       { title: "പരീക്ഷകൾ", body: "ബോർഡോ യൂണിവേഴ്സിറ്റിയോ നിശ്ചയിക്കുന്ന കേന്ദ്രങ്ങളിലാണ് പരീക്ഷ. ചേരും മുമ്പ് അടുത്തുള്ള കേന്ദ്രങ്ങൾ ഔദ്യോഗിക പട്ടികയിൽ നോക്കുക." },
     ],
+    deskH: "ഞങ്ങളുടെ UAE ഹെൽപ്‌ഡെസ്ക്",
+    desk: "ഗൾഫിലുള്ള ഒരാളോട് മലയാളത്തിൽ സംസാരിക്കാം. ദുബായ് കരാമയിലെ UAE ഹെൽപ്‌ഡെസ്ക് കോളുകളും WhatsApp സന്ദേശങ്ങളും സ്വീകരിക്കും.",
+    deskWa: "UAE ഹെൽപ്‌ഡെസ്കിലേക്ക് WhatsApp ചെയ്യാം",
+    batchesNote: "ഇന്ത്യൻ സമയം വൈകിട്ട് 5 മുതൽ രാത്രി 11 വരെയാണ് ക്ലാസുകൾ (UAE-യിൽ 3:30 മുതൽ 9:30 വരെ). ഗൾഫിലുള്ള മിക്കവരും ജോലി കഴിഞ്ഞ് ഈ അവസാന രണ്ടു ബാച്ചുകളിൽ ചേരുകയോ റെക്കോർഡിങ്ങുകൾ കാണുകയോ ചെയ്യുന്നു. ആദ്യം ഒരു ക്ലാസ് കാണണോ? കൗൺസിലർ ഏതു സമയത്തും ഡെമോ ബുക്ക് ചെയ്തു തരും.",
     batchesH: "ഗൾഫിന് യോജിച്ച ബാച്ചുകൾ",
     batchesGap: "Gulf batch timings",
     hoursH: "ഗൾഫ് സമയത്ത് ഞങ്ങളെ ബന്ധപ്പെടാവുന്ന സമയം",
@@ -83,7 +92,7 @@ const C = {
   },
 };
 
-const OFFICIAL = ["https://www.nios.ac.in/", "https://ignou.ac.in/"];
+const OFFICIAL = ["https://nios.ac.in/", "https://www.ignou.ac.in/", "https://www.bosse.ac.in/"];
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/gulf-nri-admissions">): Promise<Metadata> {
   const lang = await langOf(params);
@@ -105,9 +114,21 @@ export default async function Gulf({ params }: PageProps<"/[lang]/gulf-nri-admis
       <Section id="how" title={c.howH}>
         <Steps items={c.how} />
       </Section>
+      <Section id="helpdesk" title={c.deskH}>
+        <p>{c.desk}</p>
+        <p className="stat-n" style={{ marginTop: "0.5rem" }}>
+          <a href={`tel:${UAE_TEL}`}>{UAE_DISPLAY}</a>
+        </p>
+        <p className="small">{UAE_ADDRESS[lang]}</p>
+        <CtaRow>
+          <a className="x-btn x-btn-primary" href={`https://wa.me/${UAE_WHATSAPP_NUMBER}?text=${encodeURIComponent(c.wa)}`} target="_blank" rel="noopener noreferrer">
+            <span className="x-btn-label">{c.deskWa}</span>
+          </a>
+        </CtaRow>
+      </Section>
       <Section id="batches" title={c.batchesH}>
         {batches.length ? (
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label={lang === "ml" ? "സമയപ്പട്ടിക" : "Timetable"}>
             <table>
               <thead>
                 <tr>
@@ -129,6 +150,7 @@ export default async function Gulf({ params }: PageProps<"/[lang]/gulf-nri-admis
               </tbody>
             </table>
             <p className="x-small">{batches[0].days.map((d) => c.weekdays[d]).join(", ")}</p>
+            <p>{c.batchesNote}</p>
           </div>
         ) : (
           <p>
@@ -140,7 +162,7 @@ export default async function Gulf({ params }: PageProps<"/[lang]/gulf-nri-admis
       </Section>
       <Section id="hours" title={c.hoursH}>
         {hours.length ? (
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label={lang === "ml" ? "സമയപ്പട്ടിക" : "Timetable"}>
             <table>
               <thead>
                 <tr>

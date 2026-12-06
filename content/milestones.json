@@ -1,11 +1,101 @@
 {
-  "_help": "Dated milestones and press or institutional mentions, each with a source.",
+  "_help": "Dated milestones, each with a source. date is YYYY-MM-DD, or YYYY when only the year is known. Convocation dates are read from the convocation photos. Founding milestones from the academy's story (supplied 2026-12-06). Undated highlights live in src/content/academy.ts.",
   "items": [
     {
-      "text_en": "",
-      "text_ml": "",
-      "date": "",
-      "source": ""
+      "text_en": "The academy is established, starting with psychology studies and Annamalai University among its first university programmes.",
+      "text_ml": "അക്കാദമി സ്ഥാപിതമായി; സൈക്കോളജി പഠനത്തിലൂടെ തുടക്കം, ആദ്യ യൂണിവേഴ്സിറ്റി പ്രോഗ്രാമുകളിൽ അണ്ണാമലൈ യൂണിവേഴ്സിറ്റിയും.",
+      "date": "2020",
+      "source": "Academy records (Our Story, 2026-12-06)"
+    },
+    {
+      "text_en": "Live to Smile Private Limited is incorporated, giving the mission a lasting institutional home.",
+      "text_ml": "ലിവ് ടു സ്മൈൽ പ്രൈവറ്റ് ലിമിറ്റഡ് രൂപീകരിച്ചു; ദൗത്യത്തിന് സ്ഥിരമായ ഒരു സ്ഥാപനരൂപം.",
+      "date": "2021",
+      "source": "Academy records (Our Story, 2026-12-06)"
+    },
+    {
+      "text_en": "“Victory Day” convocation for Gulf learners at the Indian Social Centre, Ajman, UAE.",
+      "text_ml": "ഗൾഫിലെ പഠിതാക്കൾക്കായി അജ്മാൻ ഇന്ത്യൻ സോഷ്യൽ സെന്ററിൽ “വിക്ടറി ഡേ” കോൺവൊക്കേഷൻ.",
+      "date": "2022-06-26",
+      "source": "Convocation photo, academy archive"
+    },
+    {
+      "text_en": "Convocation in Kasaragod.",
+      "text_ml": "കാസർകോട് കോൺവൊക്കേഷൻ.",
+      "date": "2023-08-11",
+      "source": "Convocation photo, academy archive"
+    },
+    {
+      "text_en": "Convocation in Kannur.",
+      "text_ml": "കണ്ണൂർ കോൺവൊക്കേഷൻ.",
+      "date": "2023-08-18",
+      "source": "Convocation photo, academy archive"
+    },
+    {
+      "text_en": "Convocation #6 at the DIET Maipady campus, Kasaragod.",
+      "text_ml": "കാസർകോട് DIET മായിപ്പാടി ക്യാമ്പസിൽ ആറാമത് കോൺവൊക്കേഷൻ.",
+      "date": "2024-01-21",
+      "source": "Convocation photo, academy archive"
+    },
+    {
+      "text_en": "Convocation #7 at the Generation71 Auditorium, Karama, Dubai.",
+      "text_ml": "ദുബായ് കരാമയിലെ ജനറേഷൻ71 ഓഡിറ്റോറിയത്തിൽ ഏഴാമത് കോൺവൊക്കേഷൻ.",
+      "date": "2024-03-03",
+      "source": "Convocation photo, academy archive"
+    },
+    {
+      "text_en": "Convocation #8 in Kayamkulam.",
+      "text_ml": "കായംകുളത്ത് എട്ടാമത് കോൺവൊക്കേഷൻ.",
+      "date": "2024-07-07",
+      "source": "Convocation photo, academy archive"
+    },
+    {
+      "text_en": "Convocation #9 at the District Sports Council Hall, Mananchira, Kozhikode.",
+      "text_ml": "കോഴിക്കോട് മാനാഞ്ചിറ ജില്ലാ സ്പോർട്സ് കൗൺസിൽ ഹാളിൽ ഒമ്പതാമത് കോൺവൊക്കേഷൻ.",
+      "date": "2024-09-08",
+      "source": "Convocation photo, academy archive"
+    },
+    {
+      "text_en": "Convocation #10 in Karama, Dubai.",
+      "text_ml": "ദുബായ് കരാമയിൽ പത്താമത് കോൺവൊക്കേഷൻ.",
+      "date": "2024-10-19",
+      "source": "Convocation photo, academy archive"
+    },
+    {
+      "text_en": "Convocation #11 at the District Sports Council Hall, Mananchira, Kozhikode.",
+      "text_ml": "കോഴിക്കോട് മാനാഞ്ചിറയിൽ പതിനൊന്നാമത് കോൺവൊക്കേഷൻ.",
+      "date": "2025-02-09",
+      "source": "Convocation photo, academy archive"
+    },
+    {
+      "text_en": "Convocation #12 at the PWD Hall, Thrissur.",
+      "text_ml": "തൃശൂർ PWD ഹാളിൽ പന്ത്രണ്ടാമത് കോൺവൊക്കേഷൻ.",
+      "date": "2025-06-28",
+      "source": "Convocation photo, academy archive"
+    },
+    {
+      "text_en": "Convocation #14 in Dubai.",
+      "text_ml": "ദുബായിൽ പതിനാലാമത് കോൺവൊക്കേഷൻ.",
+      "date": "2025-10-19",
+      "source": "Convocation photo, academy archive"
+    },
+    {
+      "text_en": "Convocation #15 in Kozhikode.",
+      "text_ml": "കോഴിക്കോട് പതിനഞ്ചാമത് കോൺവൊക്കേഷൻ.",
+      "date": "2026-01-25",
+      "source": "Convocation photo, academy archive"
+    },
+    {
+      "text_en": "Convocation #16 at the Grand View Inn, Tirur.",
+      "text_ml": "തിരൂർ ഗ്രാൻഡ് വ്യൂ ഇന്നിൽ പതിനാറാമത് കോൺവൊക്കേഷൻ.",
+      "date": "2026-06-28",
+      "source": "Convocation photo, academy archive"
+    },
+    {
+      "text_en": "First steps beyond Kerala at DIDAC Bangalore, looking at Karnataka, Maharashtra and Tamil Nadu, and seeking collaborators in the GCC countries and institutional partners across South India and Mumbai.",
+      "text_ml": "DIDAC ബാംഗ്ലൂരിൽ കേരളത്തിനു പുറത്തേക്കുള്ള ആദ്യ ചുവടുകൾ: കർണാടക, മഹാരാഷ്ട്ര, തമിഴ്നാട്; GCC രാജ്യങ്ങളിലും ദക്ഷിണേന്ത്യയിലും മുംബൈയിലും പങ്കാളികളെ തേടുന്നു.",
+      "date": "2026",
+      "source": "Academy records (Our Story, 2026-12-06)"
     }
   ]
 }

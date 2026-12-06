@@ -18,21 +18,21 @@ export const revalidate = 3600;
 const C = {
   en: {
     title: "Courses",
-    meta: "Online 10th and Plus Two (NIOS), degrees and PG (IGNOU, Jain University, SVSU and TeamLease), taught in Malayalam with a mentor.",
+    meta: "Online 10th and Plus Two (NIOS), degrees and PG (IGNOU, JAIN Online, SVSU, SNGOU and Calicut CDOE), plus BOSSE and Jamia Urdu, taught in Malayalam with a mentor.",
     intro: "Every course is taught in Malayalam, with live classes, recordings and one coordinator who follows up with you.",
     levels: { school: "10th and Plus Two", degree: "Degrees", pg: "Postgraduate" } as Record<Level, string>,
     by: "Through",
     unsure: "Not sure which one fits?",
-    check: "Check my eligibility",
+    check: "Book a free demo and guidance",
   },
   ml: {
     title: "കോഴ്സുകൾ",
-    meta: "ഓൺലൈൻ 10-ാം ക്ലാസും പ്ലസ് ടുവും (NIOS), ഡിഗ്രി, പിജി (IGNOU, ജെയിൻ യൂണിവേഴ്സിറ്റി, SVSU, ടീംലീസ്), മലയാളത്തിൽ, ഒരു മെന്ററോടൊപ്പം.",
+    meta: "ഓൺലൈൻ പത്താം ക്ലാസും പ്ലസ് ടുവും (NIOS), ഡിഗ്രി, പിജി (IGNOU, ജെയിൻ യൂണിവേഴ്സിറ്റി, SVSU, ടീംലീസ്), മലയാളത്തിൽ, ഒരു മെന്ററോടൊപ്പം.",
     intro: "എല്ലാ കോഴ്സുകളും മലയാളത്തിൽ: ലൈവ് ക്ലാസുകൾ, റെക്കോർഡിങ്ങുകൾ, നിങ്ങളെ ഫോളോ-അപ്പ് ചെയ്യുന്ന ഒരു കോർഡിനേറ്റർ.",
-    levels: { school: "10-ാം ക്ലാസും പ്ലസ് ടുവും", degree: "ഡിഗ്രി", pg: "പിജി" } as Record<Level, string>,
+    levels: { school: "പത്താം ക്ലാസും പ്ലസ് ടുവും", degree: "ഡിഗ്രി", pg: "പിജി" } as Record<Level, string>,
     by: "വഴി",
     unsure: "ഏതാണ് യോജിക്കുക എന്ന് ഉറപ്പില്ലേ?",
-    check: "എന്റെ യോഗ്യത നോക്കാം",
+    check: "സൗജന്യ ഡെമോയും മാർഗനിർദേശവും",
   },
 };
 
@@ -77,7 +77,7 @@ export default async function Courses({ params }: PageProps<"/[lang]/courses">) 
       ))}
       <Section id="unsure" title={c.unsure}>
         <CtaRow>
-          <a className="x-btn x-btn-primary x-ripple" data-magnetic="" href={`${localePath(lang, "/eligibility-checker")}#checker`}>
+          <a className="x-btn x-btn-primary x-ripple" data-magnetic="" href={localePath(lang, "/free-demo-class")}>
             {c.check}
           </a>
           <WhatsAppButton lang={lang} />

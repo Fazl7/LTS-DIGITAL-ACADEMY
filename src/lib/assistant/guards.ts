@@ -69,7 +69,7 @@ export function checkOutput(text: string): { ok: true } | { ok: false; rule: "pr
   return { ok: true };
 }
 
-export const CANNED: Record<Lang, Record<"empty" | "too-long" | "sensitive" | "distress" | "replaced" | "unsure" | "limited" | "error", string>> = {
+export const CANNED: Record<Lang, Record<"empty" | "too-long" | "sensitive" | "distress" | "replaced" | "unsure" | "limited" | "found" | "error", string>> = {
   en: {
     empty: "Type your question about courses, fees, eligibility or classes.",
     "too-long": `Please keep your question under ${MAX_INPUT} characters.`,
@@ -79,6 +79,7 @@ export const CANNED: Record<Lang, Record<"empty" | "too-long" | "sensitive" | "d
     replaced: "I can't promise results, admissions, jobs or dates, and I can only describe approvals as the approvals page words them. A mentor can go through your situation with you.",
     unsure: "I don't know that from our checked information. A mentor can answer it for you.",
     limited: "The assistant is resting for now. Here is what I found on the site, and a mentor can help on WhatsApp.",
+    found: "Here is what I found on our checked pages. For anything else, a counsellor can help on WhatsApp.",
     error: "Something went wrong on our side. A mentor can help on WhatsApp.",
   },
   ml: {
@@ -90,6 +91,7 @@ export const CANNED: Record<Lang, Record<"empty" | "too-long" | "sensitive" | "d
     replaced: "ഫലം, അഡ്മിഷൻ, ജോലി, തീയതി എന്നിവ ഉറപ്പ് നൽകാൻ എനിക്കാവില്ല. അംഗീകാരങ്ങൾ അംഗീകാര പേജിലെ വാക്കുകളിൽ മാത്രമേ പറയാനാകൂ. ഒരു മെന്റർ നിങ്ങളുടെ കാര്യം കൂടെ നോക്കും.",
     unsure: "പരിശോധിച്ച വിവരങ്ങളിൽ ഇത് എനിക്കറിയില്ല. ഒരു മെന്റർ മറുപടി നൽകും.",
     limited: "അസിസ്റ്റന്റ് ഇപ്പോൾ ലഭ്യമല്ല. സൈറ്റിൽ കണ്ടെത്തിയവ ഇതാ; WhatsApp-ൽ ഒരു മെന്റർ സഹായിക്കും.",
+    found: "ഞങ്ങൾ പരിശോധിച്ച പേജുകളിൽ കണ്ടെത്തിയവ ഇതാ. മറ്റു കാര്യങ്ങൾക്ക് WhatsApp-ൽ കൗൺസിലർ സഹായിക്കും.",
     error: "ഞങ്ങളുടെ ഭാഗത്ത് ഒരു പ്രശ്നം ഉണ്ടായി. WhatsApp-ൽ ഒരു മെന്റർ സഹായിക്കും.",
   },
 };

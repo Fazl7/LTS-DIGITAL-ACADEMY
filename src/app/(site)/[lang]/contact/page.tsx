@@ -1,6 +1,7 @@
 /**
  * Contact (spec v2 §3 "Hours", §5 "Front office"): WhatsApp first, hours in
- * India and Gulf time, address when supplied (G07), call-back form.
+ * India and Gulf time, the Kerala office and UAE helpdesk, call-back form.
+ * Details confirmed by the academy, 2026-12-06.
  */
 import type { Metadata } from "next";
 import { localePath } from "@/i18n/config";
@@ -10,7 +11,7 @@ import { getHours } from "@/lib/trust";
 import { shift } from "@/lib/hours";
 import { breadcrumbJsonLd, orgJsonLd } from "@/lib/seo";
 import { siteCopy } from "@/content/copy/site";
-import { WHATSAPP_DISPLAY } from "@/content/contact";
+import { ADDRESS, EMAIL, MAP_URL, OFFICE_HOURS, OFFICE_PHONES, PHONE_DISPLAY, PHONE_TEL, SOCIAL, UAE_ADDRESS, UAE_DISPLAY, UAE_TEL, UAE_WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from "@/content/contact";
 import { LeadForm } from "@/components/site/LeadForm";
 import { CtaRow, Gap, JsonLd, PageHeader, RuleBox, Section, WhatsAppButton } from "@/components/site/ui";
 
@@ -32,10 +33,16 @@ const C = {
     hoursEmpty: "Help-desk hours",
     th: ["Day", "India (IST)", "UAE / Oman", "Saudi / Qatar / Kuwait / Bahrain"],
     visitH: "Visit us",
-    visit: "Udma, Kasaragod, Kerala.",
-    addressGap: "Full address, map pin and office hours for Udma",
+    keralaH: "Head office, Kerala",
+    uaeH: "UAE helpdesk, Dubai",
+    map: "Open the office location in Google Maps",
+    callLabel: "Call",
+    emailLabel: "Email",
+    noOther: "This is our only office in Kerala. All classes are online, so you never need to travel.",
+    uaeWa: "WhatsApp the UAE helpdesk",
+    follow: "Follow us",
     feesH: "Fees",
-    fees: "Every programme's fee, with what's included and the date we last checked it.",
+    fees: "Fees depend on your programme and subjects. A counsellor explains the full fee by call or WhatsApp. Pay by UPI or bank transfer only.",
     feesLink: "See fees",
     callbackH: "Ask for a call back",
     callbackBtn: "Call me back",
@@ -51,10 +58,16 @@ const C = {
     hoursEmpty: "Help-desk hours",
     th: ["ദിവസം", "ഇന്ത്യ (IST)", "UAE / ഒമാൻ", "സൗദി / ഖത്തർ / കുവൈത്ത് / ബഹ്റൈൻ"],
     visitH: "നേരിൽ വരാം",
-    visit: "ഉദുമ, കാസർകോട്, കേരളം.",
-    addressGap: "Full address, map pin and office hours for Udma",
+    keralaH: "ഹെഡ് ഓഫീസ്, കേരളം",
+    uaeH: "UAE ഹെൽപ്‌ഡെസ്ക്, ദുബായ്",
+    map: "ഓഫീസ് ലൊക്കേഷൻ Google Maps-ൽ തുറക്കാം",
+    callLabel: "വിളിക്കാം",
+    emailLabel: "ഇമെയിൽ",
+    noOther: "കേരളത്തിൽ ഞങ്ങൾക്ക് ഈ ഒരു ഓഫീസ് മാത്രമേയുള്ളൂ. എല്ലാ ക്ലാസുകളും ഓൺലൈനായതിനാൽ യാത്ര ചെയ്യേണ്ടതില്ല.",
+    uaeWa: "UAE ഹെൽപ്‌ഡെസ്കിലേക്ക് WhatsApp ചെയ്യാം",
+    follow: "ഞങ്ങളെ പിന്തുടരാം",
     feesH: "ഫീസ്",
-    fees: "ഓരോ കോഴ്സിന്റെയും ഫീസ്, എന്തൊക്കെ ഉൾപ്പെടുന്നു, അവസാനം പരിശോധിച്ച തീയതി.",
+    fees: "കോഴ്സും വിഷയങ്ങളും അനുസരിച്ച് ഫീസ് മാറും. മുഴുവൻ ഫീസും കൗൺസിലർ ഫോണിലോ WhatsApp-ലോ വിശദീകരിക്കും. UPI അല്ലെങ്കിൽ ബാങ്ക് ട്രാൻസ്ഫർ മാത്രം.",
     feesLink: "ഫീസ് കാണാം",
     callbackH: "തിരിച്ചു വിളിക്കാൻ ആവശ്യപ്പെടാം",
     callbackBtn: "എന്നെ വിളിക്കൂ",
@@ -91,7 +104,7 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
 
       <Section id="hours" title={c.hoursH}>
         {hours.length ? (
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label={lang === "ml" ? "സമയപ്പട്ടിക" : "Timetable"}>
             <table className="table">
               <thead>
                 <tr>
@@ -128,12 +141,52 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
       </Section>
 
       <Section id="visit" title={c.visitH}>
-        <RuleBox lang={lang}>
-          <p>{c.visit}</p>
-          <p>
-            <Gap id="G07" label={c.addressGap} />
-          </p>
-        </RuleBox>
+        <div className="x-body-grid">
+          <RuleBox lang={lang} title={c.keralaH}>
+            <p>{ADDRESS[lang]}</p>
+            <p>{OFFICE_HOURS[lang]}</p>
+            <p>
+              <a href={MAP_URL} rel="noopener noreferrer">
+                {c.map}
+              </a>
+            </p>
+            <p>
+              {c.callLabel}: <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>
+              {OFFICE_PHONES.map((ph) => (
+                <span key={ph.tel}>
+                  {" · "}
+                  <a href={`tel:${ph.tel}`}>{ph.display}</a>
+                </span>
+              ))}
+            </p>
+            <p>
+              {c.emailLabel}: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            </p>
+            <p className="small muted">{c.noOther}</p>
+          </RuleBox>
+          <RuleBox lang={lang} title={c.uaeH}>
+            <p>{UAE_ADDRESS[lang]}</p>
+            <p>
+              {c.callLabel}: <a href={`tel:${UAE_TEL}`}>{UAE_DISPLAY}</a>
+            </p>
+            <p>
+              <a href={`https://wa.me/${UAE_WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">
+                {c.uaeWa}
+              </a>
+            </p>
+          </RuleBox>
+        </div>
+        <p style={{ marginTop: "1rem" }}>
+          {c.follow}:{" "}
+          {SOCIAL.map((x, i) => (
+            <span key={x.id}>
+              {i > 0 && " · "}
+              <a href={x.href} rel="noopener noreferrer">
+                {x.label}
+              </a>
+            </span>
+          ))}
+        </p>
       </Section>
 
       <Section id="fees" title={c.feesH}>

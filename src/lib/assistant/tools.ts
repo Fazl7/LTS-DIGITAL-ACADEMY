@@ -28,7 +28,7 @@ const obj = (properties: Record<string, unknown>, required: string[] = []) => ({
 
 export const TOOLS: Anthropic.Beta.Messages.BetaTool[] = [
   { name: "showProgram", description: "Show a programme card (summary and link to its page). Use when a learner asks about one programme.", input_schema: obj({ slug: slugSchema }, ["slug"]) },
-  { name: "runChecker", description: "Show the eligibility checker card. Use when the learner asks whether they can join or which route fits them.", input_schema: obj({}) },
+  { name: "runChecker", description: "Show the find-your-route card (programmes by what you have finished). Use when the learner asks whether they can join or which route fits them.", input_schema: obj({}) },
   { name: "showFees", description: "Show verified fee cards for a programme, with their checked-on dates. If none are verified, the card says to ask a mentor. Never state a fee that this tool did not return.", input_schema: obj({ slug: slugSchema }, ["slug"]) },
   { name: "showResource", description: "Show a study resource card (TMA guides, previous papers, templates, guides, brochure). Pass words from the learner's request as the query.", input_schema: obj({ query: { type: "string", maxLength: 80 } }, ["query"]) },
   { name: "bookDemo", description: "Show the free demo class booking card (includes Gulf-friendly times). Optionally for a programme.", input_schema: obj({ slug: slugSchema }) },
@@ -73,7 +73,7 @@ export function runTool(name: string, rawInput: unknown, lang: Lang): { card: Ca
       return { card: c, result: `Card shown: ${c.title} (${c.url}).` };
     }
     case "runChecker":
-      return { card: { type: "checker", url: L("/eligibility-checker") }, result: "Checker card shown." };
+      return { card: { type: "checker", url: L("/courses") }, result: "Route card shown." };
     case "showFees": {
       const slug = input.slug as ProgrammeSlug;
       const fees = getFees(slug);

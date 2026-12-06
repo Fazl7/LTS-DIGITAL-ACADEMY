@@ -7,7 +7,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { STATIC_ROUTES } from "../../src/content/routes";
 
-const PAGES = [...STATIC_ROUTES, "/help", "/help?q=plus+two", "/blog/nios-transfer-of-credit"];
+const PAGES = [...STATIC_ROUTES, "/help", "/help?q=plus+two", "/blog/nios-transfer-of-credit?gaps=1"];
 const ml = (p: string) => (p === "/" ? "/ml" : `/ml${p}`);
 
 function watch(page: Page) {
@@ -34,6 +34,10 @@ for (const path of PAGES) {
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow, "sideways scroll").toBeLessThanOrEqual(0);
       if (info.project.name === "android-360") {
+        // Judge final colours, not elements caught mid fade-in: reduced motion turns the reveals off.
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        await page.reload();
+        await page.waitForLoadState("networkidle");
         const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
         expect(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(" | ")}`)).toEqual([]);
       }
@@ -60,11 +64,11 @@ test.describe("security headers", () => {
 
 test.describe("with JavaScript off (spec rule 7)", () => {
   test.use({ javaScriptEnabled: false });
-  test("home, checker and help work as plain HTML", async ({ page }) => {
+  test("home, route picker and help work as plain HTML", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("h1")).toBeVisible();
-    await page.goto("/eligibility-checker");
-    await expect(page.getByRole("radio").first()).toBeVisible();
+    await page.locator(".x-route summary").first().click();
+    await expect(page.locator(".x-route-body a").first()).toBeVisible();
     await page.goto("/help");
     await page.getByLabel("Your question").fill("IGNOU degree");
     await page.getByRole("button", { name: "Search" }).click();
@@ -84,7 +88,7 @@ test.describe("Mentor Assistant", () => {
     await page.locator(".assistant-launch").click();
     const panel = page.getByRole("dialog", { name: "Help assistant" });
     await expect(panel).toBeVisible();
-    await expect(panel).toContainText("An AI assistant");
+    await expect(panel).toContainText("not AI");
     await panel.getByLabel("Ask about courses, fees or eligibility").fill("Can I finish plus two?");
     await panel.getByRole("button", { name: "Send" }).click();
     await expect(panel.getByRole("link", { name: "WhatsApp a mentor" })).toBeVisible();

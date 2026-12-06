@@ -1,54 +1,68 @@
 /**
- * Results & reviews (spec v2 §2, §3 "Credibility"): batch-wise results,
- * each dated and sourced, never a bare percentage; verified public ratings;
- * consented stories, filterable by learner type; convocation gallery.
+ * Results and stories (spec v2 §2, §3 "Credibility"). Totals with their
+ * source and date; results posters by exam session; convocation photos by
+ * year; learner stories. Public reviews stay hidden until the academy has a
+ * Google Business profile (academy decision, 2026-12-06). Batch-wise pass
+ * figures appear only when content/results.json has sourced rows.
  */
 import type { Metadata } from "next";
 import { localePath } from "@/i18n/config";
 import { pageMeta } from "@/i18n/meta";
 import { langOf } from "@/i18n/page";
-import { getPhotos, getResults, getReviewSources, getStories } from "@/lib/trust";
-import { LEARNER_TYPES, LEARNER_TYPE_LABEL, type LearnerType } from "@/lib/trust/types";
+import { getPhotos, getResults, getStories, getStudentCount } from "@/lib/trust";
+import { LEARNER_TYPES, LEARNER_TYPE_LABEL, type LearnerType, type Photo } from "@/lib/trust/types";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { siteCopy } from "@/content/copy/site";
 import { Gallery, StoryGrid } from "@/components/site/proof";
 import { CheckedOn, Gap, JsonLd, PageHeader, Section } from "@/components/site/ui";
+import { newestFirst } from "@/components/x/sections";
+import { ACADEMY_FACTS } from "@/content/academy";
 
 const C = {
   en: {
-    title: "Results and reviews",
-    meta: "Batch-wise exam results with dates and sources, public reviews, and stories our learners agreed to share.",
-    intro: "Only numbers we can show you the source for, and only stories people agreed to share.",
-    resultsH: "Exam results by batch",
-    resultsEmpty: "Batch-wise pass figures with exam session and source",
+    title: "Results and stories",
+    meta: "Live to Smile Digital Academy results: learners and graduates since 2020, results posters by exam session, convocation photos and learner stories.",
+    intro: "Numbers with their source and date, results as we announced them to our learners, and the people behind them.",
+    totalsH: "Since 2020",
+    learners: "learners have studied with us",
+    graduates: "have graduated",
+    convocations: "convocations held, in Kerala and the UAE",
+    passRate: "pass rate across batches",
+    source: "Source: academy admission and result records",
+    resultsH: "Results, by exam session",
+    resultsIntro: "Results posters we shared with our learners after each exam session. Every learner on them passed that session.",
+    batchH: "Pass figures by batch",
     th: ["Exam session", "Programme", "Batch", "Passed", "Checked"],
     passedOf: (p: number, a: number) => `${p} of ${a} who sat the exam`,
-    reviewsH: "Public reviews",
-    reviewsEmpty: "Google review link, rating and count",
-    rating: (r: number, c: number, p: string) => `${r.toFixed(1)} out of 5, from ${c} reviews on ${p}`,
     storiesH: "Stories",
     all: "All",
-    storiesEmpty: "Stories appear here once each learner has given written consent.",
-    convocationH: "Convocation and graduation",
-    convocationEmpty: "Convocation and graduation photos with consent",
+    convocationH: "Convocations",
   },
   ml: {
-    title: "റിസൾട്ടുകളും അഭിപ്രായങ്ങളും",
-    meta: "തീയതിയും ഉറവിടവും സഹിതം ബാച്ച് തിരിച്ചുള്ള റിസൾട്ടുകൾ, പൊതു അഭിപ്രായങ്ങൾ, പഠിതാക്കൾ പങ്കുവെക്കാൻ സമ്മതിച്ച അനുഭവങ്ങൾ.",
-    intro: "ഉറവിടം കാണിക്കാൻ കഴിയുന്ന സംഖ്യകൾ മാത്രം, പങ്കുവെക്കാൻ സമ്മതിച്ച അനുഭവങ്ങൾ മാത്രം.",
-    resultsH: "ബാച്ച് തിരിച്ചുള്ള റിസൾട്ടുകൾ",
-    resultsEmpty: "Batch-wise pass figures with exam session and source",
+    title: "റിസൾട്ടുകളും അനുഭവങ്ങളും",
+    meta: "ലിവ് ടു സ്മൈൽ ഡിജിറ്റൽ അക്കാദമിയുടെ റിസൾട്ടുകൾ: 2020 മുതലുള്ള പഠിതാക്കളും ബിരുദധാരികളും, പരീക്ഷ തിരിച്ചുള്ള റിസൾട്ട് പോസ്റ്ററുകൾ, കോൺവൊക്കേഷൻ ഫോട്ടോകൾ, അനുഭവങ്ങൾ.",
+    intro: "ഉറവിടവും തീയതിയും സഹിതമുള്ള സംഖ്യകൾ, പഠിതാക്കളെ അറിയിച്ച അതേ രൂപത്തിൽ റിസൾട്ടുകൾ, അവയ്ക്കു പിന്നിലെ മനുഷ്യർ.",
+    totalsH: "2020 മുതൽ",
+    learners: "പേർ ഞങ്ങളോടൊപ്പം പഠിച്ചു",
+    graduates: "പേർ പഠനം പൂർത്തിയാക്കി",
+    convocations: "കോൺവൊക്കേഷനുകൾ, കേരളത്തിലും UAE-യിലുമായി",
+    passRate: "ബാച്ചുകളിലുടനീളം വിജയശതമാനം",
+    source: "ഉറവിടം: അക്കാദമിയുടെ അഡ്മിഷൻ, റിസൾട്ട് രേഖകൾ",
+    resultsH: "പരീക്ഷ തിരിച്ചുള്ള റിസൾട്ടുകൾ",
+    resultsIntro: "ഓരോ പരീക്ഷയ്ക്കും ശേഷം പഠിതാക്കളുമായി പങ്കുവെച്ച റിസൾട്ട് പോസ്റ്ററുകൾ. അവയിലുള്ള എല്ലാവരും ആ പരീക്ഷ ജയിച്ചവരാണ്.",
+    batchH: "ബാച്ച് തിരിച്ചുള്ള വിജയം",
     th: ["പരീക്ഷ", "കോഴ്സ്", "ബാച്ച്", "ജയിച്ചവർ", "പരിശോധിച്ചത്"],
     passedOf: (p: number, a: number) => `പരീക്ഷ എഴുതിയ ${a} പേരിൽ ${p} പേർ`,
-    reviewsH: "പൊതു അഭിപ്രായങ്ങൾ",
-    reviewsEmpty: "Google review link, rating and count",
-    rating: (r: number, c: number, p: string) => `${p}-ൽ ${c} അഭിപ്രായങ്ങളിൽ നിന്ന് 5-ൽ ${r.toFixed(1)}`,
     storiesH: "അനുഭവങ്ങൾ",
     all: "എല്ലാം",
-    storiesEmpty: "ഓരോ പഠിതാവും രേഖാമൂലം സമ്മതം നൽകിയാൽ അനുഭവങ്ങൾ ഇവിടെ കാണാം.",
-    convocationH: "കോൺവൊക്കേഷനും ബിരുദദാനവും",
-    convocationEmpty: "Convocation and graduation photos with consent",
+    convocationH: "കോൺവൊക്കേഷനുകൾ",
   },
+};
+
+const byYear = (photos: Photo[]) => {
+  const sorted = newestFirst(photos);
+  const years = [...new Set(sorted.map((p) => p.year))];
+  return years.map((y) => ({ year: y, photos: sorted.filter((p) => p.year === y) }));
 };
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/results-reviews">): Promise<Metadata> {
@@ -61,13 +75,14 @@ export default async function ResultsReviews({ params, searchParams }: PageProps
   const sp = await searchParams;
   const c = C[lang];
   const s = siteCopy[lang];
+  const loc = lang === "ml" ? "ml-IN" : "en-IN";
   const type = (LEARNER_TYPES as readonly string[]).includes(String(sp.type)) ? (sp.type as LearnerType) : null;
+  const count = getStudentCount();
   const results = getResults().sort((a, b) => b.asOf.localeCompare(a.asOf));
-  const reviews = getReviewSources();
   const stories = getStories();
   const shown = type ? stories.filter((x) => x.learnerType === type) : stories;
-  const photos = getPhotos("convocation").concat(getPhotos("graduation")).sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
-  const years = [...new Set(photos.map((p) => p.year))];
+  const convo = getPhotos("convocation").concat(getPhotos("graduation"));
+  const posters = byYear(getPhotos("result"));
   const prog = (slug: string) => (s.programmes as Record<string, string>)[slug] ?? slug;
   const crumbs = [{ label: c.title, path: "/results-reviews" }];
   const base = localePath(lang, "/results-reviews");
@@ -77,9 +92,46 @@ export default async function ResultsReviews({ params, searchParams }: PageProps
       <JsonLd data={breadcrumbJsonLd(lang, crumbs, s.breadcrumbHome)} />
       <PageHeader lang={lang} title={c.title} intro={<p>{c.intro}</p>} crumbs={crumbs} />
 
-      <Section id="results" title={c.resultsH}>
-        {results.length ? (
-          <div className="table-wrap">
+      {count && (
+        <Section id="totals" title={c.totalsH}>
+          <ul className="x-totals">
+            <li>
+              <b>{count.count.toLocaleString(loc)}+</b> {c.learners}
+            </li>
+            {count.graduates ? (
+              <li>
+                <b>{count.graduates.toLocaleString(loc)}+</b> {c.graduates}
+              </li>
+            ) : null}
+            <li>
+              <b>{ACADEMY_FACTS.convocations}</b> {c.convocations}
+            </li>
+            <li>
+              <b>~{ACADEMY_FACTS.passRatePercent}%</b> {c.passRate}
+            </li>
+          </ul>
+          <p className="small muted">
+            {c.source} · <CheckedOn date={count.asOf} lang={lang} />
+          </p>
+        </Section>
+      )}
+
+      <Section id="results" title={c.resultsH} intro={<p>{c.resultsIntro}</p>}>
+        {posters.length ? (
+          posters.map(({ year, photos }) => (
+            <div key={String(year)}>
+              {year && <h3 style={{ marginTop: "1.25rem" }}>{year}</h3>}
+              <Gallery photos={photos} lang={lang} />
+            </div>
+          ))
+        ) : (
+          <Gap id="G03" label="Results posters" />
+        )}
+      </Section>
+
+      {results.length ? (
+        <Section id="batches" title={c.batchH}>
+          <div className="table-wrap" tabIndex={0} role="region" aria-label={c.batchH}>
             <table className="table">
               <thead>
                 <tr>
@@ -107,25 +159,21 @@ export default async function ResultsReviews({ params, searchParams }: PageProps
               </tbody>
             </table>
           </div>
-        ) : (
-          <Gap id="G03" label={c.resultsEmpty} />
-        )}
-      </Section>
+        </Section>
+      ) : (
+        <Gap slot="results" />
+      )}
 
-      <Section id="reviews" title={c.reviewsH}>
-        {reviews.length ? (
-          <ul className="stack">
-            {reviews.map((r) => (
-              <li key={r.url}>
-                <a href={r.url} rel="noopener noreferrer">
-                  {c.rating(r.rating, r.count, r.platform)}
-                </a>{" "}
-                · <CheckedOn date={r.asOf} lang={lang} />
-              </li>
-            ))}
-          </ul>
+      <Section id="convocation" title={c.convocationH}>
+        {convo.length ? (
+          byYear(convo).map(({ year, photos }) => (
+            <div key={String(year)}>
+              {year && <h3 style={{ marginTop: "1.25rem" }}>{year}</h3>}
+              <Gallery photos={photos} lang={lang} />
+            </div>
+          ))
         ) : (
-          <Gap id="G03" label={c.reviewsEmpty} />
+          <Gap slot="convocation-any" />
         )}
       </Section>
 
@@ -142,21 +190,8 @@ export default async function ResultsReviews({ params, searchParams }: PageProps
             ))}
           </nav>
         )}
-        {stories.length === 0 && <Gap id="G04" label="Student stories with written consent">{c.storiesEmpty}</Gap>}
+        {stories.length === 0 && <Gap slot="stories" />}
         <StoryGrid stories={shown} lang={lang} />
-      </Section>
-
-      <Section id="convocation" title={c.convocationH}>
-        {photos.length ? (
-          years.map((y) => (
-            <div key={String(y)}>
-              {y && <h3 style={{ marginTop: "1.25rem" }}>{y}</h3>}
-              <Gallery photos={photos.filter((p) => p.year === y)} lang={lang} />
-            </div>
-          ))
-        ) : (
-          <Gap id="G04" label={c.convocationEmpty} />
-        )}
       </Section>
     </>
   );

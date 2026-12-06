@@ -1,16 +1,19 @@
 /**
- * Programme page — Grounded & Executive (NIOS 10th first; other programmes
- * after approval). Rules keep their source and checked-on date; fees go to
- * the contact section; batch times come from content/batches.json.
+ * Programme page (Grounded & Executive). Rules keep their source and
+ * checked-on date; courses and semester subjects come from the academy's
+ * brochure; our relationship with each board or university is stated in
+ * the words of src/content/bodies.ts; fees go to a counsellor (no amounts);
+ * batch times come from content/batches.json.
  */
 import type { Lang } from "@/i18n/config";
 import { localePath } from "@/i18n/config";
 import { EXEC, PROG_HERO, type ExecCopy } from "@/content/copy/exec";
 import { siteCopy } from "@/content/copy/site";
-import { END_TO_END, programmes, type ProgrammeSlug } from "@/content/programmes";
+import { DOCS_NOTE, END_TO_END, programmes, type ProgrammeSlug } from "@/content/programmes";
+import { bodies, RELATIONSHIP } from "@/content/bodies";
 import { rules } from "@/lib/checker/engine";
 import { checkedOnLabel } from "@/lib/content/publish";
-import { getBatches, getSamples, getStories, getStudentCount } from "@/lib/trust";
+import { getBatches, getStories, getStudentCount } from "@/lib/trust";
 import { breadcrumbJsonLd, courseJsonLd } from "@/lib/seo";
 import { Draft, Gap, JsonLd, Sources, whatsappHref } from "@/components/site/ui";
 import { Icon, type IconName } from "@/components/v3/art";
@@ -21,7 +24,13 @@ import { Btn, Contact, Faq, Fees, Journey, Section, Stories } from "./sections";
 const WHO_ICON: IconName[] = ["book", "users", "globe", "money"];
 const RULE_ICON: IconName[] = ["users", "book", "clock", "doc"];
 
-export function ExecProgramme({ lang, slug, checkerHref }: { lang: Lang; slug: ProgrammeSlug; checkerHref: string }) {
+/** Stories from this programme first, then the rest, so every page has some. */
+function programmeStories(slug: ProgrammeSlug) {
+  const all = getStories();
+  return [...all.filter((st) => st.programme === slug), ...all.filter((st) => st.programme !== slug)].slice(0, 6);
+}
+
+export function ExecProgramme({ lang, slug, demoHref }: { lang: Lang; slug: ProgrammeSlug; demoHref: string }) {
   const p = programmes[slug];
   const x = EXEC[lang] as ExecCopy;
   const hero = PROG_HERO[lang][slug] ?? PROG_HERO[lang]["nios-10th-secondary"];
@@ -48,6 +57,7 @@ export function ExecProgramme({ lang, slug, checkerHref }: { lang: Lang; slug: P
   ].filter((e) => e.t);
   const steps = [
     ["who", n.steps.who],
+    ["courses", lang === "ml" ? "കോഴ്സുകൾ" : "Courses"],
     ["eligibility", n.steps.eligibility],
     ["exams", n.steps.journey],
     ["batches", n.steps.batches],
@@ -87,7 +97,7 @@ export function ExecProgramme({ lang, slug, checkerHref }: { lang: Lang; slug: P
               {n.sub}
             </p>
             <div className="x-cta-row" data-reveal style={{ ["--d" as string]: "600ms" }}>
-              <Btn href={checkerHref} variant="sand" size="lg" icon="arrow">
+              <Btn href={demoHref} variant="sand" size="lg" icon="arrow">
                 {n.primary}
               </Btn>
               <Btn href={askWa} variant="ghost" size="lg" icon="wa" wa>
@@ -174,9 +184,7 @@ export function ExecProgramme({ lang, slug, checkerHref }: { lang: Lang; slug: P
           {p.whoFor.slice(0, 3).map((w, i) => (
             <li key={w.en} className={`x-spot x-bento-${i + 1}`} data-reveal data-tilt="5" style={{ ["--d" as string]: `${i * 90}ms` }}>
               <span className="x-spot-glow" aria-hidden="true" />
-              <span className="x-bento-n" aria-hidden="true">
-                0{i + 1}
-              </span>
+              <span className="x-bento-n" aria-hidden="true" data-n={`0${i + 1}`} />
               <span className="x-ico">
                 <Icon name={WHO_ICON[i % WHO_ICON.length]} />
               </span>
@@ -184,6 +192,78 @@ export function ExecProgramme({ lang, slug, checkerHref }: { lang: Lang; slug: P
             </li>
           ))}
         </ul>
+      </Section>
+
+      {/* Courses, semester subjects, documents, and who awards the certificate */}
+      <Section id="courses" tone="paper" labelledBy="courses-title">
+        <div className="x-head">
+          <Kicker>{lang === "ml" ? "കോഴ്സുകൾ" : "Courses"}</Kicker>
+          <Title id="courses-title" a={lang === "ml" ? "എന്തൊക്കെ" : "What you"} hi={lang === "ml" ? "പഠിക്കാം." : "can study."} />
+        </div>
+        <ul className="x-courses">
+          {p.courses.map((c) => (
+            <li key={`${c.body}-${c.name.en}`} className="x-course" data-reveal>
+              <div className="x-course-top">
+                <h3>{c.name[lang]}</h3>
+                <p className="x-small">
+                  {bodies[c.body].short} · {c.duration[lang]}
+                </p>
+              </div>
+              {c.note && <p>{c.note[lang]}</p>}
+              {c.semesters && (
+                <details className="x-sems">
+                  <summary>{lang === "ml" ? "സെമസ്റ്റർ തിരിച്ചുള്ള വിഷയങ്ങൾ" : "Subjects, semester by semester"}</summary>
+                  <div className="x-sems-grid" lang="en">
+                    {c.semesters.map((sem) => (
+                      <div key={sem.label}>
+                        <h4>{sem.label}</h4>
+                        <ul>
+                          {sem.subjects.map((sub) => (
+                            <li key={sub}>{sub}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="x-small">{lang === "ml" ? "ഉറവിടം: അക്കാദമിയുടെ ONLINE DEGREE ബ്രോഷർ. സർവകലാശാല സിലബസ് പുതുക്കിയാൽ വിഷയങ്ങൾ മാറാം." : "Source: the academy's ONLINE DEGREE brochure. Subjects can change when the university revises its syllabus."}</p>
+                </details>
+              )}
+            </li>
+          ))}
+        </ul>
+        {p.documents && (
+          <div className="x-docs" data-reveal>
+            <h3>{lang === "ml" ? "അഡ്മിഷന് വേണ്ട രേഖകൾ" : "Documents for admission"}</h3>
+            <ul>
+              {p.documents.map((d) => (
+                <li key={d.en}>{d[lang]}</li>
+              ))}
+            </ul>
+            <p className="x-small">{DOCS_NOTE[lang]}</p>
+          </div>
+        )}
+        <div className="x-rel">
+          {p.bodies.map((id) => {
+            const b = bodies[id];
+            const r = RELATIONSHIP[b.relationship];
+            return (
+              <div key={id} className="x-rel-card" data-reveal>
+                {b.logo && <img src={b.logo} alt="" width={56} height={56} loading="lazy" decoding="async" />}
+                <div>
+                  <p className="x-tag">{r.label[lang]}</p>
+                  <p>{r.body(b.short, lang)}</p>
+                  <p className="x-small">
+                    <a href={b.official} rel="noopener noreferrer">
+                      {lang === "ml" ? `${b.short} ഔദ്യോഗിക വെബ്സൈറ്റ്` : `${b.short} official website`}
+                    </a>
+                    {" · "}
+                    <a href={L("/approvals-validity")}>{lang === "ml" ? "അംഗീകാരവും സാധുതയും" : "Approvals and validity"}</a>
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </Section>
 
       {/* Eligibility: tap to reveal each rule with its source */}
@@ -259,8 +339,8 @@ export function ExecProgramme({ lang, slug, checkerHref }: { lang: Lang; slug: P
         </div>
       </Section>
 
-      <Stories lang={lang} stories={getStories().filter((st) => st.programme === slug)} samples={getSamples().filter((sm) => n.sample.test(sm.programme)).concat(getSamples().filter((sm) => !n.sample.test(sm.programme))).slice(0, 8)} />
-      <Fees lang={lang} slot={`fee-${slug}`} />
+      <Stories lang={lang} stories={programmeStories(slug)} />
+      <Fees lang={lang} programme={p.name[lang]} />
       <Faq lang={lang} items={x.faq.items.slice(0, 4)} />
       <Contact lang={lang} />
     </div>

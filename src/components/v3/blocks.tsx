@@ -125,11 +125,13 @@ export function VideoCard({ video, lang }: { video: Video; lang: Lang }) {
 /* ---------------- stories and team ---------------- */
 
 const programmeName: Record<string, { en: string; ml: string }> = {
-  "nios-10th-secondary": { en: "NIOS 10th", ml: "NIOS 10-ാം ക്ലാസ്" },
+  "nios-10th-secondary": { en: "NIOS 10th", ml: "NIOS പത്താം ക്ലാസ്" },
   "nios-plus-two": { en: "NIOS Plus Two", ml: "NIOS പ്ലസ് ടു" },
+  "bosse-jamia-urdu": { en: "BOSSE & Jamia Urdu", ml: "BOSSE & ജാമിഅ ഉർദു" },
   "ignou-programs": { en: "IGNOU", ml: "IGNOU" },
   "jain-university-online": { en: "Jain University Online", ml: "ജെയിൻ യൂണിവേഴ്സിറ്റി ഓൺലൈൻ" },
-  "subharti-teamlease-programs": { en: "SVSU & TeamLease", ml: "SVSU & ടീംലീസ്" },
+  "subharti-university-online": { en: "Subharti University (SVSU)", ml: "സുഭാർതി യൂണിവേഴ്സിറ്റി (SVSU)" },
+  "sngou-calicut-programs": { en: "SNGOU & Calicut University", ml: "SNGOU & കാലിക്കറ്റ് സർവകലാശാല" },
 };
 
 /** Stories wall: tilted, colourful cards; photos and videos join in as they are added. */

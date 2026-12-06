@@ -8,7 +8,7 @@ import { SITE_URL, indexable } from "@/i18n/meta";
 export default function robots(): MetadataRoute.Robots {
   if (!indexable()) return { rules: { userAgent: "*", disallow: "/" } };
   return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/prototypes", "/media/", "/api/", "/eligibility-checker/share", "/ml/eligibility-checker/share"] },
+    rules: { userAgent: "*", allow: "/", disallow: ["/prototypes", "/media/", "/api/"] },
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,
   };

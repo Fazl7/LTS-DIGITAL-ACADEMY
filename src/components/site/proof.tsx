@@ -4,11 +4,11 @@
  * missing, visitors see nothing; the team sees a labelled gap slot.
  */
 import type { ReactNode } from "react";
-import { siteCopy } from "@/content/copy/site";
+import { QuoteCard } from "@/components/x/QuoteCard";
 import type { Lang } from "@/i18n/config";
 import { localePath } from "@/i18n/config";
 import { getPhotos, getReviewSources, getStudentCount } from "@/lib/trust";
-import { LEARNER_TYPE_LABEL, type Photo, type Story, type TeamMember } from "@/lib/trust/types";
+import { type Photo, type Story, type TeamMember } from "@/lib/trust/types";
 import { CheckedOn, Gap } from "./ui";
 
 const fmtDate = (iso: string, lang: Lang) =>
@@ -50,7 +50,7 @@ export function Gallery({ photos, lang, limit }: { photos: Photo[]; lang: Lang; 
           <Picture photo={p} lang={lang} />
           <figcaption>
             {p.caption[lang]}
-            {p.year ? ` · ${p.year}` : ""}
+            {p.year && !p.caption[lang].includes(String(p.year)) ? ` · ${p.year}` : ""}
           </figcaption>
         </figure>
       ))}
@@ -135,48 +135,17 @@ export function ProofStrip({ lang, photos = 4 }: { lang: Lang; photos?: number }
 
 /* ---------------- stories ---------------- */
 
-const storyCopy = {
-  en: { video: "Watch their story", consent: "Shared with their consent." },
-  ml: { video: "അവരുടെ കഥ കാണാം", consent: "അവരുടെ സമ്മതത്തോടെ പങ്കുവെക്കുന്നത്." },
-};
-
-export function StoryCard({ s, lang, programmeName }: { s: Story; lang: Lang; programmeName: string }) {
-  return (
-    <article className="card story">
-      {s.quote && (
-        <blockquote lang={s.quoteLang === "ml" ? "ml-IN" : "en-IN"}>
-          {s.quote.split(/\n+/).map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
-        </blockquote>
-      )}
-      <p className="story-who">
-        {s.firstName} · <span className="muted">{programmeName}</span>
-      </p>
-      {s.learnerType && <p className="muted small">{LEARNER_TYPE_LABEL[s.learnerType][lang]}</p>}
-      {s.videoUrl && (
-        <p>
-          <a href={s.videoUrl} rel="noopener noreferrer">
-            {storyCopy[lang].video}
-          </a>
-        </p>
-      )}
-    </article>
-  );
-}
-
+/** Results page stories: the same clamped quote cards as the home page, as a plain grid (no swipe). */
 export function StoryGrid({ stories, lang }: { stories: Story[]; lang: Lang }) {
-  const name = (slug: string) => (siteCopy[lang].programmes as Record<string, string>)[slug] ?? (lang === "ml" ? "മറ്റു കോഴ്സുകൾ" : "Other programmes");
+  if (!stories.length) return null;
   return (
-    <>
-      {stories.length > 0 && (
-        <div className="card-grid">
-          {stories.map((s) => (
-            <StoryCard key={s.id} s={s} lang={lang} programmeName={name(s.programme)} />
-          ))}
-        </div>
-      )}
-    </>
+    <ul className="x-quotes x-quotes-grid">
+      {stories.map((s) => (
+        <li key={s.id}>
+          <QuoteCard s={s} lang={lang} />
+        </li>
+      ))}
+    </ul>
   );
 }
 

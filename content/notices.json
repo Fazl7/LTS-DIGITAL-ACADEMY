@@ -1,13 +1,53 @@
 {
-  "_help": "Exam dates and alerts from official pages only. date is the exam or deadline date (optional).",
+  "_help": "Exam dates and alerts from official pages only. date is the exam or deadline date (optional). Checked 2026-12-06.",
   "items": [
     {
-      "title_en": "",
-      "title_ml": "",
-      "board": "",
-      "officialUrl": "",
+      "title_en": "NIOS March/April 2027 exams: exam fee without late fee (Rs 300 per subject) until 20 December 2026; with late fee until 10 January 2027 (Notification 78/2026)",
+      "title_ml": "NIOS മാർച്ച്/ഏപ്രിൽ 2027 പരീക്ഷ: ലേറ്റ് ഫീ ഇല്ലാതെ പരീക്ഷാ ഫീസ് (വിഷയത്തിന് ₹300) 2026 ഡിസംബർ 20 വരെ; ലേറ്റ് ഫീയോടെ 2027 ജനുവരി 10 വരെ (വിജ്ഞാപനം 78/2026)",
+      "board": "NIOS",
+      "officialUrl": "https://cdn.nios.ac.in/cms/documents/2026/Nov/19/1795083023_FEES_NOTIFICATION_NOS_78__2026_MARCH__APRIL_27.pdf",
+      "date": "2026-12-20",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "title_en": "NIOS: upload your TMAs for the March/April 2027 exams by 31 January 2027 (Notification 49/2026)",
+      "title_ml": "NIOS: മാർച്ച്/ഏപ്രിൽ 2027 പരീക്ഷയ്ക്കുള്ള TMA 2027 ജനുവരി 31-നകം അപ്‌ലോഡ് ചെയ്യുക (വിജ്ഞാപനം 49/2026)",
+      "board": "NIOS",
+      "officialUrl": "https://cdn.nios.ac.in/cms/documents/2026/Nov/19/1795063186_Notificaton__49_2026_Uploading_of_TMA.pdf",
+      "date": "2027-01-31",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "title_en": "IGNOU December 2026 Term-End Exams: revised date sheet, exams from 25 November 2026 to 14 January 2027",
+      "title_ml": "IGNOU ഡിസംബർ 2026 ടേം-എൻഡ് പരീക്ഷ: പുതുക്കിയ ഡേറ്റ് ഷീറ്റ്, 2026 നവംബർ 25 മുതൽ 2027 ജനുവരി 14 വരെ",
+      "board": "IGNOU",
+      "officialUrl": "https://www.ignou.ac.in/viewFile/SED/notification/Revised-Datesheet-Dec26-30-11-26.pdf",
+      "date": "2027-01-14",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "title_en": "IGNOU January 2027 session: re-registration open until 31 January 2027",
+      "title_ml": "IGNOU ജനുവരി 2027 സെഷൻ: റീ-രജിസ്ട്രേഷൻ 2027 ജനുവരി 31 വരെ",
+      "board": "IGNOU",
+      "officialUrl": "https://onlinerr.ignou.ac.in/",
+      "date": "2027-01-31",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "title_en": "BOSSE: admissions for the April 2027 examinations are open",
+      "title_ml": "BOSSE: ഏപ്രിൽ 2027 പരീക്ഷയ്ക്കുള്ള അഡ്മിഷൻ നടക്കുന്നു",
+      "board": "BOSSE",
+      "officialUrl": "https://www.bosse.ac.in/",
       "date": "",
-      "checkedOn": ""
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "title_en": "SNGOU: pre-registration for the January and July 2027 sessions has started",
+      "title_ml": "SNGOU: ജനുവരി, ജൂലൈ 2027 സെഷനുകളിലേക്കുള്ള പ്രീ-രജിസ്ട്രേഷൻ തുടങ്ങി",
+      "board": "SNGOU",
+      "officialUrl": "https://sgou.ac.in/admission-pre-registration",
+      "date": "",
+      "checkedOn": "2026-12-06"
     }
   ]
 }

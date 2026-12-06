@@ -63,7 +63,6 @@ export function SiteFooter({ lang }: { lang: Lang }) {
         ["/student-portal", f.portal],
       ])}
       {col(f.help, [
-        ["/eligibility-checker", f.checker],
         ["/free-demo-class", f.demo],
         ["/fees", c.nav.fees],
         ["/gulf-nri-admissions", c.nav.gulf],

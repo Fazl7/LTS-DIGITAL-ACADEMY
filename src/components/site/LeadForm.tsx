@@ -1,16 +1,26 @@
 "use client";
-import { useFormAction } from "@/lib/use-form-action";
 /**
- * One small form for callbacks, demo bookings, brochure and checker hand-off.
- * Asks only for what the spec allows, with the consent line beside the
- * button. Works with JS off (plain POST to the Server Action). Nothing is
- * stored by the website: the last step sends the enquiry on WhatsApp.
+ * One small form for callbacks, demo bookings, exam alerts and the checker
+ * hand-off. It ends in WhatsApp: the details are written into a ready message
+ * to the right helpdesk (Gulf numbers go to the UAE helpdesk), and the
+ * visitor presses send. The website stores nothing.
+ *
+ * Flows:
+ * - JS on, valid: WhatsApp opens straight from the submit click (a new tab on
+ *   computers, the app on phones; same tab if a popup blocker stops it). The
+ *   form then shows "press send" with a button to open it again, and a copy
+ *   goes to the team webhook in the background (if one is set).
+ * - JS on, invalid: errors show at once beside each field, focus moves to
+ *   the first one, and what was typed is kept.
+ * - JS off: the form posts to the Server Action, which validates and
+ *   redirects to WhatsApp, or returns the form with errors.
  */
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { submitLead, type LeadState } from "@/app/(site)/[lang]/actions";
 import type { Lang } from "@/i18n/config";
-import type { LeadSource } from "@/lib/leads";
-import { WHATSAPP_NUMBER as WA } from "@/content/contact";
+import { validateLead, type LeadSource } from "@/lib/leads";
+import { LAST_CLASSES, helpdeskFor, leadMessage, waLink } from "@/lib/lead-message";
+import { useFormAction } from "@/lib/use-form-action";
 
 const copy = {
   en: {
@@ -22,6 +32,7 @@ const copy = {
     detailsHint: "Please don't type ID, Aadhaar or bank numbers.",
     consent: "I agree that Live to Smile may contact me on WhatsApp about my studies. I can ask them to delete my details at any time.",
     privacy: "Privacy policy",
+    viaWa: "This opens WhatsApp with your message ready. Just press send.",
     errors: {
       name: "Please write your name.",
       phone: "Please check the WhatsApp number.",
@@ -29,24 +40,16 @@ const copy = {
       details: "Please keep this short, without ID or bank numbers.",
       sensitive: "Please remove ID, Aadhaar or bank numbers. We never need them here.",
       rate: "Too many tries from this connection. Please wait a few minutes, or message us on WhatsApp.",
-      store: "Sorry, we couldn't save this. Please message us on WhatsApp instead.",
       form: "Something went wrong. Please message us on WhatsApp instead.",
     },
-    thanks: "Thank you. A mentor will message you on WhatsApp.",
-    lastStep: "One last step: send this on WhatsApp so a mentor sees it. The message is already written for you.",
-    confirm: "Send it on WhatsApp now",
-    sending: "Sending…",
-    classes: [
-      ["", "Choose…"],
-      ["below-8", "Below 8th"],
-      ["8", "8th"],
-      ["10-pending", "10th, some subjects pending"],
-      ["10", "10th passed"],
-      ["12-pending", "Plus Two, some subjects pending"],
-      ["12", "Plus Two passed"],
-      ["degree", "Degree"],
-      ["unsure", "Not sure"],
-    ],
+    fix: "Please check the highlighted fields.",
+    sentH: "Your message is ready in WhatsApp",
+    sent: (desk: string) => `Press send in WhatsApp so it reaches our ${desk}. A mentor will reply there.`,
+    kerala: "Kerala helpdesk",
+    uae: "UAE helpdesk",
+    again: "Open WhatsApp again",
+    edit: "Change my details",
+    opening: "Opening WhatsApp…",
   },
   ml: {
     name: "നിങ്ങളുടെ പേര്",
@@ -57,6 +60,7 @@ const copy = {
     detailsHint: "ആധാർ, ID, ബാങ്ക് നമ്പറുകൾ എഴുതരുത്.",
     consent: "എന്റെ പഠനവുമായി ബന്ധപ്പെട്ട് ലിവ് ടു സ്മൈൽ എന്നെ WhatsApp-ൽ ബന്ധപ്പെടുന്നതിൽ എനിക്ക് സമ്മതമാണ്. എപ്പോൾ വേണമെങ്കിലും എന്റെ വിവരങ്ങൾ നീക്കം ചെയ്യാൻ ആവശ്യപ്പെടാം.",
     privacy: "സ്വകാര്യതാ നയം",
+    viaWa: "സന്ദേശം തയ്യാറാക്കി WhatsApp തുറക്കും. സെൻഡ് അമർത്തിയാൽ മതി.",
     errors: {
       name: "ദയവായി പേര് എഴുതുക.",
       phone: "WhatsApp നമ്പർ ഒന്നു കൂടി നോക്കുക.",
@@ -64,24 +68,16 @@ const copy = {
       details: "ചുരുക്കി എഴുതുക, ID, ബാങ്ക് നമ്പറുകൾ ഇല്ലാതെ.",
       sensitive: "ആധാർ, ID, ബാങ്ക് നമ്പറുകൾ നീക്കം ചെയ്യുക. ഇവിടെ അവ ആവശ്യമില്ല.",
       rate: "ഒരുപാട് തവണ ശ്രമിച്ചു. കുറച്ച് മിനിറ്റ് കഴിഞ്ഞ് ശ്രമിക്കുക, അല്ലെങ്കിൽ WhatsApp-ൽ സന്ദേശം അയക്കുക.",
-      store: "ക്ഷമിക്കണം, സേവ് ചെയ്യാൻ കഴിഞ്ഞില്ല. WhatsApp-ൽ സന്ദേശം അയക്കുക.",
       form: "എന്തോ പിശക് സംഭവിച്ചു. WhatsApp-ൽ സന്ദേശം അയക്കുക.",
     },
-    thanks: "നന്ദി. ഒരു മെന്റർ WhatsApp-ൽ ബന്ധപ്പെടും.",
-    lastStep: "ഒരു ചുവട് കൂടി: മെന്റർ കാണാൻ ഇത് WhatsApp-ൽ അയക്കുക. സന്ദേശം തയ്യാറാണ്.",
-    confirm: "ഇപ്പോൾ WhatsApp-ൽ അയക്കാം",
-    sending: "അയക്കുന്നു…",
-    classes: [
-      ["", "തിരഞ്ഞെടുക്കുക…"],
-      ["below-8", "8-ാം ക്ലാസിന് താഴെ"],
-      ["8", "8-ാം ക്ലാസ്"],
-      ["10-pending", "10-ാം ക്ലാസ്, ചില വിഷയങ്ങൾ ബാക്കി"],
-      ["10", "10-ാം ക്ലാസ് ജയിച്ചു"],
-      ["12-pending", "പ്ലസ് ടു, ചില വിഷയങ്ങൾ ബാക്കി"],
-      ["12", "പ്ലസ് ടു ജയിച്ചു"],
-      ["degree", "ഡിഗ്രി"],
-      ["unsure", "ഉറപ്പില്ല"],
-    ],
+    fix: "അടയാളപ്പെടുത്തിയ ഭാഗങ്ങൾ ഒന്നു നോക്കുക.",
+    sentH: "നിങ്ങളുടെ സന്ദേശം WhatsApp-ൽ തയ്യാറാണ്",
+    sent: (desk: string) => `ഞങ്ങളുടെ ${desk}-ൽ എത്താൻ WhatsApp-ൽ സെൻഡ് അമർത്തുക. മെന്റർ അവിടെ മറുപടി നൽകും.`,
+    kerala: "കേരള ഹെൽപ്‌ഡെസ്ക്",
+    uae: "UAE ഹെൽപ്‌ഡെസ്ക്",
+    again: "WhatsApp വീണ്ടും തുറക്കാം",
+    edit: "വിവരങ്ങൾ മാറ്റാം",
+    opening: "WhatsApp തുറക്കുന്നു…",
   },
 };
 
@@ -93,53 +89,103 @@ export interface LeadFormProps {
   withName?: boolean;
   withLastClass?: boolean;
   withDetails?: boolean;
-  /** Hidden values sent along (e.g. demo slot, checker route). */
+  /** Hidden values sent along (e.g. checker route). */
   hidden?: Record<string, string>;
-  /** The WhatsApp message offered after saving. */
+  /** First line of the WhatsApp message. */
   whatsappText: string;
   privacyHref: string;
   idPrefix: string;
+  /** Extra fields (e.g. programme and demo batch). Use option values that read well in the message. */
   children?: ReactNode;
-  /** Shown after a successful submit, above the WhatsApp button. */
-  success?: ReactNode;
-  /** Called after a successful submit (client side). */
-  onSuccess?: () => void;
-  /** Hide the WhatsApp confirmation (e.g. alert opt-ins). */
-  noWhatsappConfirm?: boolean;
 }
 
-export function LeadForm({ lang, source, submitLabel, withName = true, withLastClass = true, withDetails = false, hidden = {}, whatsappText, privacyHref, idPrefix, children, success, onSuccess, noWhatsappConfirm = false }: LeadFormProps) {
-  const { state, action, onSubmit, pending } = useFormAction<LeadState>(submitLead, {});
+const get = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
+
+export function LeadForm({ lang, source, submitLabel, withName = true, withLastClass = true, withDetails = false, hidden = {}, whatsappText, privacyHref, idPrefix, children }: LeadFormProps) {
+  // The Server Action is the form's action, so the form works with JS off.
+  const { state, action } = useFormAction<LeadState>(submitLead, {});
   const c = copy[lang];
+  const [clientErrors, setClientErrors] = useState<Record<string, string> | null>(null);
+  const [sent, setSent] = useState<{ url: string; gulf: boolean } | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const sentRef = useRef<HTMLDivElement>(null);
+  const err = clientErrors ?? state.errors ?? {};
   const v = state.values ?? {};
-  const err = state.errors ?? {};
   const id = (k: string) => `${idPrefix}-${k}`;
-  useEffect(() => {
-    if (state.ok) onSuccess?.();
-  }, [state.ok, onSuccess]);
   const msg = (k: string) => {
     const e = err[k];
-    return e ? (c.errors as Record<string, string>)[e] ?? c.errors.form : null;
+    return e ? ((c.errors as Record<string, string>)[e] ?? c.errors.form) : null;
+  };
+  const fieldErrors = Object.keys(err).filter((k) => k !== "form");
+  const formError = err.form ? msg("form") : null;
+
+  // Move focus to the first invalid field, or to the "press send" panel.
+  useEffect(() => {
+    if (sent) sentRef.current?.focus();
+    else if (fieldErrors.length) formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sent, clientErrors, state.errors]);
+
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    if (get(fd, "website")) return; // honeypot
+    const values = { name: get(fd, "name"), phone: get(fd, "phone"), lastClass: get(fd, "lastClass"), details: get(fd, "details") };
+    const check = validateLead({ ...values, consent: !!fd.get("consent"), source }, source !== "notifications");
+    if (!check.ok) {
+      setClientErrors(check.errors);
+      return;
+    }
+    setClientErrors({});
+    const desk = helpdeskFor(check.phone);
+    const text = leadMessage(lang, whatsappText, {
+      ...values,
+      phone: check.phone,
+      programme: get(fd, "programme"),
+      slot: get(fd, "slot"),
+      preferredTime: get(fd, "preferredTime"),
+    });
+    const url = waLink(desk.number, text);
+    // Open WhatsApp now, inside the click, so popup blockers allow it.
+    const win = window.open(url, "_blank");
+    if (win) win.opener = null;
+    else window.location.href = url;
+    setSent({ url, gulf: desk.gulf });
+    // Background copy to the team's webhook (if set); WhatsApp has already opened.
+    fd.set("js", "1");
+    submitLead({}, fd).catch(() => {});
   };
 
-  if (state.ok) {
+  // Clear a field's error as soon as the person edits it.
+  const onInput = (e: FormEvent<HTMLFormElement>) => {
+    const name = (e.target as HTMLInputElement).name;
+    if (name && err[name]) setClientErrors({ ...err, [name]: "" });
+  };
+
+  if (sent) {
     return (
-      <div className="notice" role="status">
-        <p>{state.delivered ? c.thanks : c.lastStep}</p>
-        {success}
-        {(!noWhatsappConfirm || !state.delivered) && (
-        <p style={{ marginTop: "0.75rem" }}>
-          <a className="btn btn-primary" href={`https://wa.me/${WA}?text=${encodeURIComponent(state.whatsappText ?? whatsappText)}`} rel="noopener noreferrer">
-            {c.confirm}
-          </a>
+      <div className="notice lead-sent" role="status" tabIndex={-1} ref={sentRef}>
+        <p>
+          <strong>{c.sentH}</strong>
         </p>
-        )}
+        <p>{c.sent(sent.gulf ? c.uae : c.kerala)}</p>
+        <div className="actions" style={{ marginTop: "0.75rem" }}>
+          <a className="btn btn-primary" href={sent.url} target="_blank" rel="noopener noreferrer">
+            {c.again}
+          </a>
+          <button type="button" className="btn btn-secondary" onClick={() => setSent(null)}>
+            {c.edit}
+          </button>
+        </div>
       </div>
     );
   }
 
+  const invalid = (k: string) => (msg(k) ? true : undefined);
+  const describedBy = (...ids: (string | false)[]) => ids.filter(Boolean).join(" ") || undefined;
+
   return (
-    <form action={action} onSubmit={onSubmit} className="form" noValidate>
+    <form ref={formRef} action={action} onSubmit={onSubmit} onInput={onInput} className="form" noValidate>
       <input type="hidden" name="source" value={source} />
       <input type="hidden" name="lang" value={lang} />
       <input type="hidden" name="whatsappText" value={whatsappText} />
@@ -150,17 +196,21 @@ export function LeadForm({ lang, source, submitLabel, withName = true, withLastC
         <label htmlFor={id("website")}>Website</label>
         <input id={id("website")} name="website" tabIndex={-1} autoComplete="off" />
       </div>
-      {(msg("form") || msg("rate") || msg("store")) && (
+      {(formError || fieldErrors.some((k) => err[k])) && (
         <p className="notice notice-error" role="alert">
-          {msg("form") ?? msg("rate") ?? msg("store")}
+          {formError ?? c.fix}
         </p>
       )}
       {children}
       {withName && (
         <div className="field">
           <label htmlFor={id("name")}>{c.name}</label>
-          <input id={id("name")} name="name" autoComplete="given-name" required maxLength={80} defaultValue={v.name} aria-invalid={!!err.name || undefined} aria-describedby={err.name ? id("name-err") : undefined} />
-          {msg("name") && <p className="field-err" id={id("name-err")}>{msg("name")}</p>}
+          <input id={id("name")} name="name" autoComplete="name" required maxLength={80} defaultValue={v.name} aria-invalid={invalid("name")} aria-describedby={describedBy(!!msg("name") && id("name-err"))} />
+          {msg("name") && (
+            <p className="field-err" id={id("name-err")}>
+              {msg("name")}
+            </p>
+          )}
         </div>
       )}
       <div className="field">
@@ -174,19 +224,23 @@ export function LeadForm({ lang, source, submitLabel, withName = true, withLastC
           required
           maxLength={22}
           defaultValue={v.phone}
-          aria-invalid={!!err.phone || undefined}
-          aria-describedby={`${id("phone-hint")}${err.phone ? ` ${id("phone-err")}` : ""}`}
+          aria-invalid={invalid("phone")}
+          aria-describedby={describedBy(id("phone-hint"), !!msg("phone") && id("phone-err"))}
         />
         <p className="muted small" id={id("phone-hint")}>
           {c.phoneHint}
         </p>
-        {msg("phone") && <p className="field-err" id={id("phone-err")}>{msg("phone")}</p>}
+        {msg("phone") && (
+          <p className="field-err" id={id("phone-err")}>
+            {msg("phone")}
+          </p>
+        )}
       </div>
       {withLastClass && (
         <div className="field">
           <label htmlFor={id("lastClass")}>{c.lastClass}</label>
           <select id={id("lastClass")} name="lastClass" defaultValue={v.lastClass ?? hidden.lastClass ?? ""}>
-            {c.classes.map(([val, label]) => (
+            {LAST_CLASSES[lang].map(([val, label]) => (
               <option key={val} value={val}>
                 {label}
               </option>
@@ -197,23 +251,40 @@ export function LeadForm({ lang, source, submitLabel, withName = true, withLastC
       {withDetails && (
         <div className="field">
           <label htmlFor={id("details")}>{c.details}</label>
-          <textarea id={id("details")} name="details" rows={3} maxLength={500} defaultValue={v.details} aria-describedby={id("details-hint")} />
+          <textarea
+            id={id("details")}
+            name="details"
+            rows={3}
+            maxLength={500}
+            defaultValue={v.details}
+            aria-invalid={invalid("details")}
+            aria-describedby={describedBy(id("details-hint"), !!msg("details") && id("details-err"))}
+          />
           <p className="muted small" id={id("details-hint")}>
             {c.detailsHint}
           </p>
-          {msg("details") && <p className="field-err">{msg("details")}</p>}
+          {msg("details") && (
+            <p className="field-err" id={id("details-err")}>
+              {msg("details")}
+            </p>
+          )}
         </div>
       )}
       <div className="check">
-        <input type="checkbox" id={id("consent")} name="consent" required aria-invalid={!!err.consent || undefined} />
+        <input type="checkbox" id={id("consent")} name="consent" required aria-invalid={invalid("consent")} aria-describedby={describedBy(!!msg("consent") && id("consent-err"))} />
         <label htmlFor={id("consent")} style={{ fontWeight: 400 }}>
           {c.consent} <a href={privacyHref}>{c.privacy}</a>
         </label>
       </div>
-      {msg("consent") && <p className="field-err">{msg("consent")}</p>}
-      <button className="btn btn-primary" type="submit" disabled={pending}>
-        {pending ? c.sending : submitLabel}
+      {msg("consent") && (
+        <p className="field-err" id={id("consent-err")}>
+          {msg("consent")}
+        </p>
+      )}
+      <button className="btn btn-primary" type="submit">
+        {submitLabel}
       </button>
+      <p className="muted small">{c.viaWa}</p>
     </form>
   );
 }

@@ -53,7 +53,7 @@ function NavLinks({ c }: { c: (typeof homeCopy)[Lang] }) {
             <li><a href="/courses/nios-plus-two">NIOS Plus Two</a></li>
             <li><a href="/courses/ignou-programs">IGNOU</a></li>
             <li><a href="/courses/jain-university-online">Jain University Online</a></li>
-            <li><a href="/courses/subharti-teamlease-programs">SVSU &amp; TeamLease</a></li>
+            <li><a href="/courses/subharti-university-online">Subharti University (SVSU)</a></li>
           </ul>
         </details>
       </li>

@@ -68,11 +68,6 @@ export interface Lead {
   details: string | null;
 }
 
-/** The enquiry written into the WhatsApp message the visitor sends, so it reaches the team with no storage on our side. */
-export function leadWhatsappText(base: string, l: Omit<Lead, "phone" | "source">, labels: { name: string; lastClass: string }): string {
-  return [base, l.name && `${labels.name}: ${l.name}`, l.lastClass && `${labels.lastClass}: ${l.lastClass}`, l.details].filter(Boolean).join("\n").slice(0, 900);
-}
-
 /**
  * Optional copy to the team: POST the lead as JSON to LEADS_WEBHOOK_URL
  * (https only, e.g. a form-to-email or sheet endpoint the academy controls).

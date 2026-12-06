@@ -26,7 +26,7 @@ export interface ImageVariant {
 
 export interface Photo {
   id: string;
-  kind: "convocation" | "graduation" | "live-class" | "mentor-session" | "campus" | "other";
+  kind: "convocation" | "graduation" | "live-class" | "mentor-session" | "result" | "campus" | "other";
   year: number | null;
   programme: string | null;
   place: string | null;
@@ -40,7 +40,7 @@ export interface Photo {
 export const LEARNER_TYPES = ["gap-10th", "working-adult", "homemaker", "gulf"] as const;
 export type LearnerType = (typeof LEARNER_TYPES)[number];
 export const LEARNER_TYPE_LABEL: Record<LearnerType, L10n> = {
-  "gap-10th": { en: "10th after a gap", ml: "ഇടവേളയ്ക്കു ശേഷം 10-ാം ക്ലാസ്" },
+  "gap-10th": { en: "10th after a gap", ml: "ഇടവേളയ്ക്കു ശേഷം പത്താം ക്ലാസ്" },
   "working-adult": { en: "Working adult", ml: "ജോലിക്കൊപ്പം പഠനം" },
   homemaker: { en: "Homemaker", ml: "വീട്ടമ്മ" },
   gulf: { en: "Studying from the Gulf", ml: "ഗൾഫിൽ നിന്ന് പഠിക്കുന്നവർ" },

@@ -76,11 +76,11 @@ test.describe("with JavaScript off (spec rule 7)", () => {
     await expect(page.getByRole("radio", { name: "Degree" })).toBeChecked();
   });
 
-  test("Malayalam switch works and is marked as a draft", async ({ page }) => {
+  test("Malayalam switch works and is published without a draft banner", async ({ page }) => {
     await page.goto("/prototypes/warm-notebook");
     await page.getByRole("link", { name: "മലയാളം" }).click();
     await expect(page.locator("[lang='ml'] h1")).toContainText("പൂർത്തിയാക്കാം");
-    await expect(page.getByRole("note")).toContainText("native review");
+    await expect(page.getByText("native review")).toHaveCount(0);
   });
 
   test("404 is kind and offers a way back", async ({ page }) => {

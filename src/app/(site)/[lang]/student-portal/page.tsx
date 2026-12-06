@@ -1,7 +1,8 @@
 /**
- * Student portal gateway (spec v2 §7 "LMS entry"): links to the existing
- * LMS [LMS_PLATFORM]. Until the team supplies it (G08), the page says how
- * to get help logging in. No logins are handled on this website.
+ * Student portal gateway (spec v2 §7 "LMS entry"). The academy's LMS is
+ * Learnyst; learners sign in with email and password. Set LMS_URL to the
+ * Learnyst link once the academy shares it (G08). No logins are handled
+ * on this website.
  */
 import type { Metadata } from "next";
 import { pageMeta } from "@/i18n/meta";
@@ -24,8 +25,10 @@ const C = {
     meta: "Already a student? Go to your classes, recordings and study material.",
     intro: "Already a student? Your classes, recordings and study material are in the student portal.",
     open: "Open the student portal",
-    lmsGap: "[LMS_PLATFORM] link and login method",
-    lmsVisitor: "Your coordinator sends you the portal link on WhatsApp.",
+    lmsGap: "Learnyst portal link (set LMS_URL)",
+    lmsVisitor: "Your coordinator sends you the portal link on WhatsApp when you join.",
+    howH: "How to sign in",
+    how: ["Our learning portal runs on Learnyst.", "Sign in with the email address and password you set up at admission.", "Forgot your password? Use \"Forgot password\" on the sign-in page, or ask your coordinator."],
     helpH: "Trouble logging in?",
     help: "Message your coordinator on WhatsApp. Never share your password with anyone, including us.",
     ask: "Get login help on WhatsApp",
@@ -36,8 +39,10 @@ const C = {
     meta: "ഇപ്പോൾ വിദ്യാർത്ഥിയാണോ? നിങ്ങളുടെ ക്ലാസുകളും റെക്കോർഡിങ്ങുകളും പഠന സാമഗ്രികളും.",
     intro: "ഇപ്പോൾ വിദ്യാർത്ഥിയാണോ? നിങ്ങളുടെ ക്ലാസുകളും റെക്കോർഡിങ്ങുകളും പഠന സാമഗ്രികളും സ്റ്റുഡന്റ് പോർട്ടലിലുണ്ട്.",
     open: "സ്റ്റുഡന്റ് പോർട്ടൽ തുറക്കാം",
-    lmsGap: "[LMS_PLATFORM] link and login method",
-    lmsVisitor: "പോർട്ടൽ ലിങ്ക് നിങ്ങളുടെ കോർഡിനേറ്റർ WhatsApp-ൽ അയക്കും.",
+    lmsGap: "Learnyst portal link (set LMS_URL)",
+    lmsVisitor: "ചേരുമ്പോൾ പോർട്ടൽ ലിങ്ക് നിങ്ങളുടെ കോർഡിനേറ്റർ WhatsApp-ൽ അയക്കും.",
+    howH: "എങ്ങനെ ലോഗിൻ ചെയ്യാം",
+    how: ["ഞങ്ങളുടെ ലേണിങ് പോർട്ടൽ Learnyst-ലാണ്.", "അഡ്മിഷൻ സമയത്ത് നൽകിയ ഇമെയിലും പാസ്‌വേഡും ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യുക.", "പാസ്‌വേഡ് മറന്നോ? ലോഗിൻ പേജിലെ \"Forgot password\" ഉപയോഗിക്കുക, അല്ലെങ്കിൽ കോർഡിനേറ്ററോട് ചോദിക്കുക."],
     helpH: "ലോഗിൻ ചെയ്യാൻ ബുദ്ധിമുട്ടുണ്ടോ?",
     help: "WhatsApp-ൽ കോർഡിനേറ്ററെ അറിയിക്കുക. പാസ്‌വേഡ് ആരുമായും പങ്കുവയ്ക്കരുത്, ഞങ്ങളുമായിപ്പോലും.",
     ask: "WhatsApp-ൽ ലോഗിൻ സഹായം",
@@ -74,6 +79,13 @@ export default async function StudentPortal({ params }: PageProps<"/[lang]/stude
             </Gap>
           </p>
         )}
+      </Section>
+      <Section id="how" title={c.howH}>
+        <ol className="prose" style={{ listStyle: "decimal", paddingLeft: "1.25rem" }}>
+          {c.how.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ol>
       </Section>
       <Section id="help" title={c.helpH}>
         <p>{c.help}</p>

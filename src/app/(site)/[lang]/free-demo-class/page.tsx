@@ -18,11 +18,11 @@ import { Gap, JsonLd, PageHeader, Section, Steps } from "@/components/site/ui";
 
 const C = {
   en: {
-    title: "Book a free demo class",
+    title: "Free demo class and guidance",
     meta: "Join a free live demo class in Malayalam. Pick your course and a time, including Gulf-friendly times. Confirmed on WhatsApp.",
-    intro: "See a real class before you decide. It's free, and you don't need to pay or share any documents.",
+    intro: "See a real class and talk your route through with a counsellor before you decide. It's free, you can ask for any time that suits you, and you don't need to pay or share any documents.",
     how: [
-      { title: "Pick your course and a time", body: "Gulf-friendly times are marked." },
+      { title: "Pick your course and a time", body: "Choose a batch below, or ask for any other time. Gulf-friendly times are marked." },
       { title: "Leave your WhatsApp number", body: "So we can send you the class link." },
       { title: "We confirm on WhatsApp", body: "A mentor confirms the slot and sends the link." },
     ],
@@ -103,10 +103,10 @@ export default async function FreeDemo({ params, searchParams }: PageProps<"/[la
         <LeadForm lang={lang} source="demo" submitLabel={c.book} whatsappText={c.wa} privacyHref={localePath(lang, "/privacy-policy")} idPrefix="demo">
           <div className="field">
             <label htmlFor="demo-programme">{c.stream}</label>
-            <select id="demo-programme" name="programme" defaultValue={pre}>
+            <select id="demo-programme" name="programme" defaultValue={pre ? programmes[pre as keyof typeof programmes]?.name[lang] ?? "" : ""}>
               <option value="">{c.unsure}</option>
               {PROGRAMME_SLUGS.map((s) => (
-                <option key={s} value={s}>
+                <option key={s} value={programmes[s].name[lang]}>
                   {programmes[s].name[lang]}
                 </option>
               ))}
@@ -120,7 +120,7 @@ export default async function FreeDemo({ params, searchParams }: PageProps<"/[la
                   const label = `${b.label[lang]} · ${b.days.map((d) => c.weekdays[d]).join(", ")} ${b.start}–${b.end} IST (${c.uae} ${shift(b.start, "uae")})`;
                   return (
                     <label key={b.id} className="opt">
-                      <input type="radio" name="slot" value={`${b.id} ${label}`} />
+                      <input type="radio" name="slot" value={label} />
                       <span>
                         {label}
                         {b.gulfFriendly && <strong> · {c.gulf}</strong>}
@@ -136,7 +136,7 @@ export default async function FreeDemo({ params, searchParams }: PageProps<"/[la
               <select id="demo-time" name="preferredTime" defaultValue="">
                 <option value="">{c.choose}</option>
                 {c.windows.map(([v, l]) => (
-                  <option key={v} value={v}>
+                  <option key={v} value={l}>
                     {l}
                   </option>
                 ))}

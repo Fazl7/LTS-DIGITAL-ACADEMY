@@ -5,12 +5,13 @@ import map from "./redirect-map.json";
 import { GONE_PATHS, legacyRedirects } from "./index";
 
 const live = readFileSync(join(__dirname, "live-urls.txt"), "utf8").trim().split(/\r?\n/);
-// The 27 routes in the IA (spec v2 §8). A redirect may only point at one of these.
+// The 28 routes in the IA (spec v2 §8, plus BOSSE/Jamia and SNGOU/Calicut). A redirect may only point at one of these.
 const IA = new Set([
   "/", "/about", "/our-team", "/how-we-teach", "/results-reviews", "/virtual-campus", "/contact", "/courses", "/fees",
   "/courses/nios-10th-secondary", "/courses/nios-plus-two", "/courses/ignou-programs",
-  "/courses/jain-university-online", "/courses/subharti-teamlease-programs",
-  "/eligibility-checker", "/free-demo-class", "/resources", "/notifications", "/student-portal",
+  "/courses/jain-university-online", "/courses/subharti-university-online",
+  "/courses/bosse-jamia-urdu", "/courses/sngou-calicut-programs",
+  "/free-demo-class", "/resources", "/notifications", "/student-portal",
   "/gulf-nri-admissions", "/kerala-centers", "/partners", "/blog", "/approvals-validity",
   "/privacy-policy", "/terms", "/refund-policy",
 ]);
@@ -28,7 +29,11 @@ describe("legacy URL map (spec §12, phase 1)", () => {
     }
   });
 
-  it("has exactly 27 IA routes", () => expect(IA.size).toBe(27));
+  it("has exactly 28 IA routes", () => expect(IA.size).toBe(28));
+
+  it("leaves nothing waiting for review", () => {
+    expect(map.entries.filter((e) => e.action === "review")).toEqual([]);
+  });
 
   it("answers out-of-scope pages with 410, never a redirect into academy pages (spec v2 §1)", () => {
     for (const e of map.entries.filter((e) => /article|enneagram|couple|career-interest|consultancy|services|lessons/.test(e.from))) {

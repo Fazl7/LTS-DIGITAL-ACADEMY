@@ -1,210 +1,124 @@
 /**
- * Fees (spec v2 §3 "Pricing", §6 calculator). Fees come only from
- * content/fees/<programme>.json, each with its fee-sheet date. Nothing hidden behind a form. The
- * calculator is a GET form (works with JS off) and never invents a plan:
- * it shows the instalments the team entered, and checks they add up.
+ * Fees. Academy decision (2026-12-06): no fee amounts on the website. Fees
+ * depend on the programme, board or university and subjects, so every
+ * programme gets a "Talk to a counsellor" call and WhatsApp button.
+ * Payment is by bank transfer or UPI only; the site never takes payment.
  */
 import type { Metadata } from "next";
-import { PROGRAMME_SLUGS, programmes, type ProgrammeSlug } from "@/content/programmes";
+import { PROGRAMME_SLUGS, programmes } from "@/content/programmes";
+import { PHONE_DISPLAY, PHONE_TEL, UAE_DISPLAY, UAE_TEL } from "@/content/contact";
 import { localePath } from "@/i18n/config";
 import { pageMeta } from "@/i18n/meta";
 import { langOf } from "@/i18n/page";
-import { getFees } from "@/lib/trust";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { siteCopy } from "@/content/copy/site";
-import { FeeCard, inr } from "@/components/site/FeeCard";
-import { Gap, JsonLd, PageHeader, RuleBox, Section, WhatsAppButton } from "@/components/site/ui";
+import { CardGrid, Card, JsonLd, PageHeader, RuleBox, Section, whatsappHref } from "@/components/site/ui";
 
 const C = {
   en: {
     title: "Fees",
-    meta: "Full fees for every Live to Smile programme, what's included, instalments and EMI, with the date we last checked each one.",
-    intro: "The full fee for each programme, what it includes, and how you can pay. Every fee shows the date we last checked it.",
-    ask: "Ask a mentor for this fee",
-    askWa: (n: string) => `Hello, what is the fee for ${n}?`,
-    calcH: "Fee calculator",
-    calcIntro: "Pick a programme to see the full fee, what's included and the instalments.",
-    programme: "Programme",
-    option: "Course option",
-    show: "Show",
-    choose: "Choose…",
-    total: "Full fee",
-    plan: "Instalments",
-    sum: "Instalments add up to",
-    mismatch: "The instalments don't add up to the full fee. Please confirm with a mentor before paying.",
-    noPlan: "Paid in full, or ask a mentor about instalments.",
-    noFee: "This fee hasn't been added yet.",
-    emiH: "Instalments and EMI, explained",
-    emi: [
-      "Instalments: you pay the fee in parts, on the dates shown on the fee card.",
-      "EMI (monthly payments through a lender): if it is offered for a programme, its fee card says so, with the terms. Read the lender's terms before you sign.",
-      "Board and university fees (for example NIOS registration and exam fees) are paid to the board or university. Each fee card says whether they are included.",
+    meta: "Fees for Live to Smile programmes depend on your course, board or university and subjects. Talk to a counsellor by call or WhatsApp for the full fee. Pay by UPI or bank transfer only.",
+    intro: "Your fee depends on the programme, the board or university, and the subjects you choose. Instead of a price list that may not fit your case, a counsellor explains the full fee for your route, including what the board or university charges, before you join.",
+    talk: "Talk to a counsellor",
+    call: "Call",
+    waText: (n: string) => `Hello, I'd like to know the fee for ${n}.`,
+    includesH: "What the counsellor tells you",
+    includes: [
+      "The full fee for your programme, and what it covers: classes, recordings, study material, mentoring and coordinator support.",
+      "Fees paid to the board or university (registration, exam fees) and whether they are part of your fee.",
+      "The payment dates, so there are no surprises later.",
     ],
-    payH: "Paying",
-    pay: "This website never asks for card or bank details. A mentor explains how to pay when you take admission.",
-    payGap: "Payment gateway and its policies",
+    payH: "How you pay",
+    pay: [
+      "By UPI or bank transfer only, to the academy's account. A counsellor shares the details when you take admission.",
+      "This website never asks for card, UPI PIN or bank details, and we never take payment through a link sent by an unknown number.",
+      "Keep the transaction reference. You get a receipt for every payment.",
+    ],
+    refund: "If something goes wrong on our side, read our refund policy.",
+    refundLink: "Refund policy",
+    gulf: "In the Gulf? Call or WhatsApp our UAE helpdesk:",
   },
   ml: {
     title: "ഫീസ്",
-    meta: "ലിവ് ടു സ്മൈലിന്റെ ഓരോ കോഴ്സിന്റെയും ആകെ ഫീസ്, ഉൾപ്പെടുന്നവ, തവണകൾ, EMI, അവസാനം പരിശോധിച്ച തീയതിയോടെ.",
-    intro: "ഓരോ കോഴ്സിന്റെയും ആകെ ഫീസ്, അതിൽ എന്തൊക്കെ ഉൾപ്പെടുന്നു, എങ്ങനെ അടയ്ക്കാം. ഓരോ ഫീസും അവസാനം പരിശോധിച്ച തീയതിയോടെ.",
-    ask: "ഈ ഫീസ് മെന്ററോട് ചോദിക്കാം",
-    askWa: (n: string) => `നമസ്കാരം, ${n}-ന്റെ ഫീസ് എത്രയാണ്?`,
-    calcH: "ഫീസ് കാൽക്കുലേറ്റർ",
-    calcIntro: "ആകെ ഫീസ്, ഉൾപ്പെടുന്നവ, തവണകൾ എന്നിവ കാണാൻ ഒരു കോഴ്സ് തിരഞ്ഞെടുക്കുക.",
-    programme: "കോഴ്സ്",
-    option: "കോഴ്സ് ഓപ്ഷൻ",
-    show: "കാണിക്കുക",
-    choose: "തിരഞ്ഞെടുക്കുക…",
-    total: "ആകെ ഫീസ്",
-    plan: "തവണകൾ",
-    sum: "തവണകളുടെ ആകെ",
-    mismatch: "തവണകളുടെ ആകെ ഫീസുമായി ഒത്തുപോകുന്നില്ല. പണമടയ്ക്കും മുമ്പ് മെന്ററോട് ഉറപ്പിക്കുക.",
-    noPlan: "ഒറ്റത്തവണയായി അടയ്ക്കാം, അല്ലെങ്കിൽ തവണകളെക്കുറിച്ച് മെന്ററോട് ചോദിക്കാം.",
-    noFee: "ഈ ഫീസ് ഇതുവരെ ചേർത്തിട്ടില്ല.",
-    emiH: "തവണകളും EMI-യും",
-    emi: [
-      "തവണകൾ: ഫീസ് കാർഡിൽ കാണിച്ചിരിക്കുന്ന തീയതികളിൽ ഫീസ് ഭാഗങ്ങളായി അടയ്ക്കാം.",
-      "EMI (ധനകാര്യ സ്ഥാപനം വഴി മാസത്തവണ): ഒരു കോഴ്സിന് ലഭ്യമാണെങ്കിൽ, വ്യവസ്ഥകൾ സഹിതം അതിന്റെ ഫീസ് കാർഡിൽ ഉണ്ടാകും. ഒപ്പിടും മുമ്പ് അവരുടെ വ്യവസ്ഥകൾ വായിക്കുക.",
-      "ബോർഡ്, യൂണിവേഴ്സിറ്റി ഫീസുകൾ (ഉദാ. NIOS രജിസ്ട്രേഷൻ, പരീക്ഷാ ഫീസ്) ബോർഡിനോ യൂണിവേഴ്സിറ്റിക്കോ ആണ് അടയ്ക്കുന്നത്. അവ ഉൾപ്പെടുന്നുണ്ടോ എന്ന് ഓരോ ഫീസ് കാർഡിലും ഉണ്ട്.",
+    meta: "ലിവ് ടു സ്മൈൽ കോഴ്സുകളുടെ ഫീസ് കോഴ്സ്, ബോർഡ് അല്ലെങ്കിൽ യൂണിവേഴ്സിറ്റി, വിഷയങ്ങൾ എന്നിവ അനുസരിച്ച് മാറും. മുഴുവൻ ഫീസ് അറിയാൻ കൗൺസിലറെ വിളിക്കുകയോ WhatsApp ചെയ്യുകയോ ചെയ്യുക. UPI അല്ലെങ്കിൽ ബാങ്ക് ട്രാൻസ്ഫർ മാത്രം.",
+    intro: "കോഴ്സ്, ബോർഡ് അല്ലെങ്കിൽ യൂണിവേഴ്സിറ്റി, തിരഞ്ഞെടുക്കുന്ന വിഷയങ്ങൾ എന്നിവ അനുസരിച്ചാണ് ഫീസ്. എല്ലാവർക്കും ചേരാത്ത ഒരു വിലപ്പട്ടികയ്ക്കു പകരം, ബോർഡോ യൂണിവേഴ്സിറ്റിയോ ഈടാക്കുന്നതുൾപ്പെടെ നിങ്ങളുടെ മുഴുവൻ ഫീസും ചേരുന്നതിനു മുൻപ് കൗൺസിലർ വിശദീകരിക്കും.",
+    talk: "കൗൺസിലറോട് സംസാരിക്കാം",
+    call: "വിളിക്കാം",
+    waText: (n: string) => `നമസ്കാരം, ${n}-ന്റെ ഫീസ് അറിയണം.`,
+    includesH: "കൗൺസിലർ പറഞ്ഞുതരുന്നത്",
+    includes: [
+      "നിങ്ങളുടെ കോഴ്സിന്റെ മുഴുവൻ ഫീസും അതിൽ ഉൾപ്പെടുന്നവയും: ക്ലാസുകൾ, റെക്കോർഡിങ്ങുകൾ, പഠന സാമഗ്രികൾ, മെന്ററിങ്, കോർഡിനേറ്റർ സഹായം.",
+      "ബോർഡിനോ യൂണിവേഴ്സിറ്റിക്കോ അടയ്ക്കുന്ന ഫീസുകൾ (രജിസ്ട്രേഷൻ, പരീക്ഷാ ഫീസ്), അവ നിങ്ങളുടെ ഫീസിൽ ഉൾപ്പെടുന്നുണ്ടോ എന്നും.",
+      "അടയ്ക്കേണ്ട തീയതികൾ, പിന്നീട് അപ്രതീക്ഷിതമായി ഒന്നും വരാതിരിക്കാൻ.",
     ],
-    payH: "പണമടയ്ക്കൽ",
-    pay: "ഈ വെബ്സൈറ്റ് ഒരിക്കലും കാർഡ്, ബാങ്ക് വിവരങ്ങൾ ചോദിക്കില്ല. അഡ്മിഷൻ എടുക്കുമ്പോൾ എങ്ങനെ അടയ്ക്കണമെന്ന് മെന്റർ പറഞ്ഞുതരും.",
-    payGap: "Payment gateway and its policies",
+    payH: "എങ്ങനെ അടയ്ക്കാം",
+    pay: [
+      "UPI അല്ലെങ്കിൽ ബാങ്ക് ട്രാൻസ്ഫർ വഴി മാത്രം, അക്കാദമിയുടെ അക്കൗണ്ടിലേക്ക്. അഡ്മിഷൻ എടുക്കുമ്പോൾ കൗൺസിലർ വിവരങ്ങൾ നൽകും.",
+      "ഈ വെബ്സൈറ്റ് ഒരിക്കലും കാർഡ്, UPI PIN, ബാങ്ക് വിവരങ്ങൾ ചോദിക്കില്ല. അറിയാത്ത നമ്പറിൽ നിന്ന് വരുന്ന ലിങ്ക് വഴി ഞങ്ങൾ പണം വാങ്ങാറില്ല.",
+      "ട്രാൻസാക്ഷൻ റഫറൻസ് സൂക്ഷിക്കുക. ഓരോ പേയ്മെന്റിനും രസീത് ലഭിക്കും.",
+    ],
+    refund: "ഞങ്ങളുടെ ഭാഗത്ത് പിഴവ് സംഭവിച്ചാൽ, റീഫണ്ട് നയം വായിക്കുക.",
+    refundLink: "റീഫണ്ട് നയം",
+    gulf: "ഗൾഫിലാണോ? UAE ഹെൽപ്‌ഡെസ്കിൽ വിളിക്കുകയോ WhatsApp ചെയ്യുകയോ ചെയ്യാം:",
   },
 };
-
-const isSlug = (s: unknown): s is ProgrammeSlug => typeof s === "string" && (PROGRAMME_SLUGS as readonly string[]).includes(s);
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/fees">): Promise<Metadata> {
   const lang = await langOf(params);
   return pageMeta(lang, "/fees", C[lang].title, C[lang].meta);
 }
 
-export default async function Fees({ params, searchParams }: PageProps<"/[lang]/fees">) {
+export default async function Fees({ params }: PageProps<"/[lang]/fees">) {
   const lang = await langOf(params);
-  const sp = await searchParams;
   const c = C[lang];
-  const all = getFees();
-  const chosen = isSlug(sp.programme) ? sp.programme : null;
-  const options = chosen ? all.filter((f) => f.programmeSlug === chosen) : [];
-  const optionIdx = Math.max(0, Math.min(options.length - 1, Number(sp.option) || 0));
-  const fee = options[optionIdx] ?? null;
-  const instalSum = fee ? fee.instalments.reduce((s, i) => s + i.amount, 0) : 0;
+  const L = (p: string) => localePath(lang, p);
   const crumbs = [{ label: c.title, path: "/fees" }];
-
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(lang, crumbs, siteCopy[lang].breadcrumbHome)} />
       <PageHeader lang={lang} title={c.title} intro={<p>{c.intro}</p>} crumbs={crumbs} />
-
-      {PROGRAMME_SLUGS.map((slug) => {
-        const p = programmes[slug];
-        const fs = all.filter((f) => f.programmeSlug === slug);
-        return (
-          <Section key={slug} id={slug} title={p.name[lang]}>
-            {fs.length ? (
-              <div className="card-grid">
-                {fs.map((f) => (
-                  <FeeCard key={f.label.en} fee={f} lang={lang} />
-                ))}
-              </div>
-            ) : (
-              <div style={{ marginTop: "0.75rem" }}>
-                <Gap id="G01" label="fee, instalments, EMI">
-                  <WhatsAppButton lang={lang} label={c.ask} text={c.askWa(p.name[lang])} />
-                </Gap>
-              </div>
-            )}
-          </Section>
-        );
-      })}
-
-      <Section id="calculator" title={c.calcH} intro={c.calcIntro}>
-        <form method="get" action={`${localePath(lang, "/fees")}#calculator`} className="form">
-          <div className="field">
-            <label htmlFor="calc-programme">{c.programme}</label>
-            <select id="calc-programme" name="programme" defaultValue={chosen ?? ""}>
-              <option value="">{c.choose}</option>
-              {PROGRAMME_SLUGS.map((s) => (
-                <option key={s} value={s}>
-                  {programmes[s].name[lang]}
-                </option>
-              ))}
-            </select>
-          </div>
-          {options.length > 1 && (
-            <div className="field">
-              <label htmlFor="calc-option">{c.option}</label>
-              <select id="calc-option" name="option" defaultValue={String(optionIdx)}>
-                {options.map((f, i) => (
-                  <option key={f.label.en} value={i}>
-                    {f.label[lang]}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-          <button className="btn btn-secondary" type="submit">
-            {c.show}
-          </button>
-        </form>
-
-        {chosen && (
-          <div aria-live="polite">
-            {fee ? (
-              <RuleBox lang={lang} title={fee.label[lang]} checkedOn={fee.lastChecked}>
-                <p className="fee-amount">
-                  {c.total}: {inr(fee.total)}
-                </p>
-                {fee.instalments.length ? (
-                  <>
-                    <p className="fee-kicker">{c.plan}</p>
-                    <ol className="prose">
-                      {fee.instalments.map((i) => (
-                        <li key={i.label.en}>
-                          {i.label[lang]}: {inr(i.amount)}
-                          {i.due ? ` (${i.due[lang]})` : ""}
-                        </li>
-                      ))}
-                    </ol>
-                    <p>
-                      {c.sum}: <strong>{inr(instalSum)}</strong>
-                    </p>
-                    {instalSum !== fee.total && <p className="status status-warning">{c.mismatch}</p>}
-                  </>
-                ) : (
-                  <p>{c.noPlan}</p>
-                )}
-                {fee.emiAvailable && fee.emiNote && <p>EMI: {fee.emiNote[lang]}</p>}
-              </RuleBox>
-            ) : (
-              <RuleBox lang={lang}>
-                <p>{c.noFee}</p>
-                <div className="actions" style={{ marginTop: "0.5rem" }}>
-                  <WhatsAppButton lang={lang} label={c.ask} text={c.askWa(programmes[chosen].name[lang])} />
+      <Section id="programmes">
+        <CardGrid>
+          {PROGRAMME_SLUGS.map((s) => {
+            const p = programmes[s];
+            return (
+              <Card key={s} title={p.name[lang]}>
+                <p className="small muted">{p.provider[lang]}</p>
+                <div className="actions">
+                  <a className="x-btn x-btn-primary x-btn-sm" href={whatsappHref(c.waText(p.name[lang]))} target="_blank" rel="noopener noreferrer">
+                    <span className="x-btn-label">{c.talk}</span>
+                  </a>
+                  <a className="x-btn x-btn-ghost x-btn-sm" href={`tel:${PHONE_TEL}`}>
+                    <span className="x-btn-label">
+                      {c.call} {PHONE_DISPLAY}
+                    </span>
+                  </a>
                 </div>
-              </RuleBox>
-            )}
-          </div>
-        )}
-      </Section>
-
-      <Section id="emi" title={c.emiH}>
-        <ul className="prose">
-          {c.emi.map((x) => (
-            <li key={x.slice(0, 16)}>{x}</li>
-          ))}
-        </ul>
-        <p className="muted small" style={{ marginTop: "1rem" }}>
-          <Gap id="G01" label="EMI partner and terms" />
+              </Card>
+            );
+          })}
+        </CardGrid>
+        <p className="small" style={{ marginTop: "1rem" }}>
+          {c.gulf} <a href={`tel:${UAE_TEL}`}>{UAE_DISPLAY}</a>
         </p>
       </Section>
-
-      <Section id="paying" title={c.payH}>
-        <p className="prose">{c.pay}</p>
-        <p style={{ marginTop: "0.5rem" }}>
-          <Gap id="G01" label={c.payGap} />
+      <Section id="includes" title={c.includesH}>
+        <ul className="prose">
+          {c.includes.map((x) => (
+            <li key={x.slice(0, 24)}>{x}</li>
+          ))}
+        </ul>
+      </Section>
+      <Section id="pay" title={c.payH}>
+        <RuleBox lang={lang}>
+          <ul>
+            {c.pay.map((x) => (
+              <li key={x.slice(0, 24)}>{x}</li>
+            ))}
+          </ul>
+        </RuleBox>
+        <p>
+          {c.refund} <a href={L("/refund-policy")}>{c.refundLink}</a>
         </p>
       </Section>
     </>

@@ -21,7 +21,8 @@ export function buildCsp(nonce: string, opts: { dev: boolean; review?: boolean; 
     "media-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
-    "form-action 'self'",
+    // The enquiry forms redirect to WhatsApp when JavaScript is off (wa.me forwards to api.whatsapp.com).
+    "form-action 'self' https://wa.me https://api.whatsapp.com",
     "frame-ancestors 'none'",
     "manifest-src 'self'",
     ...(opts.dev ? [] : ["upgrade-insecure-requests"]),

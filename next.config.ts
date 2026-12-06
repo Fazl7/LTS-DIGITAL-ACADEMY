@@ -42,7 +42,14 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   async redirects() {
-    return process.env.LEGACY_REDIRECTS === "on" ? legacyRedirects() : [];
+    // Pages renamed or removed on the new site itself (always on).
+    const site = [
+      { source: "/eligibility-checker/:path*", destination: "/courses", permanent: true as const },
+      { source: "/ml/eligibility-checker/:path*", destination: "/ml/courses", permanent: true as const },
+      { source: "/courses/subharti-teamlease-programs", destination: "/courses/subharti-university-online", permanent: true as const },
+      { source: "/ml/courses/subharti-teamlease-programs", destination: "/ml/courses/subharti-university-online", permanent: true as const },
+    ];
+    return [...site, ...(process.env.LEGACY_REDIRECTS === "on" ? legacyRedirects() : [])];
   },
 };
 

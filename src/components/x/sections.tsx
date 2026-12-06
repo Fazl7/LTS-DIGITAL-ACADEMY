@@ -4,13 +4,15 @@
  * sections in a row look the same. Every block works without JS.
  */
 import type { ReactNode } from "react";
-import { EXEC, UNIVERSITIES, type ExecCopy } from "@/content/copy/exec";
+import { QuoteCard } from "./QuoteCard";
+import { EXEC, type ExecCopy } from "@/content/copy/exec";
+import { BODY_IDS, bodies, LOGO_SIZE } from "@/content/bodies";
 import { siteCopy } from "@/content/copy/site";
-import { ADDRESS, MAP_URL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from "@/content/contact";
+import { ADDRESS, EMAIL, MAP_URL, PHONE_DISPLAY, PHONE_TEL, SOCIAL, UAE_DISPLAY, UAE_TEL, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from "@/content/contact";
 import { PROGRAMME_SLUGS } from "@/content/programmes";
 import { localePath, type Lang } from "@/i18n/config";
-import type { SampleTestimonial } from "@/lib/content-files/types";
-import type { Story } from "@/lib/trust/types";
+import type { Photo, Story } from "@/lib/trust/types";
+import { Picture } from "@/components/site/proof";
 import { Gap, whatsappHref } from "@/components/site/ui";
 import { LangSwitch } from "@/components/site/LangSwitch";
 import { LiteToggle } from "@/components/site/LiteToggle";
@@ -21,7 +23,19 @@ import { Kicker, Logo, Mark, Title } from "./brand";
 
 const copyOf = (lang: Lang) => EXEC[lang] as ExecCopy;
 
-export function Section({ id, tone = "white", children, labelledBy, className = "" }: { id?: string; tone?: "white" | "paper" | "navy" | "sand" | "lav"; children: ReactNode; labelledBy?: string; className?: string }) {
+export function Section({
+  id,
+  tone = "white",
+  children,
+  labelledBy,
+  className = "",
+}: {
+  id?: string;
+  tone?: "white" | "paper" | "navy" | "sand" | "lav";
+  children: ReactNode;
+  labelledBy?: string;
+  className?: string;
+}) {
   return (
     <section id={id} className={`x-sec x-sec-${tone} ${className}`} aria-labelledby={labelledBy}>
       <div className="x-wrap">{children}</div>
@@ -29,7 +43,23 @@ export function Section({ id, tone = "white", children, labelledBy, className = 
   );
 }
 
-export function Btn({ href, children, variant = "primary", icon, wa = false, magnetic = true, size = "md" }: { href: string; children: ReactNode; variant?: "primary" | "light" | "ghost" | "sand" | "lav"; icon?: IconName | "arrow" | "wa"; wa?: boolean; magnetic?: boolean; size?: "md" | "lg" }) {
+export function Btn({
+  href,
+  children,
+  variant = "primary",
+  icon,
+  wa = false,
+  magnetic = true,
+  size = "md",
+}: {
+  href: string;
+  children: ReactNode;
+  variant?: "primary" | "light" | "ghost" | "sand" | "lav";
+  icon?: IconName | "arrow" | "wa";
+  wa?: boolean;
+  magnetic?: boolean;
+  size?: "md" | "lg";
+}) {
   return (
     <a className={`x-btn x-btn-${variant} x-btn-${size} x-ripple`} href={href} rel={wa ? "noopener noreferrer" : undefined} data-magnetic={magnetic ? "" : undefined}>
       <span className="x-btn-label">{children}</span>
@@ -66,7 +96,7 @@ export function ExecHeader({ lang }: { lang: Lang }) {
     <header className="x-header" data-header>
       <span className="x-scrollbar" data-scrollbar aria-hidden="true" />
       <div className="x-header-in">
-        <a href={home} className="x-home" aria-label={`${s.brand.name} ${s.brand.sub}`}>
+        <a href={home} className="x-home">
           <Logo label="Live to Smile" sub="Digital Academy" />
         </a>
         <nav className="x-nav" aria-label={lang === "ml" ? "പ്രധാന മെനു" : "Main"}>
@@ -81,7 +111,7 @@ export function ExecHeader({ lang }: { lang: Lang }) {
         <div className="x-header-tools">
           <LangSwitch lang={lang} label={s.otherLang} />
           <ThemeToggle lang={lang} />
-          <a className="x-btn x-btn-primary x-btn-sm x-ripple x-header-cta" href="#contact" data-magnetic="">
+          <a className="x-btn x-btn-primary x-btn-sm x-ripple x-header-cta" href={L("/free-demo-class")} data-magnetic="">
             <span className="x-btn-label">{x.cta}</span>
           </a>
           <details className="x-menu" data-menu>
@@ -99,7 +129,10 @@ export function ExecHeader({ lang }: { lang: Lang }) {
                   </li>
                 ))}
                 <li style={{ ["--i" as string]: links.length }}>
-                  <a href="#contact">{x.nav.contact}</a>
+                  <a href={L("/contact")}>{x.nav.contact}</a>
+                </li>
+                <li style={{ ["--i" as string]: links.length + 1 }}>
+                  <a href={L("/free-demo-class")}>{x.cta}</a>
                 </li>
               </ul>
               <a className="x-btn x-btn-sand x-btn-lg" href={whatsappHref(s.whatsappText)} rel="noopener noreferrer">
@@ -118,7 +151,20 @@ export function ExecHeader({ lang }: { lang: Lang }) {
 
 /* ---------------- hero ---------------- */
 
-export function Hero({ lang, count, findHref }: { lang: Lang; count: { count: number; graduates?: number | null; startYear: number; asOf: string } | null; findHref: string }) {
+export function Hero({
+  lang,
+  count,
+  findHref,
+}: {
+  lang: Lang;
+  count: {
+    count: number;
+    graduates?: number | null;
+    startYear: number;
+    asOf: string;
+  } | null;
+  findHref: string;
+}) {
   const x = copyOf(lang).hero;
   const s = siteCopy[lang];
   const loc = lang === "ml" ? "ml-IN" : "en-IN";
@@ -255,26 +301,29 @@ export function Unis({ lang }: { lang: Lang }) {
   const x = copyOf(lang);
   const row = (hidden: boolean) => (
     <ul className="x-marquee-row" aria-hidden={hidden || undefined}>
-      {UNIVERSITIES.map((u) => (
-        <li key={u}>
-          <span className="x-uni">
-            <Mark className="x-uni-mark" />
-            {u}
-          </span>
-        </li>
-      ))}
+      {BODY_IDS.map((id) => {
+        const b = bodies[id];
+        const [w, h] = LOGO_SIZE[id];
+        return (
+          <li key={id}>
+            <span className="x-uni x-uni-logo">
+              {b.logo ? <img src={b.logo} alt={hidden ? "" : b.short} width={Math.round((w * 44) / h)} height={44} loading="lazy" decoding="async" /> : <Mark className="x-uni-mark" />}
+              {(!b.logo || id === "sngou") && <span className="x-uni-name">{b.short}</span>}
+            </span>
+          </li>
+        );
+      })}
     </ul>
   );
   return (
     <section id="unis" className="x-unis" aria-label={x.unis}>
       <p className="x-unis-label">{x.unis}</p>
-      <div className="x-marquee">
+      <div className="x-marquee" tabIndex={0} role="region" aria-label={x.unis}>
         <div className="x-marquee-track">
           {row(false)}
           {row(true)}
         </div>
       </div>
-      <Gap id="G05" label="logo files and permission (names are used for now)" />
     </section>
   );
 }
@@ -293,9 +342,7 @@ export function Who({ lang }: { lang: Lang }) {
         {x.cards.map((c, i) => (
           <li key={c.t} className={`x-spot x-bento-${i + 1}`} data-reveal data-tilt="5" style={{ ["--d" as string]: `${i * 90}ms` }}>
             <span className="x-spot-glow" aria-hidden="true" />
-            <span className="x-bento-n" aria-hidden="true">
-              0{i + 1}
-            </span>
+            <span className="x-bento-n" aria-hidden="true" data-n={`0${i + 1}`} />
             <span className="x-ico">
               <Icon name={c.icon as IconName} />
             </span>
@@ -362,11 +409,31 @@ export function Journey({ lang, steps, kicker, h, hi, id = "how" }: { lang: Lang
 
 /* ---------------- proof: counters ---------------- */
 
-export function Proof({ lang, count, batches }: { lang: Lang; count: { count: number; graduates?: number | null; startYear: number; asOf: string } | null; batches: number }) {
+export function Proof({
+  lang,
+  count,
+  batches,
+}: {
+  lang: Lang;
+  count: {
+    count: number;
+    graduates?: number | null;
+    startYear: number;
+    asOf: string;
+  } | null;
+  batches: number;
+}) {
   const x = copyOf(lang).proof;
   const loc = lang === "ml" ? "ml-IN" : "en-IN";
   const years = new Date().getUTCFullYear() - (count?.startYear ?? 2020);
-  const asOf = count ? new Date(`${count.asOf}T00:00:00Z`).toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "";
+  const asOf = count
+    ? new Date(`${count.asOf}T00:00:00Z`).toLocaleDateString(loc, {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+      })
+    : "";
   const stats = [
     count && { n: count.count, plus: true, label: x.learners },
     count?.graduates && { n: count.graduates, plus: true, label: x.graduates },
@@ -405,45 +472,13 @@ export function Proof({ lang, count, batches }: { lang: Lang; count: { count: nu
   );
 }
 
-/* ---------------- stories: two-row marquee ---------------- */
+/* ---------------- stories ---------------- */
 
-const initials = (n: string) =>
-  n
-    .split(/\s+/)
-    .map((p) => p[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-
-export function Stories({ lang, stories, samples }: { lang: Lang; stories: Story[]; samples: SampleTestimonial[] }) {
+export function Stories({ lang, stories }: { lang: Lang; stories: Story[] }) {
   const x = copyOf(lang).stories;
-  const items = [
-    ...stories.filter((s) => s.quote).map((s) => ({ name: s.firstName, place: "", programme: s.programme, quote: s.quote! })),
-    ...samples.map((s) => ({ name: s.name, place: s.place, programme: s.programme, quote: lang === "ml" ? s.quote_ml : s.quote_en })),
-  ];
+  const items = stories.filter((s) => s.quote);
   if (!items.length) return <Gap slot="stories" />;
-  const half = Math.ceil(items.length / 2);
-  const rows = [items.slice(0, half), items.slice(half)];
-  const card = (t: (typeof items)[number], k: string) => (
-    <figure key={k} className="x-quote">
-      <svg viewBox="0 0 32 24" className="x-quote-mark" aria-hidden="true">
-        <path d="M0 24V14C0 6 4 1 12 0l1 4c-4 1-6 4-6 8h5v12H0Zm19 0V14c0-8 4-13 12-14l1 4c-4 1-6 4-6 8h5v12H19Z" />
-      </svg>
-      <blockquote>{t.quote}</blockquote>
-      <figcaption>
-        <span className="x-avatar" aria-hidden="true">
-          {initials(t.name)}
-        </span>
-        <span>
-          <b>{t.name}</b>
-          <small>
-            {t.programme}
-            {t.place ? ` · ${t.place}` : ""}
-          </small>
-        </span>
-      </figcaption>
-    </figure>
-  );
+  const all = lang === "ml" ? "എല്ലാ അനുഭവങ്ങളും" : "All stories";
   return (
     <section id="stories" className="x-sec x-sec-paper x-stories" aria-labelledby="stories-title">
       <div className="x-wrap">
@@ -451,25 +486,87 @@ export function Stories({ lang, stories, samples }: { lang: Lang; stories: Story
           <Kicker>{x.kicker}</Kicker>
           <Title id="stories-title" a={x.h} hi={x.hi} />
         </div>
-      </div>
-      {rows.map((r, i) => (
-        <div key={i} className={`x-marquee x-marquee-quotes${i ? " is-rev" : ""}`}>
-          <div className="x-marquee-track">
-            <div className="x-marquee-row">{r.map((t) => card(t, t.name))}</div>
-            <div className="x-marquee-row" aria-hidden="true">
-              {r.map((t) => card(t, `${t.name}-dup`))}
-            </div>
-          </div>
+        {/* Grid on tablets and desktops; a swipeable row on phones. */}
+        <div className="x-quotes-scroll" tabIndex={0} role="region" aria-labelledby="stories-title">
+          <ul className="x-quotes">
+            {items.map((s) => (
+              <li key={s.id}>
+                <QuoteCard s={s} lang={lang} />
+              </li>
+            ))}
+          </ul>
         </div>
-      ))}
+        <p className="x-quotes-all">
+          <a href={localePath(lang, "/results-reviews#stories")}>{all} →</a>
+        </p>
+      </div>
     </section>
+  );
+}
+
+/* ---------------- convocations: photo wall ---------------- */
+
+/** Newest first: year folders, then file name (which carries the date). */
+export const newestFirst = (photos: Photo[]) => [...photos].sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || b.id.localeCompare(a.id));
+
+export function Convocations({ lang, photos, limit = 6 }: { lang: Lang; photos: Photo[]; limit?: number }) {
+  const list = newestFirst(photos).slice(0, limit);
+  if (!list.length) return <Gap slot="convocation-any" />;
+  const t =
+    lang === "ml"
+      ? {
+          kicker: "കോൺവൊക്കേഷനുകൾ",
+          h: "അവർ പൂർത്തിയാക്കി.",
+          hi: "ഞങ്ങൾ ആഘോഷിച്ചു.",
+          sub: "കേരളത്തിലും ദുബായിലും അജ്മാനിലുമായി നടന്ന കോൺവൊക്കേഷനുകളിൽ നിന്ന്.",
+          all: "എല്ലാ ഫോട്ടോകളും റിസൾട്ടുകളും",
+        }
+      : {
+          kicker: "Convocations",
+          h: "They finished.",
+          hi: "We celebrated.",
+          sub: "From our convocations across Kerala, Dubai and Ajman.",
+          all: "All photos and results",
+        };
+  return (
+    <Section id="convocations" tone="white" labelledBy="convo-title">
+      <div className="x-head">
+        <Kicker>{t.kicker}</Kicker>
+        <Title id="convo-title" a={t.h} hi={t.hi} />
+        <p className="x-lead" data-reveal>
+          {t.sub}
+        </p>
+      </div>
+      <ul className="x-convo">
+        {list.map((p, i) => (
+          <li key={p.id} data-reveal style={{ ["--d" as string]: `${i * 80}ms` }}>
+            <figure>
+              <Picture photo={p} lang={lang} sizes="(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw" />
+              <figcaption>{p.caption[lang]}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <p className="x-convo-more">
+        <Btn href={localePath(lang, "/results-reviews")} variant="ghost" icon="arrow">
+          {t.all}
+        </Btn>
+      </p>
+    </Section>
   );
 }
 
 /* ---------------- fees: message us ---------------- */
 
-export function Fees({ lang, slot }: { lang: Lang; slot?: string }) {
+export function Fees({ lang, programme }: { lang: Lang; programme?: string }) {
   const x = copyOf(lang).fees;
+  const waText = programme
+    ? lang === "ml"
+      ? `നമസ്കാരം, ${programme}-ന്റെ ഫീസ് അറിയണം.`
+      : `Hello, I'd like to know the fee for ${programme}.`
+    : lang === "ml"
+      ? "നമസ്കാരം, കോഴ്സ് ഫീസ് അറിയണം."
+      : "Hello, I'd like to know the course fees.";
   return (
     <Section id="fees" tone="white" labelledBy="fees-title">
       <div className="x-fees" data-reveal>
@@ -477,10 +574,14 @@ export function Fees({ lang, slot }: { lang: Lang; slot?: string }) {
           <Kicker>{x.kicker}</Kicker>
           <Title id="fees-title" a={x.h} hi={x.hi} />
           <p className="x-lead">{x.body}</p>
-          <Btn href="#contact" variant="primary" size="lg" icon="arrow">
-            {x.cta}
-          </Btn>
-          {slot && <Gap slot={slot} />}
+          <div className="x-cta-row">
+            <Btn href={whatsappHref(waText)} variant="primary" size="lg" icon="wa" wa>
+              {x.cta}
+            </Btn>
+            <Btn href={`tel:${PHONE_TEL}`} variant="ghost" size="lg" icon="phone">
+              {lang === "ml" ? `വിളിക്കാം: ${PHONE_DISPLAY}` : `Call ${PHONE_DISPLAY}`}
+            </Btn>
+          </div>
         </div>
         <ul className="x-fees-points">
           {x.points.map((p, i) => (
@@ -560,6 +661,24 @@ export function Contact({ lang }: { lang: Lang }) {
             </li>
             <li>
               <span className="x-ico is-dark">
+                <Icon name="globe" />
+              </span>
+              <span>
+                <small>{lang === "ml" ? "UAE ഹെൽപ്‌ഡെസ്ക് (കോൾ, WhatsApp)" : "UAE helpdesk (call, WhatsApp)"}</small>
+                <a href={`tel:${UAE_TEL}`}>{UAE_DISPLAY}</a>
+              </span>
+            </li>
+            <li>
+              <span className="x-ico is-dark">
+                <Icon name="doc" />
+              </span>
+              <span>
+                <small>{lang === "ml" ? "ഇമെയിൽ" : "Email"}</small>
+                <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              </span>
+            </li>
+            <li>
+              <span className="x-ico is-dark">
                 <Icon name="map" />
               </span>
               <span>
@@ -633,22 +752,39 @@ export function ExecFooter({ lang }: { lang: Lang }) {
               <a href={`https://wa.me/${WHATSAPP_NUMBER}`} rel="noopener noreferrer">
                 WhatsApp
               </a>
+              <a href={`tel:${UAE_TEL}`}>
+                {lang === "ml" ? "UAE ഹെൽപ്‌ഡെസ്ക്" : "UAE helpdesk"}: {UAE_DISPLAY}
+              </a>
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             </address>
+            <ul className="x-social" aria-label={lang === "ml" ? "സോഷ്യൽ മീഡിയ" : "Social media"}>
+              {SOCIAL.map((so) => (
+                <li key={so.id}>
+                  <a href={so.href} rel="noopener noreferrer">
+                    {so.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-          {col(x.cols.learn, [...PROGRAMME_SLUGS.map((sl): [string, string] => [`/courses/${sl}`, s.programmes[sl]]), ["/eligibility-checker", f.checker]])}
+          {col(x.cols.learn, [...PROGRAMME_SLUGS.map((sl): [string, string] => [`/courses/${sl}`, s.programmes[sl]])])}
           {col(x.cols.academy, [
             ["/about", f.about],
             ["/our-team", f.team],
             ["/results-reviews", f.results],
             ["/virtual-campus", f.campus],
             ["/blog", f.blog],
-            ["/student-portal", f.portal, <Gap key="g08" id="G08" label="LMS or app details and the login method" />],
+            ["/student-portal", f.portal],
           ])}
           {col(x.cols.help, [
             ["/free-demo-class", f.demo],
+            ["/contact", lang === "ml" ? "ബന്ധപ്പെടാം" : "Contact us"],
+            ["/fees", s.nav.fees],
+            ["/resources", s.nav.resources],
             ["/gulf-nri-admissions", s.nav.gulf],
+            ["/partners", lang === "ml" ? "ബോർഡുകളും യൂണിവേഴ്സിറ്റികളും" : "Boards and universities"],
             ["/approvals-validity", f.approvals],
-            ["/privacy-policy", f.privacy, <Gap key="g11" id="G11" label="privacy, terms and refund text" />],
+            ["/privacy-policy", f.privacy],
             ["/terms", f.terms],
             ["/refund-policy", f.refund],
           ])}

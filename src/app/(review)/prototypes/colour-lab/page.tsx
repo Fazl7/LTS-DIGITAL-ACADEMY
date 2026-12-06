@@ -18,7 +18,7 @@ import { V3_PAIRS, V3_PALETTES, V3_SITE_PALETTE, contrast, v3Css, v3Palettes, ty
 import type { Lang } from "@/lib/checker/engine";
 import { HeroScene, IconChip, LearnerArt } from "@/components/v3/art";
 import { Counter } from "@/components/v3/blocks";
-import { CourseFinder } from "@/components/v3/CourseFinder";
+import { RoutePicker } from "@/components/x/RoutePicker";
 import { CopyTokens } from "./CopyTokens";
 
 export const metadata: Metadata = { title: "Colour Lab" };
@@ -169,7 +169,7 @@ export default async function ColourLab({ searchParams }: { searchParams: Sp }) 
                 </span>
               </p>
             </div>
-            <CourseFinder lang={lang} action="/eligibility-checker" whatsappNumber={WHATSAPP_NUMBER} />
+            <RoutePicker lang={lang} />
           </div>
         </section>
 

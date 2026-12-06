@@ -1,5 +1,5 @@
 {
-  "_help": "From the live site (\"Mohammed Yasar\", BSc Psychology 2nd Year). Held back until written consent is recorded below (G04). Check programme and learnerType.",
+  "_help": "From the live site (\"Mohammed Yasar\", BSc Psychology 2nd Year). Consent confirmed by the academy office (2026-12-06).",
   "firstName": "Mohammed",
   "programme": "other",
   "learnerType": "",
@@ -9,9 +9,9 @@
   "video": "",
   "videoUrl": "",
   "consent": {
-    "given": false,
-    "recordedBy": "",
-    "date": "",
+    "given": true,
+    "recordedBy": "Live to Smile Digital Academy office",
+    "date": "2026-12-06",
     "minor": false,
     "guardianConsent": false
   }

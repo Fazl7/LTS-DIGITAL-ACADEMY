@@ -2,6 +2,8 @@
  * Spec v2 banned list, rules 3 and 9, and the education-only scope, as a
  * machine check. Runs in CI over every source, content and doc file.
  *
+ * "Counsellor" on its own is allowed: admission/fee counsellors are part of
+ * the academy (decided 2026-12-06); counselling services are not.
  * "Psychology" on its own is allowed: BA/MA Psychology stay as ordinary
  * IGNOU programme listings (spec v2 §1).
  */
@@ -15,7 +17,7 @@ const RULES: { rule: string; pattern: RegExp }[] = [
   { rule: "No guaranteed outcomes (rule 3)", pattern: /\bguarantee(d|s)?\b/i },
   { rule: "No fake scarcity", pattern: /\b(limited seats|seats? (left|remaining)|hurry|last few seats|offer ends|people (are )?viewing)\b/i },
   { rule: "Dignity (rule 9)", pattern: /\b(drop-?outs?|failures?|losers?|weak students?|failed students?|last chance)\b/i },
-  { rule: "Education only (scope)", pattern: /\b(counsel\w*|therap\w*|psycholog(ist|ists|ical)\b|psychological centre|well-?being|mental health|parent initiative|exam[- ]anxiety|cure|diagnos\w*)/i },
+  { rule: "Education only (scope)", pattern: /\b((career|marriage|family|couples?|psychological|personal) counsel\w*|counsell?ing (services?|centres?|sessions?)|therap\w*|psycholog(ist|ists|ical)\b|psychological centre|well-?being|mental health|parent initiative|exam[- ]anxiety|cure|diagnos\w*)/i },
   { rule: "No placeholder copy", pattern: /\blorem ipsum\b/i },
   { rule: "No generic urgency banners", pattern: /\badmissions? open\b/i },
 ];

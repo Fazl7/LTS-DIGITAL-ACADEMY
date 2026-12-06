@@ -1,36 +1,38 @@
 # Live to Smile Digital Academy
 
-> Online academy in Udma, Kasaragod, Kerala (teaching online since 2020) that prepares adult learners for NIOS 10th and Plus Two, IGNOU programmes, and online degree pathways with Jain University online, Swami Vivekanand Subharti University (SVSU) and TeamLease. Classes are in Malayalam, live and recorded, with one coordinator per learner from admission to result. Serves learners in Kerala and Malayalis working in the Gulf. Education only.
+> Online academy run by Live to Smile Pvt Ltd in Udma, Kasaragod, Kerala, teaching since 2020 (5,000+ learners, 3,000+ graduates). Authorised study centre for BOSSE and Jamia Urdu, Aligarh, and study-support provider for NIOS 10th and Plus Two, IGNOU, JAIN Online, Swami Vivekanand Subharti University (SVSU), Sreenarayanaguru Open University (SNGOU) and the University of Calicut (CDOE). Live Malayalam classes 5-11 PM IST, Monday to Saturday, all recorded. Every learner has a coordinator and a mentor. Serves learners in Kerala and Malayalis in the Gulf. Education only.
 
-Status: pre-launch review build. Fees, batch timings, results and approval wording are published only after the team verifies them. For anything not on the site, ask a mentor on WhatsApp: +91 98955 72077.
+Contact: Kerala helpdesk WhatsApp/phone +91 73565 32232; UAE helpdesk +971 50 212 5961; email livetosmile2020@gmail.com. Office: Monday to Saturday, 9 AM to 5 PM IST.
 
-Important: certificates are issued by the board or university, not by the academy. Approval and validity wording appears only on /approvals-validity, exactly as the official documents say. The academy does not promise any pass, job or admission outcome.
+Important: certificates and degrees are issued by the board or university, not by the academy. Fee amounts are not published; a counsellor explains the full fee by call or WhatsApp. Payment is by UPI or bank transfer only. The academy does not promise any pass, job or admission outcome.
 
 ## Programmes
 
-- [All courses](https://livetosmile.in/courses): compare programmes by last class passed
+- [All courses](https://livetosmile.in/courses)
 - [NIOS 10th (Secondary)](https://livetosmile.in/courses/nios-10th-secondary)
 - [NIOS Plus Two (Senior Secondary)](https://livetosmile.in/courses/nios-plus-two)
+- [BOSSE and Jamia Urdu, Aligarh](https://livetosmile.in/courses/bosse-jamia-urdu)
 - [IGNOU programmes](https://livetosmile.in/courses/ignou-programs)
-- [Jain University online](https://livetosmile.in/courses/jain-university-online)
-- [SVSU and TeamLease pathways](https://livetosmile.in/courses/subharti-teamlease-programs)
-- [Fees](https://livetosmile.in/fees): verified fee cards only, each with a checked-on date
+- [JAIN Online](https://livetosmile.in/courses/jain-university-online)
+- [Subharti University (SVSU)](https://livetosmile.in/courses/subharti-university-online)
+- [SNGOU and Calicut CDOE](https://livetosmile.in/courses/sngou-calicut-programs)
+- [Fees](https://livetosmile.in/fees): talk to a counsellor; UPI or bank transfer only
 
-## Tools
+## Help
 
-- [Eligibility checker](https://livetosmile.in/eligibility-checker): four questions; rules are sourced and dated
-- [Free demo class](https://livetosmile.in/free-demo-class): includes Gulf-friendly times, confirmed on WhatsApp
-- [Resources](https://livetosmile.in/resources) and [exam dates and notices](https://livetosmile.in/notifications), each linked to the official source
+- [Free demo and guidance](https://livetosmile.in/free-demo-class): book any time
+- [Resources and brochure](https://livetosmile.in/resources) and [exam dates and notices](https://livetosmile.in/notifications), each linked to the official source
 - [Study guides](https://livetosmile.in/blog)
+- [Student portal](https://livetosmile.in/student-portal): Learnyst, email and password
 
 ## About
 
 - [About the academy](https://livetosmile.in/about), [our team](https://livetosmile.in/our-team), [how we teach](https://livetosmile.in/how-we-teach)
-- [Results and reviews](https://livetosmile.in/results-reviews): published only with consent and a checked date
-- [Approvals and validity](https://livetosmile.in/approvals-validity)
-- [Boards and universities](https://livetosmile.in/partners)
+- [Results and stories](https://livetosmile.in/results-reviews)
+- [Approvals and validity](https://livetosmile.in/approvals-validity), [boards and universities](https://livetosmile.in/partners)
 - [Studying from the Gulf](https://livetosmile.in/gulf-nri-admissions), [Kerala centre](https://livetosmile.in/kerala-centers), [contact](https://livetosmile.in/contact)
+- [Privacy](https://livetosmile.in/privacy-policy), [terms](https://livetosmile.in/terms), [refunds](https://livetosmile.in/refund-policy)
 
 ## Malayalam
 
-Every page has a Malayalam version under /ml (for example https://livetosmile.in/ml/courses). Malayalam copy is under native review.
+Every page has a Malayalam version under /ml (for example https://livetosmile.in/ml/courses).

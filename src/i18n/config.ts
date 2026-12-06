@@ -19,8 +19,8 @@ export function localePath(lang: Lang, path: string): string {
 
 export const HTML_LANG: Record<Lang, string> = { en: "en-IN", ml: "ml-IN" };
 
-/** Machine/agent-drafted Malayalam stays marked until a native speaker signs off (G18). */
-export const ML_REVIEWED = false;
+/** The academy chose to publish the Malayalam as it stands (2026-12-06). */
+export const ML_REVIEWED = true;
 
 /** Pick the string for a language from a {en, ml} pair. */
 export type L10n<T = string> = { en: T; ml: T };

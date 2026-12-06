@@ -25,7 +25,7 @@ const C = {
     none: "Nothing on our checked pages matches that. A mentor can answer it.",
     common: "Common questions",
     faq: [
-      ["Can I still finish my 10th or Plus Two?", "/eligibility-checker"],
+      ["Can I still finish my 10th or Plus Two?", "/courses"],
       ["Which course fits me?", "/courses"],
       ["What are the fees?", "/fees"],
       ["How do classes work?", "/how-we-teach"],
@@ -44,7 +44,7 @@ const C = {
     none: "പരിശോധിച്ച പേജുകളിൽ ഇതിന് ഉത്തരമില്ല. ഒരു മെന്റർ മറുപടി നൽകും.",
     common: "സാധാരണ ചോദ്യങ്ങൾ",
     faq: [
-      ["ഇനിയും 10-ാം ക്ലാസോ പ്ലസ് ടുവോ പൂർത്തിയാക്കാമോ?", "/eligibility-checker"],
+      ["ഇനിയും പത്താം ക്ലാസോ പ്ലസ് ടുവോ പൂർത്തിയാക്കാമോ?", "/courses"],
       ["എനിക്ക് യോജിച്ച കോഴ്സ് ഏത്?", "/courses"],
       ["ഫീസ് എത്ര?", "/fees"],
       ["ക്ലാസുകൾ എങ്ങനെ?", "/how-we-teach"],

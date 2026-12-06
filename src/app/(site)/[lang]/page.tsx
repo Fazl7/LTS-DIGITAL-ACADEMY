@@ -13,13 +13,13 @@ import { WHATSAPP_NUMBER } from "@/content/contact";
 import { localePath } from "@/i18n/config";
 import { pageMeta } from "@/i18n/meta";
 import { langOf } from "@/i18n/page";
-import { getBatches, getCatalogue, getSamples, getStories, getStudentCount } from "@/lib/trust";
+import { getBatches, getCatalogue, getPhotos, getStories, getStudentCount } from "@/lib/trust";
 import { orgJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/site/ui";
-import { CourseFinder } from "@/components/v3/CourseFinder";
+import { RoutePicker } from "@/components/x/RoutePicker";
 import { Kicker, Title } from "@/components/x/brand";
 import { Batches, Catalogue } from "@/components/x/interactive";
-import { Contact, Faq, Fees, Hero, Journey, Proof, Section, Stories, Unis, Who } from "@/components/x/sections";
+import { Contact, Convocations, Faq, Fees, Hero, Journey, Proof, Section, Stories, Unis, Who } from "@/components/x/sections";
 
 export const revalidate = 3600;
 
@@ -30,7 +30,7 @@ const META = {
   },
   ml: {
     title: "ലിവ് ടു സ്മൈൽ ഡിജിറ്റൽ അക്കാദമി · ഓൺലൈൻ 10, പ്ലസ് ടു, ഡിഗ്രി, പിജി",
-    desc: "10-ാം ക്ലാസ്, പ്ലസ് ടു, ഡിഗ്രി, പിജി ഓൺലൈനായി, മലയാളത്തിൽ ലൈവ് ക്ലാസുകളോടെ, ഒരു മെന്ററോടൊപ്പം. കേരളത്തിനും ഗൾഫിനും, 2020 മുതൽ.",
+    desc: "പത്താം ക്ലാസ്, പ്ലസ് ടു, ഡിഗ്രി, പിജി ഓൺലൈനായി, മലയാളത്തിൽ ലൈവ് ക്ലാസുകളോടെ, ഒരു മെന്ററോടൊപ്പം. കേരളത്തിനും ഗൾഫിനും, 2020 മുതൽ.",
   },
 };
 
@@ -71,7 +71,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </p>
           </div>
           <div className="x-glass" data-reveal>
-            <CourseFinder lang={lang} action={L("/eligibility-checker")} whatsappNumber={WHATSAPP_NUMBER} />
+            <RoutePicker lang={lang} />
           </div>
         </div>
       </Section>
@@ -112,7 +112,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </Section>
 
-      <Stories lang={lang} stories={getStories()} samples={getSamples()} />
+      <Stories lang={lang} stories={getStories()} />
+      <Convocations lang={lang} photos={getPhotos("convocation")} />
       <Fees lang={lang} />
       <Faq lang={lang} items={x.faq.items} />
       <Contact lang={lang} />

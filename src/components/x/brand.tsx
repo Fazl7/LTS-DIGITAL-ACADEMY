@@ -20,7 +20,7 @@ export function Logo({ label, sub }: { label: string; sub: string }) {
     <span className="x-logo">
       <Mark />
       <span className="x-logo-text">
-        <span className="x-logo-name">{label}</span>
+        <span className="x-logo-name">{label}</span>{" "}
         <span className="x-logo-sub">{sub}</span>
       </span>
     </span>

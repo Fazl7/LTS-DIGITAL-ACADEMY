@@ -19,7 +19,7 @@ The to-do list of what is still missing is **`docs/GAPS.md`**, regenerated on ev
 | Student count | `student-count.json` | Home, About, programme pages, Results |
 | Pass figures | `results.json` | Results, programme pages |
 | Review ratings | `reviews.json` | Home, Results |
-| Fees | `fees/<programme>.json` (one per programme) | Fees, programme pages, Home |
+| Fees | not shown (academy decision 2026-12-06: counsellor call/WhatsApp instead) | — |
 | Help-desk hours | `hours.json` | header badge, Home, Contact, Gulf |
 | Class timings | `batches.json` | programme pages, demo booking, Gulf |
 | Exam dates and notices | `notices.json` | Notifications |
@@ -72,4 +72,4 @@ Copy `stories/_template.json` to `stories/anu.json` and fill it in. The seven st
 }
 ```
 
-`learnerType` is one of `gap-10th`, `working-adult`, `homemaker`, `gulf`. `programme` is one of `nios-10th-secondary`, `nios-plus-two`, `ignou-programs`, `jain-university-online`, `subharti-teamlease-programs` (or `other`).
+`learnerType` is one of `gap-10th`, `working-adult`, `homemaker`, `gulf`. `programme` is one of `nios-10th-secondary`, `nios-plus-two`, `bosse-jamia-urdu`, `ignou-programs`, `jain-university-online`, `subharti-university-online`, `sngou-calicut-programs` (or `other`).

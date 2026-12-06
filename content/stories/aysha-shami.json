@@ -1,17 +1,17 @@
 {
-  "_help": "From the live site (\"Aysha Shami\", +2 B1). Held back until written consent is recorded below (G04). Check programme and learnerType.",
+  "_help": "From the live site (\"Aysha Shami\", +2 B1). Consent confirmed by the academy office (2026-12-06).",
   "firstName": "Aysha",
   "programme": "nios-plus-two",
-  "learnerType": "",
+  "learnerType": "gulf",
   "quote": "താങ്ങളുടെ അന്വേഷണങ്ങൾ ഇവിടെ അവസാനിക്കുന്നു’ ഈ പരസ്യവാചകം മുടങ്ങിപ്പോയ വിദ്യാഭ്യാസത്തെ ക്കുറിച്ചാണെങ്കിൽ ലീവ് ടു സ്മൈലിന് ഏറ്റവും അനുയോജ്യമാകുന്നതാണ്‌. കാരണം ജീവിതത്തിന്റെ കൈപേറിയ അനുഭവങ്ങൾ താണ്ടി കാലങ്ങൾക്ക് ശേഷമാണ് ഭർത്താവും മക്കളുമൊത്ത് സന്തോഷത്തോടെ വിദേശത്ത് ജീവിതം തുടങ്ങിയത്. അപ്പോഴും എന്റെ പഠനമെന്ന വലിയ സ്വപ്നം ഒരു നീറ്റലായ് ഉള്ളിന്റെയുള്ളിൽ ഉണ്ടായിരുന്നു. പഠനം തുടരാൻ വേണ്ടി പലയിടത്തും അന്വോഷണങ്ങൾ തുടർന്നു കൊണ്ടേയിന്നു. വർഷങ്ങൾ നീണ്ട അന്വോഷണങ്ങൾക്കൊടുവിലാണ് ലിവ് ടു സ്മൈലിൽ എത്തിച്ചേരുന്നത്. ആദ്യ മാസ ലീഡറാവാനുള്ള അവസരം ലഭിച്ചു പിന്നീടുള്ള എന്റെ പഠന ജീവിതം സ്വപ്നം പോലെയായിരുന്നു. പഴയ കലാലയ ജീവിതത്തിലേക്ക് തിരിച്ചുപോയത് പോലെ.. മക്കൾ.. ഭർത്താവ്.. ജോലി.. മറ്റു ആക്ടിവിറ്റികൾക്കിടയിൽ നിന്ന് ഒരു പ്രയാസവും കൂടാതെ എന്റെ പഠനം തുടരുന്നു..",
   "quoteLang": "ml",
   "photo": "",
   "video": "",
   "videoUrl": "",
   "consent": {
-    "given": false,
-    "recordedBy": "",
-    "date": "",
+    "given": true,
+    "recordedBy": "Live to Smile Digital Academy office",
+    "date": "2026-12-06",
     "minor": false,
     "guardianConsent": false
   }

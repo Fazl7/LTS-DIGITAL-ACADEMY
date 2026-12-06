@@ -8,9 +8,17 @@
  */
 import type { Compiled } from "./types";
 
-export const PROGRAMMES = ["nios-10th-secondary", "nios-plus-two", "ignou-programs", "jain-university-online", "subharti-teamlease-programs"] as const;
+export const PROGRAMMES = [
+  "nios-10th-secondary",
+  "nios-plus-two",
+  "bosse-jamia-urdu",
+  "ignou-programs",
+  "jain-university-online",
+  "subharti-university-online",
+  "sngou-calicut-programs",
+] as const;
 
-export type SlotVerb = "ADD NUMBER" | "ADD PHOTO" | "ADD VIDEO" | "ADD STORY" | "ADD PERSON" | "ADD FEE" | "ADD TIMES" | "ADD LINK" | "ADD FILE";
+export type SlotVerb = "ADD NUMBER" | "ADD PHOTO" | "ADD VIDEO" | "ADD STORY" | "ADD PERSON" | "ADD TIMES" | "ADD LINK" | "ADD FILE";
 
 export interface Slot {
   id: string;
@@ -26,16 +34,6 @@ export interface Slot {
 
 /** Convocation slot follows the calendar: last year's ceremony is the one to add. */
 export const convocationYear = (now = new Date()) => now.getUTCFullYear() - 1;
-
-const feeSlot = (slug: string, name: string): Slot => ({
-  id: `fee-${slug}`,
-  gap: "G01",
-  verb: "ADD FEE",
-  what: `${name}: full fee, instalments, what is included, last-checked date`,
-  where: `content/fees/${slug}.json`,
-  pages: ["/fees", `/courses/${slug}`, "/"],
-  filled: (c) => c.fees.some((f) => f.programmeSlug === slug),
-});
 
 export function slots(now = new Date()): Slot[] {
   const cy = convocationYear(now);
@@ -104,15 +102,6 @@ export function slots(now = new Date()): Slot[] {
       filled: (c) => c.stories.some((s) => s.programme === "nios-10th-secondary"),
     },
     {
-      id: "story-videos",
-      gap: "G04",
-      verb: "ADD VIDEO",
-      what: 'a learner story video with captions (.vtt beside it), linked from the story file as "video"',
-      where: "content/media/stories/",
-      pages: ["/", "/results-reviews"],
-      filled: (c) => c.stories.some((s) => s.video !== null),
-    },
-    {
       id: "results",
       gap: "G03",
       verb: "ADD NUMBER",
@@ -122,44 +111,14 @@ export function slots(now = new Date()): Slot[] {
       filled: (c) => c.results.length > 0,
     },
     {
-      id: "reviews",
-      gap: "G03",
-      verb: "ADD LINK",
-      what: "public review rating and count (Google and others), with the link and date",
-      where: "content/reviews.json",
-      pages: ["/", "/results-reviews"],
-      filled: (c) => c.reviews.length > 0,
-    },
-    {
-      id: "team",
-      gap: "G06",
-      verb: "ADD PERSON",
-      what: "mentors and coordinators: name, role, subjects, languages, hours, photo, consent",
-      where: "content/team/<name>.json + photo in content/media/team/",
-      pages: ["/our-team", "/", "/courses/*"],
-      filled: (c) => c.team.some((m) => !m.leadership),
-    },
-    {
       id: "leadership",
       gap: "G06",
       verb: "ADD PERSON",
-      what: "leadership: confirmed titles, photo, short bio, consent",
+      what: "leadership: confirmed titles, photo, consent",
       where: "content/team/<name>.json (\"leadership\": true)",
       pages: ["/about", "/our-team"],
       filled: (c) => c.team.some((m) => m.leadership),
     },
-    ...PROGRAMMES.map((slug) =>
-      feeSlot(
-        slug,
-        {
-          "nios-10th-secondary": "NIOS 10th",
-          "nios-plus-two": "NIOS Plus Two",
-          "ignou-programs": "IGNOU",
-          "jain-university-online": "Jain University Online",
-          "subharti-teamlease-programs": "SVSU & TeamLease",
-        }[slug],
-      ),
-    ),
     {
       id: "hours",
       gap: "G02",

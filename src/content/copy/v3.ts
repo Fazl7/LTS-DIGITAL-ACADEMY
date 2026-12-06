@@ -10,16 +10,16 @@ import type { LearnerKind } from "@/components/v3/art";
 export const LEARNERS: { kind: LearnerKind; title: L10n; body: L10n; href: string; cta: L10n }[] = [
   {
     kind: "returning",
-    title: { en: "Back to 10th after a gap", ml: "ഇടവേളയ്ക്കു ശേഷം വീണ്ടും 10-ാം ക്ലാസ്" },
+    title: { en: "Back to 10th after a gap", ml: "ഇടവേളയ്ക്കു ശേഷം വീണ്ടും പത്താം ക്ലാസ്" },
     body: { en: "Years since school? Start from where you stopped. Classes are in Malayalam.", ml: "സ്കൂൾ വിട്ടിട്ട് വർഷങ്ങളായോ? നിർത്തിയിടത്തു നിന്ന് തുടങ്ങാം. ക്ലാസുകൾ മലയാളത്തിൽ." },
     href: "/courses/nios-10th-secondary",
-    cta: { en: "NIOS 10th", ml: "NIOS 10-ാം ക്ലാസ്" },
+    cta: { en: "NIOS 10th", ml: "NIOS പത്താം ക്ലാസ്" },
   },
   {
     kind: "homemaker",
     title: { en: "Studying between home duties", ml: "വീട്ടുജോലിക്കിടയിൽ പഠനം" },
     body: { en: "Missed the live class? Every class is recorded, so you can catch up later.", ml: "ലൈവ് ക്ലാസ് നഷ്ടപ്പെട്ടോ? എല്ലാ ക്ലാസും റെക്കോർഡ് ചെയ്യുന്നുണ്ട്, പിന്നീട് കാണാം." },
-    href: "/eligibility-checker",
+    href: "/courses",
     cta: { en: "Find my route", ml: "എന്റെ വഴി കണ്ടെത്താം" },
   },
   {
@@ -172,7 +172,7 @@ export const NIOS_V3 = {
     examsH: "പരീക്ഷ, ഓരോ ഘട്ടമായി",
     examsIntro: "ഓരോ ഘട്ടത്തിലും കോർഡിനേറ്റർ കൂടെയുണ്ടാകും.",
     feesH: "ഫീസ്",
-    feeAsk: "NIOS 10-ാം ക്ലാസിന്റെ ഫീസ് ഇവിടെ ഇതുവരെ പ്രസിദ്ധീകരിച്ചിട്ടില്ല. പൂർണ ഫീസ് മെന്റർ WhatsApp-ൽ പറഞ്ഞുതരും, ഒന്നും ഒളിപ്പിക്കാതെ.",
+    feeAsk: "NIOS പത്താം ക്ലാസിന്റെ ഫീസ് ഇവിടെ ഇതുവരെ പ്രസിദ്ധീകരിച്ചിട്ടില്ല. പൂർണ ഫീസ് മെന്റർ WhatsApp-ൽ പറഞ്ഞുതരും, ഒന്നും ഒളിപ്പിക്കാതെ.",
     feeCalc: "ഫീസ് കാൽക്കുലേറ്ററിൽ തവണകൾ കണക്കാക്കാം",
     timeH: "ക്ലാസ് സമയം",
     timeIntro: "ഇന്ത്യൻ സമയത്തിലോ ഗൾഫ് സമയത്തിലോ.",

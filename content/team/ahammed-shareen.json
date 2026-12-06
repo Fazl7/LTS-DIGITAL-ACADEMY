@@ -1,23 +1,20 @@
 {
-  "_help": "Listed on the live site, not in the spec: confirm the title (G06).",
+  "_help": "Leadership. Title and photo confirmed by the academy (2026-12-06).",
   "name": "Ahammed Shareen",
   "role_en": "Director",
-  "role_ml": "",
-  "titleConfirmed": false,
+  "role_ml": "ഡയറക്ടർ",
+  "titleConfirmed": true,
   "leadership": true,
-  "languages": [
-    "Malayalam",
-    "English"
-  ],
+  "languages": [],
   "subjects": [],
   "hours": "",
   "bio_en": "",
   "bio_ml": "",
-  "photo": "",
+  "photo": "ahammed-shareen.jpeg",
   "consent": {
-    "given": false,
-    "recordedBy": "",
-    "date": "",
+    "given": true,
+    "recordedBy": "Live to Smile Digital Academy office",
+    "date": "2026-12-06",
     "minor": false,
     "guardianConsent": false
   }

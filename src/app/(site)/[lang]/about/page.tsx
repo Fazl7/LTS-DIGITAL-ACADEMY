@@ -1,6 +1,8 @@
 /**
  * About (spec v2 §1, §3): the academy's own story — purpose, founding,
  * leadership, team and students. Authority items are dated and sourced.
+ * Founding story and figures supplied by the academy on 2026-12-06
+ * (src/content/academy.ts, content/milestones.json).
  */
 import type { Metadata } from "next";
 import { localePath } from "@/i18n/config";
@@ -10,6 +12,7 @@ import { getMilestones, getTeam } from "@/lib/trust";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { siteCopy } from "@/content/copy/site";
 import { ProofStrip, TeamGrid, fmtDate } from "@/components/site/proof";
+import { ACADEMY_FACTS, HEADING, HIGHLIGHTS, STORY } from "@/content/academy";
 import { CtaRow, Gap, JsonLd, PageHeader, Section, Sources, WhatsAppButton } from "@/components/site/ui";
 
 export const revalidate = 3600;
@@ -26,8 +29,7 @@ const C = {
       "We exist to give that second chance through online education in Malayalam: live classes you can join after work, recordings for the days you can't, and one coordinator who follows up with you from admission to result.",
     ],
     storyH: "Our story",
-    story: "Live to Smile Digital Academy has taught online from Udma, Kasaragod since 2020.",
-    storyGap: "Founding story in the founders' words (who started it, why, first batch)",
+    todayH: "The academy today",
     whoH: "Who we teach",
     who: ["Learners returning to school after a gap", "Working adults studying around a job", "Homemakers restarting their studies", "Malayalis working in the Gulf"],
     leadH: "Leadership",
@@ -37,7 +39,7 @@ const C = {
     milestonesEmpty: "Dated milestones, press and institutional mentions",
     proofH: "In numbers",
     approvalsH: "Approvals",
-    approvals: "Every board and university we work with, and what its approval covers, is on one page, worded exactly as the official documents say.",
+    approvals: "We are an authorised study centre for BOSSE and Jamia Urdu, Aligarh, and an independent learner-support provider for NIOS, IGNOU, Jain Online, Subharti University, SNGOU and the University of Calicut. Each one's status, in its own words and with the official source, is on one page.",
     approvalsLink: "Approvals and validity",
     ctaH: "Talk to us",
   },
@@ -48,12 +50,11 @@ const C = {
     intro: "തുടങ്ങിവെച്ച പഠനം പൂർത്തിയാക്കാൻ ആഗ്രഹിക്കുന്ന മുതിർന്നവർക്കായി മലയാളത്തിലുള്ള ഒരു ഓൺലൈൻ അക്കാദമി.",
     purposeH: "ഞങ്ങൾ എന്തിന്",
     purpose: [
-      "കേരളത്തിലും ഗൾഫിലുമുള്ള പലരും പഠനം നിർത്തിയത് പഠിക്കാൻ കഴിയാത്തതുകൊണ്ടല്ല; ജോലിയോ കുടുംബമോ പണമോ കാരണമാണ്. വർഷങ്ങൾക്കു ശേഷവും ഒരു ജോലിയോ പ്രൊമോഷനോ വിസയോ, സ്വന്തം ആത്മവിശ്വാസം പോലുമോ, 10-ാം ക്ലാസിന്റെയോ പ്ലസ് ടുവിന്റെയോ ഡിഗ്രിയുടെയോ സർട്ടിഫിക്കറ്റിനെ ആശ്രയിച്ചിരിക്കുന്നു.",
+      "കേരളത്തിലും ഗൾഫിലുമുള്ള പലരും പഠനം നിർത്തിയത് പഠിക്കാൻ കഴിയാത്തതുകൊണ്ടല്ല; ജോലിയോ കുടുംബമോ പണമോ കാരണമാണ്. വർഷങ്ങൾക്കു ശേഷവും ഒരു ജോലിയോ പ്രൊമോഷനോ വിസയോ, സ്വന്തം ആത്മവിശ്വാസം പോലുമോ, പത്താം ക്ലാസിന്റെയോ പ്ലസ് ടുവിന്റെയോ ഡിഗ്രിയുടെയോ സർട്ടിഫിക്കറ്റിനെ ആശ്രയിച്ചിരിക്കുന്നു.",
       "ആ രണ്ടാം അവസരം മലയാളത്തിലുള്ള ഓൺലൈൻ വിദ്യാഭ്യാസത്തിലൂടെ നൽകാനാണ് ഞങ്ങൾ: ജോലി കഴിഞ്ഞ് ചേരാവുന്ന ലൈവ് ക്ലാസുകൾ, പറ്റാത്ത ദിവസങ്ങൾക്കായി റെക്കോർഡിങ്ങുകൾ, അഡ്മിഷൻ മുതൽ റിസൾട്ട് വരെ കൂടെയുള്ള ഒരു കോർഡിനേറ്റർ.",
     ],
     storyH: "ഞങ്ങളുടെ കഥ",
-    story: "2020 മുതൽ ഉദുമ, കാസർകോട് കേന്ദ്രമാക്കി ലിവ് ടു സ്മൈൽ ഡിജിറ്റൽ അക്കാദമി ഓൺലൈനായി പഠിപ്പിക്കുന്നു.",
-    storyGap: "Founding story in the founders' words (who started it, why, first batch)",
+    todayH: "അക്കാദമി ഇന്ന്",
     whoH: "ഞങ്ങൾ ആരെ പഠിപ്പിക്കുന്നു",
     who: ["ഇടവേളയ്ക്കു ശേഷം പഠനത്തിലേക്ക് മടങ്ങുന്നവർ", "ജോലിക്കൊപ്പം പഠിക്കുന്നവർ", "പഠനം പുനരാരംഭിക്കുന്ന വീട്ടമ്മമാർ", "ഗൾഫിൽ ജോലി ചെയ്യുന്ന മലയാളികൾ"],
     leadH: "നേതൃത്വം",
@@ -63,7 +64,7 @@ const C = {
     milestonesEmpty: "Dated milestones, press and institutional mentions",
     proofH: "സംഖ്യകളിൽ",
     approvalsH: "അംഗീകാരങ്ങൾ",
-    approvals: "ഞങ്ങൾ പ്രവർത്തിക്കുന്ന ഓരോ ബോർഡും യൂണിവേഴ്സിറ്റിയും, അവയുടെ അംഗീകാരം എന്തിനൊക്കെ ബാധകമാണ് എന്നതും, ഔദ്യോഗിക രേഖകളിലുള്ളതുപോലെ തന്നെ ഒരു പേജിൽ.",
+    approvals: "BOSSE-യുടെയും ജാമിഅ ഉർദു, അലിഗഢിന്റെയും അംഗീകൃത പഠന കേന്ദ്രവും NIOS, IGNOU, ജെയിൻ ഓൺലൈൻ, സുഭാർതി യൂണിവേഴ്സിറ്റി, SNGOU, കാലിക്കറ്റ് സർവകലാശാല എന്നിവയ്ക്ക് സ്വതന്ത്ര പഠന സഹായ സ്ഥാപനവുമാണ് ഞങ്ങൾ. ഓരോന്നിന്റെയും നില, അവരുടെ സ്വന്തം വാക്കുകളിൽ, ഔദ്യോഗിക ഉറവിടത്തോടെ ഒരു പേജിൽ.",
     approvalsLink: "അംഗീകാരങ്ങൾ",
     ctaH: "ഞങ്ങളോട് സംസാരിക്കാം",
   },
@@ -97,10 +98,42 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
 
       <Section id="story" title={c.storyH}>
         <div className="prose">
-          <p>{c.story}</p>
-          <p>
-            <Gap id="G06" label={c.storyGap} />
-          </p>
+          {STORY.map((s) => (
+            <div key={s.h.en}>
+              <h3>{s.h[lang]}</h3>
+              {s.p.map((p) => (
+                <p key={p.en.slice(0, 24)}>{p[lang]}</p>
+              ))}
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="today" title={c.todayH}>
+        <ul className="x-totals">
+          <li>
+            <b>{ACADEMY_FACTS.mentors}</b> {lang === "ml" ? "മെന്റർമാർ" : "mentors"}
+          </li>
+          <li>
+            <b>{ACADEMY_FACTS.teachers}</b> {lang === "ml" ? "അധ്യാപകർ" : "teachers"}
+          </li>
+          <li>
+            <b>{ACADEMY_FACTS.staff}</b> {lang === "ml" ? "സ്റ്റാഫ്" : "staff"}
+          </li>
+          <li>
+            <b>{ACADEMY_FACTS.scholarships}</b> {lang === "ml" ? "സ്കോളർഷിപ്പുകൾ" : "scholarships awarded"}
+          </li>
+          <li>
+            <b>{ACADEMY_FACTS.convocations}</b> {lang === "ml" ? "കോൺവൊക്കേഷനുകൾ" : "convocations"}
+          </li>
+        </ul>
+        <div className="prose" style={{ marginTop: "1.25rem" }}>
+          {HIGHLIGHTS.map((x) => (
+            <p key={x.h.en}>
+              <strong>{x.h[lang]}.</strong> {x.p[lang]}
+            </p>
+          ))}
+          <p className="muted small">{ACADEMY_FACTS.source[lang]}</p>
         </div>
       </Section>
 
@@ -133,7 +166,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
                 </span>
                 <div>
                   <h3>
-                    <time dateTime={m.date}>{fmtDate(m.date, lang)}</time>
+                    <time dateTime={m.date}>{m.date.length === 4 ? m.date : fmtDate(m.date, lang)}</time>
                   </h3>
                   <p>{m.text[lang]}</p>
                   <p className="muted small">
@@ -146,6 +179,17 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
         ) : (
           <Gap id="G03" label={c.milestonesEmpty} />
         )}
+      </Section>
+
+      <Section id="heading" title={HEADING.h[lang]}>
+        <div className="prose">
+          {HEADING.p.map((p) => (
+            <p key={p.en.slice(0, 24)}>{p[lang]}</p>
+          ))}
+          <p>
+            <em>{HEADING.motto[lang]}</em>
+          </p>
+        </div>
       </Section>
 
       <Section id="approvals" title={c.approvalsH}>

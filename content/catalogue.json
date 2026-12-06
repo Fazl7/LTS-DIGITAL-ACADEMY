@@ -1,5 +1,5 @@
 {
-  "_help": "Course catalogue. Source: FILE 1.docx (G17). 'SHUBHARATHI' in the file is Swami Vivekanand Subharti University (SVSU), confirmed by the academy 2026-12-05. level: 10th, plus-two, degree or pg.",
+  "_help": "Course catalogue. Sources: FILE 1.docx (G17) and the academy's ONLINE DEGREE brochure. 'SHUBHARATHI' is Swami Vivekanand Subharti University (SVSU). Updated 2026-12-06: TeamLease and BA Psychology removed; University of Calicut and SNGOU added. level: 10th, plus-two, degree or pg.",
   "items": [
     {
       "level": "10th",
@@ -9,7 +9,7 @@
       "universities": [
         "NIOS",
         "BOSSE (online)",
-        "Jamia (online)"
+        "Jamia Urdu, Aligarh (online)"
       ]
     },
     {
@@ -20,7 +20,7 @@
       "universities": [
         "NIOS",
         "BOSSE (online)",
-        "Jamia (online)"
+        "Jamia Urdu, Aligarh (online)"
       ]
     },
     {
@@ -79,6 +79,35 @@
       "duration_ml": "3 വർഷം",
       "universities": [
         "Jain (online)"
+      ]
+    },
+    {
+      "level": "degree",
+      "course": "BA History (Honours)",
+      "duration_en": "4 years",
+      "duration_ml": "4 വർഷം",
+      "universities": [
+        "University of Calicut (CDOE)",
+        "SNGOU"
+      ]
+    },
+    {
+      "level": "degree",
+      "course": "BA Sociology (Honours)",
+      "duration_en": "4 years",
+      "duration_ml": "4 വർഷം",
+      "universities": [
+        "University of Calicut (CDOE)",
+        "SNGOU"
+      ]
+    },
+    {
+      "level": "degree",
+      "course": "BA Malayalam, BA Economics, BCA and more",
+      "duration_en": "3 years",
+      "duration_ml": "3 വർഷം",
+      "universities": [
+        "SNGOU"
       ]
     },
     {

@@ -32,7 +32,13 @@ export interface Turn {
   text: string;
 }
 
-export const assistantEnabled = () => !!process.env.ANTHROPIC_API_KEY && process.env.ASSISTANT !== "off";
+/**
+ * Academy decision (2026-12-06): the help assistant is scripted. It answers
+ * from the site's own checked content, uses no AI model and costs nothing
+ * to run, and conversations are not stored. Model mode stays in the code
+ * but only runs if someone deliberately sets ASSISTANT=model and a key.
+ */
+export const assistantEnabled = () => process.env.ASSISTANT === "model" && !!process.env.ANTHROPIC_API_KEY;
 
 /** Clean client-sent history: roles alternate, text only, capped. */
 export function cleanHistory(raw: unknown): Turn[] {
@@ -57,7 +63,10 @@ const sourcesOf = (cs: Chunk[]) => {
 
 export async function* searchAnswer(lang: Lang, message: string, lead?: string): AsyncGenerator<AssistantEvent> {
   const hits = retrieve(buildCorpus(lang), message, 4);
-  yield { t: "text", v: lead ?? CANNED[lang].limited };
+  const best = hits.find((c) => c.kind !== "programme");
+  if (lead) yield { t: "text", v: lead };
+  else if (best) yield { t: "text", v: `${best.title}: ${best.text}` };
+  else yield { t: "text", v: hits.length ? CANNED[lang].found : CANNED[lang].unsure };
   for (const c of hits) {
     if (c.kind === "programme" && c.slug) yield { t: "card", card: runTool("showProgram", { slug: c.slug }, lang).card! };
   }

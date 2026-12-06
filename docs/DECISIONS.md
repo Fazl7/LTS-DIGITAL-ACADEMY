@@ -73,3 +73,16 @@ The assistant answers one question at a time, reads only this site's verified co
 
 ## D-017 · The locked fonts use `display: optional`
 With `swap`, the late font swap shifted every English content page (Lighthouse CLS 0.33). Noto Serif Malayalam and Manjari now use `optional`: text paints at once in the phone's own font if the web font isn't ready, and the web font is used from cache on the next page. CLS is now 0.000 on every page measured.
+
+## D-018 · Academy decisions of 2026-12-06
+The academy answered the 60-item request list. What changed on the site:
+- **Partners:** TeamLease removed. Live to Smile is an authorised study centre for BOSSE and Jamia Urdu, Aligarh, and a study-support provider for NIOS, IGNOU, JAIN Online, SVSU, SNGOU and Calicut CDOE. Each body's status and official link is in `src/content/bodies.ts`, taken from its official site; logos are from official sites.
+- **Programmes:** seven programme pages (`src/content/programmes.ts`). Courses and subjects come from the ONLINE DEGREE brochure; BA Psychology removed.
+- **Fees:** no amounts on the site. Every programme has "Talk to a counsellor" (WhatsApp) and call buttons. Payment is by UPI or bank transfer only. The copy guard now allows "counsellor" (admission and fee advice) but still blocks the old non-academic services.
+- **Eligibility checker removed.** A short route picker on the home page points to the right programme; `/eligibility-checker` redirects to `/courses`.
+- **Assistant:** scripted search-and-FAQ mode only, no model call, chats not stored. The model path stays in the code but only runs if `ASSISTANT=model` and a key are set (D-015 is parked).
+- **Team:** leaders shown with photo, name and title only. Coordinators are assigned by the team; every learner also has a mentor.
+- **Reviews hidden** until a Google Business profile exists. Totals: 5,000+ learners, 3,000+ graduates, since 2020.
+- **Legal pages** drafted from the academy's decisions (grievance officer Ahammed Shareen; data kept until the learner asks for deletion; refunds when the mistake is ours, no time limit). Lawyer review pending (G11).
+- **Domain:** the site launches on livetosmile.in so the old URLs redirect. Of the 12 unclear URLs, `/our-classes` and `/smile-courses` go to `/courses`, `/pricing-policy` to `/fees`, `/tips-to-succeed-in-an-online-course` to `/blog`; the other 8 (theme demo posts) answer 410.
+- **Malayalam** published as is (`ML_REVIEWED` true).

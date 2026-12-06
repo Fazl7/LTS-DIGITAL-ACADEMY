@@ -17,7 +17,7 @@ export interface Place {
 }
 
 export const PLACES: Place[] = [
-  { id: "gate", name: { en: "Gate", ml: "പ്രവേശന കവാടം" }, href: "/eligibility-checker", shows: { en: "Where am I starting? Check your route.", ml: "ഞാൻ എവിടെ നിന്ന് തുടങ്ങണം? നിങ്ങളുടെ വഴി നോക്കാം." }, icon: "M4 21V9l8-5 8 5v12M9 21v-7h6v7" },
+  { id: "gate", name: { en: "Gate", ml: "പ്രവേശന കവാടം" }, href: "/courses", shows: { en: "Where am I starting? See every programme.", ml: "ഞാൻ എവിടെ നിന്ന് തുടങ്ങണം? എല്ലാ കോഴ്സുകളും കാണാം." }, icon: "M4 21V9l8-5 8 5v12M9 21v-7h6v7" },
   { id: "front-office", name: { en: "Front office", ml: "ഫ്രണ്ട് ഓഫീസ്" }, href: "/contact", shows: { en: "Fees, hours and WhatsApp.", ml: "ഫീസ്, സമയം, WhatsApp." }, icon: "M3 10h18M5 10v10h14V10M8 6h8l2 4H6z" },
   { id: "classroom", name: { en: "Classroom", ml: "ക്ലാസ് മുറി" }, href: "/how-we-teach", shows: { en: "Live classes, timetable and replays.", ml: "ലൈവ് ക്ലാസുകൾ, ടൈംടേബിൾ, റെക്കോർഡഡ് ക്ലാസുകൾ." }, icon: "M3 5h18v11H3zM8 20h8M12 16v4" },
   { id: "library", name: { en: "Library", ml: "ലൈബ്രറി" }, href: "/resources", shows: { en: "Papers, TMA guides, templates, brochures.", ml: "ചോദ്യപേപ്പറുകൾ, TMA ഗൈഡുകൾ, ടെംപ്ലേറ്റുകൾ, ബ്രോഷറുകൾ." }, icon: "M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM8 7h6" },

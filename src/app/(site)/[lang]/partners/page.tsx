@@ -1,7 +1,9 @@
 /**
  * Partners (spec v2 §3 trust, §8): the boards and universities whose
- * programmes we teach, each with the official source. Status wording lives
- * only on /approvals-validity; logos only with written permission (G05).
+ * programmes we guide learners through, grouped by our relationship
+ * (confirmed by the academy, 2026-12-06): authorised study centre for BOSSE
+ * and Jamia Urdu, Aligarh; independent learner support for the rest.
+ * Status wording is on /approvals-validity.
  */
 import type { Metadata } from "next";
 import { localePath } from "@/i18n/config";
@@ -9,35 +11,30 @@ import { pageMeta } from "@/i18n/meta";
 import { langOf } from "@/i18n/page";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { siteCopy } from "@/content/copy/site";
-import { PROGRAMME_SLUGS, programmes } from "@/content/programmes";
-import { Card, CardGrid, Gap, JsonLd, PageHeader, Section, Sources } from "@/components/site/ui";
+import { BODY_IDS, bodies, type Relationship } from "@/content/bodies";
+import { BodyCard } from "@/components/site/BodyCard";
+import { JsonLd, PageHeader, Section } from "@/components/site/ui";
 
 export const revalidate = 3600;
 
 const C = {
   en: {
     title: "Boards and universities we work with",
-    meta: "The boards and universities whose programmes Live to Smile Digital Academy teaches, with links to their official websites.",
-    intro: "We prepare learners for programmes run by these boards and universities. The certificate comes from them, not from us.",
-    official: "Official website",
-    officialGap: "Official website link",
-    programmes: "Programmes",
+    meta: "Live to Smile Digital Academy is an authorised study centre for BOSSE and Jamia Urdu, Aligarh, and an independent learner-support provider for NIOS, IGNOU, Jain Online, Subharti University, SNGOU and the University of Calicut.",
+    intro: "We are an authorised study centre for two boards, and an independent support provider for the others. Either way, the exam and the certificate always come from the board or university itself.",
+    groups: { "study-centre": "Authorised study centre", support: "Independent learner support" } as Record<Relationship, string>,
     approvalsH: "What each approval covers",
-    approvals: "Read the approval and validity page, worded exactly as the official documents say.",
+    approvals: "Each board's and university's status, in its own words and with the official source:",
     approvalsLink: "Approvals and validity",
-    logoGap: "Logos (only with written permission from each board or university)",
   },
   ml: {
     title: "ഞങ്ങൾ പ്രവർത്തിക്കുന്ന ബോർഡുകളും യൂണിവേഴ്സിറ്റികളും",
-    meta: "ലിവ് ടു സ്മൈൽ ഡിജിറ്റൽ അക്കാദമി പഠിപ്പിക്കുന്ന കോഴ്സുകൾ നടത്തുന്ന ബോർഡുകളും യൂണിവേഴ്സിറ്റികളും, ഔദ്യോഗിക വെബ്സൈറ്റ് ലിങ്കുകളോടെ.",
-    intro: "ഈ ബോർഡുകളും യൂണിവേഴ്സിറ്റികളും നടത്തുന്ന കോഴ്സുകൾക്കാണ് ഞങ്ങൾ പഠിതാക്കളെ തയ്യാറാക്കുന്നത്. സർട്ടിഫിക്കറ്റ് നൽകുന്നത് അവരാണ്, ഞങ്ങളല്ല.",
-    official: "ഔദ്യോഗിക വെബ്സൈറ്റ്",
-    officialGap: "Official website link",
-    programmes: "കോഴ്സുകൾ",
+    meta: "BOSSE-യുടെയും ജാമിഅ ഉർദു, അലിഗഢിന്റെയും അംഗീകൃത പഠന കേന്ദ്രവും NIOS, IGNOU, ജെയിൻ ഓൺലൈൻ, സുഭാർതി യൂണിവേഴ്സിറ്റി, SNGOU, കാലിക്കറ്റ് സർവകലാശാല എന്നിവയ്ക്ക് സ്വതന്ത്ര പഠന സഹായ സ്ഥാപനവുമാണ് ലിവ് ടു സ്മൈൽ ഡിജിറ്റൽ അക്കാദമി.",
+    intro: "രണ്ടു ബോർഡുകളുടെ അംഗീകൃത പഠന കേന്ദ്രവും മറ്റുള്ളവയ്ക്ക് സ്വതന്ത്ര പഠന സഹായ സ്ഥാപനവുമാണ് ഞങ്ങൾ. ഏതായാലും പരീക്ഷയും സർട്ടിഫിക്കറ്റും ബോർഡിൽ നിന്നോ യൂണിവേഴ്സിറ്റിയിൽ നിന്നോ ആണ്.",
+    groups: { "study-centre": "അംഗീകൃത പഠന കേന്ദ്രം", support: "സ്വതന്ത്ര പഠന സഹായം" } as Record<Relationship, string>,
     approvalsH: "ഓരോ അംഗീകാരവും എന്തിനൊക്കെ",
-    approvals: "ഔദ്യോഗിക രേഖകളിലെ അതേ വാക്കുകളിൽ, അംഗീകാരവും സാധുതയും എന്ന പേജ് വായിക്കുക.",
+    approvals: "ഓരോ ബോർഡിന്റെയും യൂണിവേഴ്സിറ്റിയുടെയും നില, അവരുടെ സ്വന്തം വാക്കുകളിൽ, ഔദ്യോഗിക ഉറവിടത്തോടെ:",
     approvalsLink: "അംഗീകാരവും സാധുതയും",
-    logoGap: "Logos (only with written permission from each board or university)",
   },
 };
 
@@ -51,50 +48,21 @@ export default async function Partners({ params }: PageProps<"/[lang]/partners">
   const c = C[lang];
   const L = (p: string) => localePath(lang, p);
   const crumbs = [{ label: c.title, path: "/partners" }];
-
-  // Group programmes by provider (NIOS has two programmes).
-  const groups = new Map<string, (typeof programmes)[keyof typeof programmes][]>();
-  for (const slug of PROGRAMME_SLUGS) {
-    const p = programmes[slug];
-    const key = p.provider.en;
-    groups.set(key, [...(groups.get(key) ?? []), p]);
-  }
+  const kinds: Relationship[] = ["study-centre", "support"];
 
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(lang, crumbs, siteCopy[lang].breadcrumbHome)} />
       <PageHeader lang={lang} title={c.title} intro={<p>{c.intro}</p>} crumbs={crumbs} />
-      <Section>
-        <p className="small">
-          <Gap id="G05" label={c.logoGap} />
-        </p>
-        <CardGrid>
-          {[...groups.values()].map((ps) => {
-            const first = ps[0];
-            const official = [...new Set(ps.flatMap((p) => p.official))];
-            return (
-              <Card
-                key={first.provider.en}
-                title={first.provider[lang]}
-                footer={
-                  <>
-                    {c.official}: {official.length ? <Sources urls={official} lang={lang} /> : <Gap id="G05" label={c.officialGap} />}
-                  </>
-                }
-              >
-                <p className="small muted">{c.programmes}</p>
-                <ul>
-                  {ps.map((p) => (
-                    <li key={p.slug}>
-                      <a href={L(`/courses/${p.slug}`)}>{p.name[lang]}</a>
-                    </li>
-                  ))}
-                </ul>
-              </Card>
-            );
-          })}
-        </CardGrid>
-      </Section>
+      {kinds.map((k) => (
+        <Section key={k} id={k} title={c.groups[k]}>
+          <div className="x-body-grid">
+            {BODY_IDS.filter((id) => bodies[id].relationship === k).map((id) => (
+              <BodyCard key={id} id={id} lang={lang} showStatus={false} />
+            ))}
+          </div>
+        </Section>
+      ))}
       <Section id="approvals" title={c.approvalsH}>
         <p>
           {c.approvals} <a href={L("/approvals-validity")}>{c.approvalsLink}</a>

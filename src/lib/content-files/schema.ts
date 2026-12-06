@@ -247,7 +247,7 @@ export function parseResource(r: Raw, id: string, fileUrl: string | null): Parse
 }
 
 export function parseMilestone(r: Raw, id: string): Parsed<Milestone> {
-  const date = isoDate(r.date);
+  const date = /^(19|20)\d{2}$/.test(str(r.date)) ? str(r.date) : isoDate(r.date);
   const reasons: string[] = [];
   if (!str(r.text_en)) reasons.push('"text_en" is empty');
   if (!date) reasons.push('"date" is missing');
@@ -318,6 +318,7 @@ export const COLLECTIONS = {
   graduations: { kind: "graduation", people: true },
   "live-classes": { kind: "live-class", people: true },
   "mentor-sessions": { kind: "mentor-session", people: true },
+  results: { kind: "result", people: true },
   campus: { kind: "campus", people: false },
   team: { kind: "other", people: true },
   stories: { kind: "other", people: true },
@@ -339,6 +340,7 @@ export function suggestAlt(collection: string, rel: string, meta: Raw): string {
     graduations: "Learners at their graduation",
     "live-classes": "A live online class",
     "mentor-sessions": "A mentor session with learners",
+    results: "Results poster with learners' photos",
     campus: "The academy",
     team: "Portrait of a team member",
     stories: "A learner sharing their story",

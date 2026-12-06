@@ -16,6 +16,7 @@ import { Gap, JsonLd, PageHeader, Section } from "@/components/site/ui";
 import { SmilePath } from "@/components/smile-path/SmilePath";
 import { SITE_DIRECTION } from "@/design/tokens";
 import { END_TO_END } from "@/content/programmes";
+import { newestFirst } from "@/components/x/sections";
 
 export const revalidate = 3600;
 
@@ -29,6 +30,7 @@ const C = {
     routeNote: "These are the steps. How far and how fast you go depends on you, and we'll be beside you at each one.",
     photosH: "Real photos from our classes",
     photosEmpty: "Real screenshots of live classes and mentor sessions, with consent",
+    convoH: "From our convocations",
     you: "you start here",
   },
   ml: {
@@ -40,6 +42,7 @@ const C = {
     routeNote: "ഇവയാണ് ചുവടുകൾ. എത്ര ദൂരം, എത്ര വേഗം എന്നത് നിങ്ങളെ ആശ്രയിച്ചിരിക്കുന്നു; ഓരോ ചുവടിലും ഞങ്ങൾ കൂടെയുണ്ടാകും.",
     photosH: "ഞങ്ങളുടെ ക്ലാസുകളിൽ നിന്നുള്ള യഥാർത്ഥ ചിത്രങ്ങൾ",
     photosEmpty: "Real screenshots of live classes and mentor sessions, with consent",
+    convoH: "ഞങ്ങളുടെ കോൺവൊക്കേഷനുകളിൽ നിന്ന്",
     you: "ഇവിടെ നിന്ന് തുടങ്ങാം",
   },
 };
@@ -53,6 +56,8 @@ export default async function VirtualCampus({ params }: PageProps<"/[lang]/virtu
   const lang = await langOf(params);
   const c = C[lang];
   const photos = ["live-class", "mentor-session", "campus"].flatMap((k) => getPhotos(k as "live-class"));
+  // Until class photos arrive (G04), show the newest convocation photos.
+  const convo = newestFirst(getPhotos("convocation").concat(getPhotos("graduation"))).slice(0, 6);
   const crumbs = [{ label: c.title, path: "/virtual-campus" }];
 
   return (
@@ -79,8 +84,15 @@ export default async function VirtualCampus({ params }: PageProps<"/[lang]/virtu
         </div>
       </Section>
 
-      <Section id="photos" title={c.photosH}>
-        {photos.length ? <Gallery photos={photos} lang={lang} /> : <Gap id="G04" label={c.photosEmpty} />}
+      <Section id="photos" title={photos.length || !convo.length ? c.photosH : c.convoH}>
+        {photos.length ? (
+          <Gallery photos={photos} lang={lang} />
+        ) : (
+          <>
+            <Gap id="G04" label={c.photosEmpty} />
+            {convo.length > 0 && <Gallery photos={convo} lang={lang} />}
+          </>
+        )}
         <p className="muted small" style={{ marginTop: "1rem" }}>
           <a href={localePath(lang, "/results-reviews#convocation")}>{lang === "ml" ? "കോൺവൊക്കേഷൻ ഹാൾ" : "Convocation hall"}</a>
         </p>

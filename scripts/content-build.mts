@@ -322,7 +322,9 @@ async function build(): Promise<Compiled> {
   const reviews = listFile("reviews.json", "number", (r) => parseReview(r));
   const notices = listFile("notices.json", "notice", parseNotice).sort((a, b) => (b.date ?? b.checkedOn).localeCompare(a.date ?? a.checkedOn));
   const batches = listFile("batches.json", "timing", (r, id) => parseBatch(r, id, PROGRAMMES));
-  const milestones = listFile("milestones.json", "milestone", parseMilestone).sort((a, b) => a.date.localeCompare(b.date));
+  // A year-only milestone sorts after the dated ones of that year.
+  const key = (d: string) => (d.length === 4 ? `${d}-99` : d);
+  const milestones = listFile("milestones.json", "milestone", parseMilestone).sort((a, b) => key(a.date).localeCompare(key(b.date)));
 
   const hoursRaw = readJson(join(CONTENT, "hours.json"));
   const { rows: hours, bad } = parseHoursLines(hoursRaw && !Array.isArray(hoursRaw) ? hoursRaw.rows : hoursRaw);

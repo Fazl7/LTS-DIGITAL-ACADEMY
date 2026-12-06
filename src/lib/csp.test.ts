@@ -9,7 +9,7 @@ describe("content security policy", () => {
     expect(csp).not.toMatch(/script-src[^;]*('unsafe-inline'|'unsafe-eval')/);
   });
   it("blocks framing, plugins and foreign form targets", () => {
-    for (const d of ["frame-ancestors 'none'", "object-src 'none'", "form-action 'self'", "base-uri 'self'"]) expect(csp).toContain(d);
+    for (const d of ["frame-ancestors 'none'", "object-src 'none'", "form-action 'self' https://wa.me https://api.whatsapp.com", "base-uri 'self'"]) expect(csp).toContain(d);
   });
   it("relaxes only the review pages", () => expect(buildCsp("n", { dev: false, review: true })).toContain("script-src 'self' 'unsafe-inline'"));
   it("adds the analytics origin to connect-src only when configured", () => {

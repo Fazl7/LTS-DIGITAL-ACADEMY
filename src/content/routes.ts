@@ -16,7 +16,6 @@ export const STATIC_ROUTES = [
   "/courses",
   ...PROGRAMME_SLUGS.map((s) => `/courses/${s}`),
   "/fees",
-  "/eligibility-checker",
   "/free-demo-class",
   "/resources",
   "/notifications",

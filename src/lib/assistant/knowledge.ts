@@ -9,11 +9,12 @@
  * (search mode, the cost-ceiling fallback).
  */
 import { localePath, type Lang } from "@/i18n/config";
-import { END_TO_END, METHOD, PROGRAMME_SLUGS, programmes } from "@/content/programmes";
+import { COORDINATOR, END_TO_END, METHOD, PROGRAMME_SLUGS, programmes } from "@/content/programmes";
 import { rules } from "@/lib/checker/engine";
 import { publishedArticles } from "@/content/articles";
-import { WHATSAPP_DISPLAY } from "@/content/contact";
-import { getFees, getHours, getNotices, getResources } from "@/lib/trust";
+import { ADDRESS, CLASS_HOURS, EMAIL, OFFICE_HOURS, UAE_ADDRESS, UAE_DISPLAY, WHATSAPP_DISPLAY } from "@/content/contact";
+import { bodies, RELATIONSHIP } from "@/content/bodies";
+import { getFees, getNotices, getResources } from "@/lib/trust";
 
 export type ChunkKind = "programme" | "rule" | "fee" | "resource" | "notice" | "article" | "process" | "contact";
 
@@ -45,10 +46,16 @@ export function buildCorpus(lang: Lang): Chunk[] {
       kind: "programme",
       slug,
       title: p.name[lang],
-      text: [p.summary[lang], `Run by ${p.provider[lang]}.`, ...p.whoFor.map((w) => w[lang])].join(" "),
+      text: [
+        p.summary[lang],
+        `Run by ${p.provider[lang]}.`,
+        ...p.whoFor.map((w) => w[lang]),
+        `Courses: ${p.courses.map((c) => `${c.name[lang]} (${c.duration[lang]})`).join(", ")}.`,
+        ...p.bodies.map((b) => RELATIONSHIP[bodies[b].relationship].body(bodies[b].short, lang)),
+      ].join(" "),
       url: L(`/courses/${slug}`),
       checkedOn: null,
-      sources: p.official,
+      sources: p.bodies.map((b) => bodies[b].official),
     });
   }
 
@@ -60,7 +67,7 @@ export function buildCorpus(lang: Lang): Chunk[] {
       kind: "rule",
       title: key,
       text: `${text}${f.conflict ? ` Note: ${f.conflict}` : ""}${rules.status === "draft" ? " (Rule awaiting mentor sign-off: confirm with a mentor.)" : ""}`,
-      url: L("/eligibility-checker"),
+      url: L("/courses"),
       checkedOn: rules.lastChecked,
       sources: f.sources,
     });
@@ -117,13 +124,58 @@ export function buildCorpus(lang: Lang): Chunk[] {
     checkedOn: null,
     sources: [],
   });
-  const hours = getHours();
   out.push({
     id: "contact",
     kind: "contact",
     title: lang === "ml" ? "ബന്ധപ്പെടാൻ" : "Contact",
-    text: `WhatsApp ${WHATSAPP_DISPLAY}. Based in Udma, Kasaragod, Kerala.${hours.length ? ` Help-desk hours (IST): ${hours.map((h) => `day ${h.day} ${h.open}-${h.close}`).join("; ")}.` : " Help-desk hours are not published yet."}`,
+    text:
+      lang === "ml"
+        ? `കേരള ഹെൽപ്‌ഡെസ്ക് (കോൾ, WhatsApp): ${WHATSAPP_DISPLAY}. UAE ഹെൽപ്‌ഡെസ്ക്: ${UAE_DISPLAY}. ഇമെയിൽ: ${EMAIL}. ഓഫീസ്: ${ADDRESS.ml}. ${OFFICE_HOURS.ml}.`
+        : `Kerala helpdesk (call and WhatsApp): ${WHATSAPP_DISPLAY}. UAE helpdesk: ${UAE_DISPLAY}. Email: ${EMAIL}. Office: ${ADDRESS.en}. ${OFFICE_HOURS.en}.`,
     url: L("/contact"),
+    checkedOn: null,
+    sources: [],
+  });
+  const ml = lang === "ml";
+  out.push({
+    id: "fees",
+    kind: "process",
+    title: ml ? "ഫീസും പണമടയ്ക്കലും" : "Fees and payment",
+    text: ml
+      ? `കോഴ്സ്, ബോർഡ് അല്ലെങ്കിൽ യൂണിവേഴ്സിറ്റി, വിഷയങ്ങൾ എന്നിവ അനുസരിച്ച് ഫീസ് മാറും; അതിനാൽ തുക വെബ്സൈറ്റിൽ നൽകുന്നില്ല. ${WHATSAPP_DISPLAY} എന്ന നമ്പറിൽ കൗൺസിലറെ വിളിക്കുകയോ WhatsApp ചെയ്യുകയോ ചെയ്താൽ മുഴുവൻ ഫീസും വിശദീകരിക്കും. UPI അല്ലെങ്കിൽ ബാങ്ക് ട്രാൻസ്ഫർ വഴി മാത്രം അടയ്ക്കാം.`
+      : `Fees depend on the programme, board or university and subjects, so amounts are not listed on the website. Call or WhatsApp a counsellor on ${WHATSAPP_DISPLAY} for the full fee. Payment is by UPI or bank transfer only.`,
+    url: L("/fees"),
+    checkedOn: null,
+    sources: [],
+  });
+  out.push({
+    id: "timings",
+    kind: "process",
+    title: ml ? "ക്ലാസ് സമയം" : "Class timings",
+    text: ml
+      ? `${CLASS_HOURS.ml}. എല്ലാ കോഴ്സുകൾക്കും ഒരേ ആറ് ബാച്ചുകൾ. ഗൾഫ് സമയം വൈകിട്ട് 3:30 മുതൽ രാത്രി 9:30 വരെ; ഗൾഫിലുള്ള മിക്കവരും ഗൾഫ് സമയം 7:30–9:30 ബാച്ചുകളിൽ ചേരുകയോ റെക്കോർഡിങ്ങുകൾ കാണുകയോ ചെയ്യുന്നു. എല്ലാ ക്ലാസും റെക്കോർഡ് ചെയ്യും. കൗൺസിലർ വഴി ഏതു സമയത്തും ഡെമോ ക്ലാസ് ബുക്ക് ചെയ്യാം.`
+      : `${CLASS_HOURS.en}. The same six batches for every programme. In Gulf time that is 3:30 to 9:30 PM; most Gulf learners join the 7:30 to 9:30 PM (Gulf time) batches or watch the recordings. Every class is recorded. A demo class can be booked any time through a counsellor.`,
+    url: L("/how-we-teach"),
+    checkedOn: null,
+    sources: [],
+  });
+  out.push({
+    id: "gulf",
+    kind: "process",
+    title: ml ? "ഗൾഫിൽ നിന്ന് പഠിക്കാം" : "Studying from the Gulf",
+    text: ml
+      ? `ക്ലാസുകൾ ഓൺലൈനായി, മലയാളത്തിൽ, റെക്കോർഡിങ്ങോടെ. UAE ഹെൽപ്‌ഡെസ്ക് (കോൾ, WhatsApp): ${UAE_DISPLAY}, ${UAE_ADDRESS.ml}.`
+      : `Classes are online, in Malayalam, and recorded. UAE helpdesk (call and WhatsApp): ${UAE_DISPLAY}, ${UAE_ADDRESS.en}.`,
+    url: L("/gulf-nri-admissions"),
+    checkedOn: null,
+    sources: [],
+  });
+  out.push({
+    id: "coordinator",
+    kind: "process",
+    title: ml ? "കോർഡിനേറ്ററും മെന്ററും" : "Your coordinator and mentor",
+    text: COORDINATOR.map((x) => x[lang]).join(" "),
+    url: L("/how-we-teach"),
     checkedOn: null,
     sources: [],
   });
@@ -131,7 +183,9 @@ export function buildCorpus(lang: Lang): Chunk[] {
     id: "approvals",
     kind: "process",
     title: lang === "ml" ? "അംഗീകാരവും സാധുതയും" : "Approvals and validity",
-    text: "Approval and recognition wording for each board and university is shown only on the approvals page, exactly as the official documents say. A mentor can show the official documents.",
+    text: ml
+      ? "BOSSE-യുടെയും ജാമിഅ ഉർദു, അലിഗഢിന്റെയും അംഗീകൃത പഠന കേന്ദ്രമാണ് ലിവ് ടു സ്മൈൽ. NIOS, IGNOU, ജെയിൻ ഓൺലൈൻ, സുഭാർതി യൂണിവേഴ്സിറ്റി, SNGOU, കാലിക്കറ്റ് സർവകലാശാല എന്നിവയ്ക്ക് സ്വതന്ത്ര പഠന സഹായ സ്ഥാപനമാണ്. ഓരോന്നിന്റെയും നില, ഔദ്യോഗിക ഉറവിടത്തോടെ, അംഗീകാര പേജിൽ."
+      : "Live to Smile is an authorised study centre for BOSSE and Jamia Urdu, Aligarh, and an independent learner-support provider for NIOS, IGNOU, Jain Online, Subharti University, SNGOU and the University of Calicut. Each body's status, with its official source, is on the approvals page.",
     url: L("/approvals-validity"),
     checkedOn: null,
     sources: [],
@@ -151,7 +205,7 @@ export const tokens = (s: string) =>
 
 /** Synonyms learners actually type (English, Manglish, Malayalam). */
 const SYN: Record<string, string[]> = {
-  "10th": ["sslc", "secondary", "10", "tenth", "പത്താം", "10-ാം"],
+  "10th": ["sslc", "secondary", "10", "tenth", "പത്താം", "10-ാം", "10ാം"],
   "plus": ["+2", "12th", "higher", "senior", "പ്ലസ്"],
   fee: ["fees", "cost", "price", "rate", "ഫീസ്", "emi", "instalment"],
   degree: ["ba", "bcom", "ma", "mba", "ug", "pg", "ഡിഗ്രി"],

@@ -1,13 +1,13 @@
 {
-  "_help": "Applies to every photo and video in this folder. A photo's own <name>.json (same name, .json) overrides it. Learner photos publish only with consent recorded.",
+  "_help": "Applies to every photo in this folder and its year folders. A photo's own <name>.json adds its caption, place and alt text. Consent confirmed by the academy office (2026-12-06).",
   "caption_en": "",
   "caption_ml": "",
   "programme": "",
   "place": "",
   "consent": {
-    "given": false,
-    "recordedBy": "",
-    "date": "",
+    "given": true,
+    "recordedBy": "Live to Smile Digital Academy office",
+    "date": "2026-12-06",
     "minor": false,
     "guardianConsent": false
   }

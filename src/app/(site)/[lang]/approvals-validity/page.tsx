@@ -1,16 +1,18 @@
 /**
  * Approvals and validity (spec v2 rule 4, §3 "University", "Authority").
- * The ONLY page that states approval status. Until a human verifies each
- * wording against the official document (G05), visitors see no status
- * claim at all: only the official site and an offer to show the documents.
+ * The page that states each body's status: in the body's own words, with
+ * the official source and the date checked, plus our exact relationship
+ * (authorised study centre for BOSSE and Jamia Urdu; independent support
+ * for the rest). Data: src/content/bodies.ts.
  */
 import type { Metadata } from "next";
-import { PROGRAMME_SLUGS, programmes } from "@/content/programmes";
+import { BODY_IDS } from "@/content/bodies";
+import { BodyCard } from "@/components/site/BodyCard";
 import { pageMeta } from "@/i18n/meta";
 import { langOf } from "@/i18n/page";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { siteCopy } from "@/content/copy/site";
-import { Gap, JsonLd, PageHeader, RuleBox, Section, Sources, WhatsAppButton } from "@/components/site/ui";
+import { JsonLd, PageHeader, Section, WhatsAppButton } from "@/components/site/ui";
 
 export const revalidate = 3600;
 
@@ -19,12 +21,9 @@ const C = {
     title: "Approvals and validity",
     meta: "What each board and university's approval covers, worded exactly as the official documents say, with links to check it yourself.",
     intro: "Before you join any course, check that it is recognised for what you need it for. This page shows each board and university's status exactly as their official documents word it, with a link so you can check it yourself.",
-    status: "Status, as officially documented",
-    statusGap: "Approval wording from the official document, verified by a human; logo permission",
-    statusVisitor: "Ask a mentor to show you the official approval document.",
+    status: "Each board and university, and how we work with it",
     official: "Official website",
-    officialGap: "Official website link",
-    askWa: (n: string) => `Hello, can you show me the official approval document for ${n}?`,
+    askWa: "Hello, can you show me the official approval document for my course?",
     ask: "Ask for the document",
     checkH: "Check it yourself",
     check: [
@@ -34,18 +33,15 @@ const C = {
     ],
     regulators: "Regulators",
     reviewH: "How this page is kept accurate",
-    review: "A status appears here only after a person has checked it against the official document. Until then, this page shows the official website and offers to show you the document.",
+    review: "Every status line is copied from the board's or university's own website or prospectus, with the link and the date we checked it. We re-check them each admission season. If you see a difference, the official website is right: tell us and we will correct this page.",
   },
   ml: {
     title: "അംഗീകാരങ്ങളും സാധുതയും",
     meta: "ഓരോ ബോർഡിന്റെയും യൂണിവേഴ്സിറ്റിയുടെയും അംഗീകാരം എന്തിനൊക്കെ ബാധകമാണ്, ഔദ്യോഗിക രേഖകളിലുള്ളതുപോലെ, സ്വയം പരിശോധിക്കാനുള്ള ലിങ്കുകളോടെ.",
     intro: "ഏത് കോഴ്സിൽ ചേരുന്നതിനു മുമ്പും, നിങ്ങളുടെ ആവശ്യത്തിന് അത് അംഗീകരിക്കപ്പെട്ടതാണോ എന്ന് ഉറപ്പാക്കുക. ഓരോ ബോർഡിന്റെയും യൂണിവേഴ്സിറ്റിയുടെയും നില ഔദ്യോഗിക രേഖകളിലുള്ള അതേ വാക്കുകളിൽ ഈ പേജിൽ, സ്വയം പരിശോധിക്കാനുള്ള ലിങ്കോടെ.",
-    status: "ഔദ്യോഗിക രേഖകളിലുള്ള നില",
-    statusGap: "Approval wording from the official document, verified by a human; logo permission",
-    statusVisitor: "ഔദ്യോഗിക അംഗീകാര രേഖ കാണിക്കാൻ മെന്ററോട് ആവശ്യപ്പെടാം.",
+    status: "ഓരോ ബോർഡും യൂണിവേഴ്സിറ്റിയും, ഞങ്ങളുടെ ബന്ധവും",
     official: "ഔദ്യോഗിക വെബ്സൈറ്റ്",
-    officialGap: "Official website link",
-    askWa: (n: string) => `നമസ്കാരം, ${n}-ന്റെ ഔദ്യോഗിക അംഗീകാര രേഖ കാണിക്കാമോ?`,
+    askWa: "നമസ്കാരം, എന്റെ കോഴ്സിന്റെ ഔദ്യോഗിക അംഗീകാര രേഖ കാണിക്കാമോ?",
     ask: "രേഖ ചോദിക്കാം",
     checkH: "സ്വയം പരിശോധിക്കാം",
     check: [
@@ -55,7 +51,7 @@ const C = {
     ],
     regulators: "റെഗുലേറ്റർമാർ",
     reviewH: "ഈ പേജ് എങ്ങനെ കൃത്യമായി സൂക്ഷിക്കുന്നു",
-    review: "ഔദ്യോഗിക രേഖയുമായി ഒരാൾ ഒത്തുനോക്കിയതിനു ശേഷം മാത്രമേ ഒരു നില ഇവിടെ കാണിക്കൂ. അതുവരെ ഔദ്യോഗിക വെബ്സൈറ്റും രേഖ കാണിക്കാമെന്ന വാഗ്ദാനവും മാത്രം.",
+    review: "ഓരോ വരിയും ബോർഡിന്റെയോ യൂണിവേഴ്സിറ്റിയുടെയോ സ്വന്തം വെബ്സൈറ്റിൽ നിന്നോ പ്രോസ്പെക്ടസിൽ നിന്നോ, ലിങ്കും പരിശോധിച്ച തീയതിയും സഹിതം എടുത്തതാണ്. ഓരോ അഡ്മിഷൻ സീസണിലും വീണ്ടും പരിശോധിക്കും. വ്യത്യാസം കണ്ടാൽ ഔദ്യോഗിക വെബ്സൈറ്റാണ് ശരി: ഞങ്ങളെ അറിയിക്കൂ, തിരുത്താം.",
   },
 };
 
@@ -79,28 +75,16 @@ export default async function Approvals({ params }: PageProps<"/[lang]/approvals
       <JsonLd data={breadcrumbJsonLd(lang, crumbs, siteCopy[lang].breadcrumbHome)} />
       <PageHeader lang={lang} title={c.title} intro={<p>{c.intro}</p>} crumbs={crumbs} />
 
-      {PROGRAMME_SLUGS.map((slug) => {
-        const p = programmes[slug];
-        return (
-          <Section key={slug} id={slug} title={p.provider[lang]}>
-            <p className="muted">{p.name[lang]}</p>
-            <RuleBox lang={lang} title={c.status}>
-              <p>
-                <Gap id="G05" label={c.statusGap}>
-                  {c.statusVisitor}
-                </Gap>
-              </p>
-              <p>
-                {c.official}:{" "}
-                {p.official.length ? <Sources urls={p.official} lang={lang} /> : <Gap id="G05" label={c.officialGap} />}
-              </p>
-            </RuleBox>
-            <div className="actions">
-              <WhatsAppButton lang={lang} label={c.ask} text={c.askWa(p.provider[lang])} />
-            </div>
-          </Section>
-        );
-      })}
+      <Section id="bodies" title={c.status}>
+        <div className="x-body-grid">
+          {BODY_IDS.map((id) => (
+            <BodyCard key={id} id={id} lang={lang} />
+          ))}
+        </div>
+        <div className="actions" style={{ marginTop: "1.25rem" }}>
+          <WhatsAppButton lang={lang} label={c.ask} text={c.askWa} />
+        </div>
+      </Section>
 
       <Section id="check" title={c.checkH}>
         <ol className="prose" style={{ listStyle: "decimal", paddingLeft: "1.25rem" }}>

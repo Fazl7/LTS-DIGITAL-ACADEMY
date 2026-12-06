@@ -1,44 +1,42 @@
 {
   "version": "1.0.0-draft",
   "status": "draft",
-  "lastChecked": "2026-12-05",
+  "lastChecked": "2026-12-06",
   "reviewNote": "Agent-checked against the sources below on 2026-12-05. Sources disagree on some details (marked). A mentor must verify every rule and flip status to 'verified' before launch.",
   "facts": {
     "niosSecondaryMinAge": {
       "value": 14,
-      "text": "NIOS Secondary: minimum age 14. Class VIII pass, or a self-certificate that you can follow the secondary course.",
+      "text": "NIOS Secondary: minimum age 14, with no upper age limit. Class VIII pass, or a self-certificate. The age is counted on 31 July for Block I admissions (16 March to 15 September) and on 31 January for Block II.",
+      "textMl": "NIOS സെക്കൻഡറി: കുറഞ്ഞ പ്രായം 14, ഉയർന്ന പ്രായപരിധിയില്ല. എട്ടാം ക്ലാസ് ജയം, അല്ലെങ്കിൽ സ്വയം സാക്ഷ്യപത്രം. ബ്ലോക്ക് I അഡ്മിഷന് (മാർച്ച് 16 – സെപ്റ്റംബർ 15) ജൂലൈ 31-നും ബ്ലോക്ക് II-ന് ജനുവരി 31-നും ഉള്ള പ്രായമാണ് കണക്കാക്കുന്നത്.",
       "sources": [
-        "https://sdmis.nios.ac.in/home/faqs",
-        "https://rcjaipur.nios.ac.in/faqs.html"
-      ],
-      "conflict": "Age cut-off date differs between sources (31 July / 31 January).",
-      "textMl": "NIOS സെക്കൻഡറി: കുറഞ്ഞ പ്രായം 14. 8-ാം ക്ലാസ് ജയം, അല്ലെങ്കിൽ സെക്കൻഡറി കോഴ്സ് പഠിക്കാൻ കഴിയും എന്ന സ്വയം സാക്ഷ്യപത്രം."
+        "https://dq4kzxd7fbbni.cloudfront.net/static/dist/images/pdf/academic_prospectus/Academic_Prospectus_2026-27.pdf",
+        "https://sdmis.nios.ac.in/"
+      ]
     },
     "niosSeniorSecondaryMinAge": {
       "value": 15,
-      "text": "NIOS Senior Secondary: minimum age 15 and a Class 10 pass from a recognised board.",
+      "text": "NIOS Senior Secondary: minimum age 15 and a Secondary (10th) pass from a recognised board. To receive the pass certificate there must be a two-year gap after passing Secondary; without that gap you can register for at most 4 subjects.",
+      "textMl": "NIOS സീനിയർ സെക്കൻഡറി: കുറഞ്ഞ പ്രായം 15, അംഗീകൃത ബോർഡിൽ നിന്ന് പത്താം ക്ലാസ് ജയം. പാസ് സർട്ടിഫിക്കറ്റ് ലഭിക്കാൻ പത്താം ക്ലാസ് ജയിച്ച് രണ്ടു വർഷത്തെ ഇടവേള വേണം; ഇല്ലെങ്കിൽ പരമാവധി 4 വിഷയങ്ങൾ മാത്രം രജിസ്റ്റർ ചെയ്യാം.",
       "sources": [
-        "https://rcdehradun.nios.ac.in/faqs.html"
-      ],
-      "textMl": "NIOS സീനിയർ സെക്കൻഡറി: കുറഞ്ഞ പ്രായം 15, അംഗീകൃത ബോർഡിൽ നിന്ന് 10-ാം ക്ലാസ് ജയം."
+        "https://dq4kzxd7fbbni.cloudfront.net/static/dist/images/pdf/academic_prospectus/Academic_Prospectus_2026-27.pdf",
+        "https://cdn.nios.ac.in/cms/documents/2026/Nov/19/1795083023_FEES_NOTIFICATION_NOS_78__2026_MARCH__APRIL_27.pdf"
+      ]
     },
     "niosTocMaxSubjects": {
       "value": 2,
-      "text": "NIOS Transfer of Credit (TOC): up to 2 subjects you already passed at another recognised board can be carried over.",
+      "text": "NIOS Transfer of Credit (TOC): up to 2 subjects passed (with at least 33%) at another recognised board can be carried over, if the subject is in the NIOS scheme of studies. Former NIOS learners re-admitting after their 5-year validity can carry over up to 4 subjects passed through NIOS.",
+      "textMl": "NIOS ട്രാൻസ്ഫർ ഓഫ് ക്രെഡിറ്റ് (TOC): മറ്റൊരു അംഗീകൃത ബോർഡിൽ കുറഞ്ഞത് 33% മാർക്കോടെ ജയിച്ച 2 വിഷയങ്ങൾ വരെ (NIOS പട്ടികയിലുള്ളവ) മാറ്റിയെടുക്കാം. 5 വർഷ കാലാവധി കഴിഞ്ഞ് വീണ്ടും ചേരുന്ന പഴയ NIOS പഠിതാക്കൾക്ക് NIOS വഴി ജയിച്ച 4 വിഷയങ്ങൾ വരെ മാറ്റിയെടുക്കാം.",
       "sources": [
-        "https://nios.ac.in/student-information-section/admission-procedure.aspx",
-        "https://www.nios.ac.in/media/documents/sss/TOC%20-%202014%20(13-11-2014).pdf"
-      ],
-      "textMl": "NIOS ട്രാൻസ്ഫർ ഓഫ് ക്രെഡിറ്റ് (TOC): മറ്റൊരു അംഗീകൃത ബോർഡിൽ നേരത്തെ ജയിച്ച 2 വിഷയങ്ങൾ വരെ മാറ്റിയെടുക്കാം."
+        "https://dq4kzxd7fbbni.cloudfront.net/static/dist/images/pdf/academic_prospectus/Academic_Prospectus_2026-27.pdf"
+      ]
     },
     "niosTocWindowYears": {
       "value": 5,
-      "text": "TOC applies to subjects passed in roughly the last 5 years.",
+      "text": "TOC from another board covers subjects passed in the last five years (for 2026-27 admissions: passed in 2022 or later). For former NIOS learners, subjects passed through NIOS in the last ten years (2017 or later).",
+      "textMl": "മറ്റു ബോർഡുകളിൽ നിന്നുള്ള TOC കഴിഞ്ഞ അഞ്ചു വർഷത്തിനുള്ളിൽ ജയിച്ച വിഷയങ്ങൾക്ക് (2026-27 അഡ്മിഷന്: 2022-ലോ ശേഷമോ). പഴയ NIOS പഠിതാക്കൾക്ക് കഴിഞ്ഞ പത്തു വർഷത്തിനുള്ളിൽ (2017-ലോ ശേഷമോ) NIOS വഴി ജയിച്ച വിഷയങ്ങൾ.",
       "sources": [
-        "https://www.nios.ac.in/media/documents/sss/TOC%20-%202014%20(13-11-2014).pdf"
-      ],
-      "conflict": "Former NIOS learners re-admitting may carry up to 4 subjects over a longer window; sources differ.",
-      "textMl": "ഏകദേശം കഴിഞ്ഞ 5 വർഷത്തിനുള്ളിൽ ജയിച്ച വിഷയങ്ങൾക്കാണ് TOC ബാധകം."
+        "https://dq4kzxd7fbbni.cloudfront.net/static/dist/images/pdf/academic_prospectus/Academic_Prospectus_2026-27.pdf"
+      ]
     },
     "keralaSslcSayMaxSubjects": {
       "value": 3,
@@ -57,6 +55,85 @@
       ],
       "conflict": "Subject limit not confirmed from an official source.",
       "textMl": "മാർച്ചിലെ ഫലത്തിനു ശേഷം കേരള പ്ലസ് ടുവിന് SAY/ഇംപ്രൂവ്മെന്റ് പരീക്ഷയുണ്ട്. വിഷയങ്ങളുടെ പരിധി ഓരോ വർഷവും മാറാം; സ്കൂൾ സ്ഥിരീകരിക്കും."
+    },
+    "ignouUg": {
+      "value": null,
+      "text": "IGNOU bachelor's programmes: 10+2 (Plus Two) or its equivalent. Some programmes add subject requirements.",
+      "textMl": "IGNOU ഡിഗ്രി കോഴ്സുകൾ: പ്ലസ് ടു (10+2) അല്ലെങ്കിൽ തത്തുല്യം. ചില കോഴ്സുകൾക്ക് പ്രത്യേക വിഷയങ്ങൾ വേണം.",
+      "sources": [
+        "https://www.ignou.ac.in/viewFile/services/common_prospectus/Common-Prospectus-July-2026-V-L-1-3.pdf"
+      ]
+    },
+    "ignouPg": {
+      "value": null,
+      "text": "IGNOU master's programmes: a bachelor's degree or higher from a recognised university. Some programmes, such as the MBA and MCA, have extra requirements.",
+      "textMl": "IGNOU പിജി കോഴ്സുകൾ: അംഗീകൃത സർവകലാശാലയിൽ നിന്നുള്ള ബിരുദമോ ഉയർന്ന ബിരുദമോ. MBA, MCA പോലുള്ളവയ്ക്ക് അധിക നിബന്ധനകളുണ്ട്.",
+      "sources": [
+        "https://www.ignou.ac.in/viewFile/services/common_prospectus/Common-Prospectus-July-2026-V-L-1-3.pdf"
+      ]
+    },
+    "jainUg": {
+      "value": null,
+      "text": "JAIN Online bachelor's programmes (BBA, BCA, BCom): a pass in 10+2 from a State Board, CBSE, NIOS, IGCSE, IB or ICSE.",
+      "textMl": "ജെയിൻ ഓൺലൈൻ ഡിഗ്രി (BBA, BCA, BCom): സ്റ്റേറ്റ് ബോർഡ്, CBSE, NIOS, IGCSE, IB, ICSE എന്നിവയിൽ നിന്ന് പ്ലസ് ടു (10+2) ജയം.",
+      "sources": [
+        "https://applyasc.onlinejain.com/",
+        "https://onlinejain.com/all-programs"
+      ]
+    },
+    "jainPg": {
+      "value": 50,
+      "text": "JAIN Online MBA and MCA: a bachelor's degree of at least three years from a UGC-recognised university, with a minimum aggregate of 50% (5% relaxation for SC/ST). Final-semester students may apply.",
+      "textMl": "ജെയിൻ ഓൺലൈൻ MBA, MCA: UGC അംഗീകൃത സർവകലാശാലയിൽ നിന്ന് കുറഞ്ഞത് മൂന്നു വർഷത്തെ ബിരുദം, കുറഞ്ഞത് 50% മാർക്ക് (SC/ST-ക്ക് 5% ഇളവ്). അവസാന സെമസ്റ്റർ വിദ്യാർഥികൾക്കും അപേക്ഷിക്കാം.",
+      "sources": [
+        "https://onlinejain.com/online-mba/general-management"
+      ]
+    },
+    "svsuUg": {
+      "value": null,
+      "text": "Subharti University (SVSU) bachelor's programmes: Plus Two (10+2) or equivalent from a recognised board. Confirm the current session's requirements with the university's distance and online education centre.",
+      "textMl": "സുഭാർതി യൂണിവേഴ്സിറ്റി (SVSU) ഡിഗ്രി: അംഗീകൃത ബോർഡിൽ നിന്ന് പ്ലസ് ടു (10+2) അല്ലെങ്കിൽ തത്തുല്യം. നിലവിലെ സെഷന്റെ നിബന്ധനകൾ സർവകലാശാലയുടെ ഡിസ്റ്റൻസ് & ഓൺലൈൻ കേന്ദ്രവുമായി ഉറപ്പിക്കുക.",
+      "sources": [
+        "https://subhartidde.com/",
+        "https://subharti.org/"
+      ],
+      "conflict": "UG entry rule not printed on the university's own pages; confirm before admission."
+    },
+    "sgouUg": {
+      "value": null,
+      "text": "SNGOU bachelor's programmes: a pass in Higher Secondary (Plus Two, through school or open schooling) recognised by Kerala, or a government/AICTE-recognised diploma after 10th. There is no age limit.",
+      "textMl": "SNGOU ഡിഗ്രി: കേരളം അംഗീകരിച്ച ഹയർ സെക്കൻഡറി (പ്ലസ് ടു, സ്കൂൾ വഴിയോ ഓപ്പൺ സ്കൂളിങ് വഴിയോ) ജയം, അല്ലെങ്കിൽ പത്താം ക്ലാസിനു ശേഷം സർക്കാർ/AICTE അംഗീകൃത ഡിപ്ലോമ. പ്രായപരിധിയില്ല.",
+      "sources": [
+        "https://d198y4z1gpgoxg.cloudfront.net/uploads/newmedia/V9Qo8Jem16UD0M9hrsFY8OvkNgxJO7pKThOp5Tun.pdf",
+        "https://sgou.ac.in/admission"
+      ]
+    },
+    "calicutUg": {
+      "value": null,
+      "text": "University of Calicut CDOE, BA History (Honours) and BA Sociology (Honours): a pass (eligible for higher studies) in Kerala Higher Secondary or an equivalent exam. NIOS Senior Secondary is accepted with at least five subjects including English, plus the university's recognition certificate.",
+      "textMl": "കാലിക്കറ്റ് സർവകലാശാല CDOE, BA ഹിസ്റ്ററി (ഓണേഴ്സ്), BA സോഷ്യോളജി (ഓണേഴ്സ്): കേരള ഹയർ സെക്കൻഡറി അല്ലെങ്കിൽ തത്തുല്യ പരീക്ഷ (ഉപരിപഠന യോഗ്യതയോടെ) ജയം. ഇംഗ്ലീഷ് ഉൾപ്പെടെ കുറഞ്ഞത് അഞ്ചു വിഷയങ്ങളുള്ള NIOS സീനിയർ സെക്കൻഡറിയും സർവകലാശാലയുടെ റെക്കഗ്നിഷൻ സർട്ടിഫിക്കറ്റോടെ സ്വീകരിക്കും.",
+      "sources": [
+        "https://cdoe.uoc.ac.in/wp-content/uploads/2026/07/UG-Prospectus-2026-August-FINAL.pdf",
+        "https://cdoe.uoc.ac.in/programmes/"
+      ]
+    },
+    "bosseSecondary": {
+      "value": 15,
+      "text": "BOSSE Secondary: minimum age 15 (before the exam). No earlier formal schooling is required, only proof of age and the ability to read and write. Senior Secondary: open to those who have passed Secondary.",
+      "textMl": "BOSSE സെക്കൻഡറി: കുറഞ്ഞ പ്രായം 15 (പരീക്ഷയ്ക്കു മുൻപ്). മുൻ സ്കൂൾ പഠനം നിർബന്ധമില്ല; പ്രായം തെളിയിക്കുന്ന രേഖയും എഴുതാനും വായിക്കാനുമുള്ള കഴിവും മതി. സീനിയർ സെക്കൻഡറി: സെക്കൻഡറി ജയിച്ചവർക്ക്.",
+      "sources": [
+        "https://www.bosse.ac.in/secondary-level/",
+        "https://www.bosse.ac.in/sr-secondary-level/"
+      ]
+    },
+    "jamiaUrdu": {
+      "value": 14,
+      "text": "Jamia Urdu, Aligarh: Adeeb (High School level) is for those above 14 years. Adeeb-e-Mahir (Intermediate level) is for those above 16 with Adeeb or Class 10.",
+      "textMl": "ജാമിഅ ഉർദു, അലിഗഢ്: അദീബ് (ഹൈസ്കൂൾ തലം) 14 വയസ്സിനു മുകളിലുള്ളവർക്ക്. അദീബ്-എ-മാഹിർ (ഇന്റർമീഡിയറ്റ് തലം) അദീബ് അല്ലെങ്കിൽ പത്താം ക്ലാസ് ജയിച്ച 16 വയസ്സിനു മുകളിലുള്ളവർക്ക്.",
+      "sources": [
+        "https://juaonline.in/10th-adeeb-secondary",
+        "https://juaonline.in/12th-adeeb-e-mahir-secondary"
+      ]
     }
   },
   "milestones": {
@@ -105,7 +182,7 @@
     "nios-secondary": {
       "name": {
         "en": "NIOS Secondary (10th)",
-        "ml": "NIOS സെക്കൻഡറി (10-ാം ക്ലാസ്)"
+        "ml": "NIOS സെക്കൻഡറി (പത്താം ക്ലാസ്)"
       },
       "offeredByAcademy": true,
       "programSlug": "nios-10th-secondary",
@@ -121,7 +198,7 @@
     "nios-secondary-toc": {
       "name": {
         "en": "NIOS Secondary (10th) with credit transfer",
-        "ml": "NIOS സെക്കൻഡറി (10-ാം ക്ലാസ്), ക്രെഡിറ്റ് ട്രാൻസ്ഫറോടെ"
+        "ml": "NIOS സെക്കൻഡറി (പത്താം ക്ലാസ്), ക്രെഡിറ്റ് ട്രാൻസ്ഫറോടെ"
       },
       "offeredByAcademy": true,
       "programSlug": "nios-10th-secondary",
@@ -244,12 +321,12 @@
     "secondary-entry": {
       "fact": "niosSecondaryMinAge",
       "en": "NIOS 10th accepts a Class 8 pass. If you don't have that certificate, a self-declaration can work, as long as you are 14 or older.",
-      "ml": "8-ാം ക്ലാസ് ജയിച്ചവർക്ക് NIOS 10-ാം ക്ലാസിന് ചേരാം. സർട്ടിഫിക്കറ്റ് ഇല്ലെങ്കിൽ, 14 വയസ്സ് കഴിഞ്ഞവർക്ക് സ്വയം സാക്ഷ്യപ്പെടുത്തിയ പ്രസ്താവന മതിയാകും."
+      "ml": "എട്ടാം ക്ലാസ് ജയിച്ചവർക്ക് NIOS പത്താം ക്ലാസിന് ചേരാം. സർട്ടിഫിക്കറ്റ് ഇല്ലെങ്കിൽ, 14 വയസ്സ് കഴിഞ്ഞവർക്ക് സ്വയം സാക്ഷ്യപ്പെടുത്തിയ പ്രസ്താവന മതിയാകും."
     },
     "senior-entry": {
       "fact": "niosSeniorSecondaryMinAge",
       "en": "With a 10th pass, you can start NIOS Plus Two (Science, Commerce or Humanities).",
-      "ml": "10-ാം ക്ലാസ് ജയിച്ചതുകൊണ്ട് NIOS പ്ലസ് ടു (സയൻസ്, കൊമേഴ്സ്, ഹ്യുമാനിറ്റീസ്) തുടങ്ങാം."
+      "ml": "പത്താം ക്ലാസ് ജയിച്ചതുകൊണ്ട് NIOS പ്ലസ് ടു (സയൻസ്, കൊമേഴ്സ്, ഹ്യുമാനിറ്റീസ്) തുടങ്ങാം."
     },
     "toc-carry": {
       "fact": "niosTocMaxSubjects",
@@ -278,13 +355,13 @@
     },
     "pg-entry": {
       "fact": null,
-      "en": "With a degree, postgraduate study (MA, MCom, MBA, MA Psychology) is open to you.",
+      "en": "With a degree, postgraduate study (MA, MCom, MBA, MCA) is open to you.",
       "ml": "ഡിഗ്രി ഉള്ളതുകൊണ്ട് MA, MCom, MBA, MA സൈക്കോളജി പോലുള്ള ബിരുദാനന്തര പഠനം സാധ്യമാണ്."
     },
     "below-8": {
       "fact": "niosSecondaryMinAge",
       "en": "You can often start NIOS 10th with a self-declaration even without a Class 8 certificate, if you are 14 or older. A mentor will check what fits you.",
-      "ml": "8-ാം ക്ലാസ് സർട്ടിഫിക്കറ്റ് ഇല്ലെങ്കിലും, 14 വയസ്സ് കഴിഞ്ഞവർക്ക് സ്വയം സാക്ഷ്യപ്പെടുത്തി NIOS 10-ാം ക്ലാസ് തുടങ്ങാൻ പലപ്പോഴും കഴിയും. ഏതാണ് അനുയോജ്യമെന്ന് മെന്റർ പരിശോധിക്കും."
+      "ml": "എട്ടാം ക്ലാസ് സർട്ടിഫിക്കറ്റ് ഇല്ലെങ്കിലും, 14 വയസ്സ് കഴിഞ്ഞവർക്ക് സ്വയം സാക്ഷ്യപ്പെടുത്തി NIOS പത്താം ക്ലാസ് തുടങ്ങാൻ പലപ്പോഴും കഴിയും. ഏതാണ് അനുയോജ്യമെന്ന് മെന്റർ പരിശോധിക്കും."
     },
     "unsure": {
       "fact": null,

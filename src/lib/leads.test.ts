@@ -34,3 +34,24 @@ describe("lead validation (minimum data, consent)", () => {
     expect(results[5]).toBe(true);
   });
 });
+
+import { helpdeskFor, leadMessage, waLink } from "./lead-message";
+
+describe("WhatsApp enquiry message", () => {
+  it("writes one line per filled field, with readable labels", () => {
+    const t = leadMessage("en", "Hello, I requested a free demo class on the website.", { name: "Asha", phone: "+919895572077", lastClass: "10-pending", programme: "NIOS 10th (Secondary)", slot: "" });
+    expect(t).toBe("Hello, I requested a free demo class on the website.\n\nName: Asha\nWhatsApp: +919895572077\nLast class passed: 10th, some subjects pending\nProgramme: NIOS 10th (Secondary)");
+  });
+  it("writes Malayalam labels on Malayalam pages", () => {
+    expect(leadMessage("ml", "നമസ്കാരം", { name: "ആശ", phone: "+919895572077", lastClass: "12" })).toContain("അവസാനം ജയിച്ച ക്ലാസ്: പ്ലസ് ടു ജയിച്ചു");
+  });
+  it("sends Gulf numbers to the UAE helpdesk, others to Kerala", () => {
+    expect(helpdeskFor("+971501234567")).toEqual({ number: "971502125961", gulf: true });
+    expect(helpdeskFor("+966551234567").gulf).toBe(true);
+    expect(helpdeskFor("+919895572077")).toEqual({ number: "917356532232", gulf: false });
+    expect(helpdeskFor("+447700900123").gulf).toBe(false);
+  });
+  it("encodes the message into a wa.me link", () => {
+    expect(waLink("917356532232", "Hi & bye\nName: A")).toBe("https://wa.me/917356532232?text=Hi%20%26%20bye%0AName%3A%20A");
+  });
+});

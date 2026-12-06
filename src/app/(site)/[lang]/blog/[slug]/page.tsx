@@ -24,7 +24,7 @@ const C = {
     noteMl: "",
     check: "Rules change. Before you act, a mentor checks what applies to you, free.",
     ask: "Check with a mentor",
-    checker: "Check my eligibility",
+    checker: "Book a free demo and guidance",
   },
   ml: {
     guides: "പഠന ഗൈഡുകൾ",
@@ -34,7 +34,7 @@ const C = {
     noteMl: "ഈ ഗൈഡിന്റെ മലയാളം പതിപ്പ് തയ്യാറാകുന്നു; ഇപ്പോൾ ഇംഗ്ലീഷിൽ.",
     check: "നിയമങ്ങൾ മാറാം. പ്രവർത്തിക്കും മുമ്പ് നിങ്ങൾക്ക് ബാധകമായത് ഒരു മെന്റർ സൗജന്യമായി പരിശോധിക്കും.",
     ask: "മെന്ററോട് ഉറപ്പാക്കാം",
-    checker: "യോഗ്യത പരിശോധിക്കാം",
+    checker: "സൗജന്യ ഡെമോയും മാർഗനിർദേശവും",
   },
 };
 
@@ -124,7 +124,7 @@ export default async function ArticlePage({ params }: PageProps<"/[lang]/blog/[s
       <Section>
         <p>{c.check}</p>
         <CtaRow>
-          <a className="btn btn-primary" href={localePath(lang, "/eligibility-checker")}>
+          <a className="btn btn-primary" href={localePath(lang, "/free-demo-class")}>
             {c.checker}
           </a>
           <WhatsAppButton lang={lang} text={`Hello, I read "${a.title.en}" and have a question.`} label={c.ask} />

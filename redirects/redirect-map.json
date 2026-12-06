@@ -1,13 +1,13 @@
 {
  "generated": "2026-12-05",
  "source": "https://livetosmile.in/sitemap.xml (Yoast index, 12 sub-sitemaps)",
- "note": "Out-of-scope pages return 410 Gone, never a redirect into academy pages (spec v2 §1). Domain decision is gap G14.",
+ "note": "Out-of-scope pages return 410 Gone, never a redirect into academy pages (spec v2 §1). Domain: the academy site launches on livetosmile.in (decided 2026-12-06).",
  "entries": [
   {
    "from": "/",
    "action": "redirect",
    "to": "/",
-   "reason": "Home: academy takes the root (confirm, see open question 1)"
+   "reason": "Home: the academy takes the root of livetosmile.in (decided 2026-12-06)"
   },
   {
    "from": "/about-us/",
@@ -413,9 +413,9 @@
   },
   {
    "from": "/learning/",
-   "action": "review",
+   "action": "gone",
    "to": null,
-   "reason": "Post of unclear origin (theme demo or real article?): human to classify"
+   "reason": "Theme demo or non-academic post: 410 Gone (decided 2026-12-06)"
   },
   {
    "from": "/lessons/career-interest-survey-hindi/",
@@ -461,9 +461,9 @@
   },
   {
    "from": "/life-is-good/",
-   "action": "review",
+   "action": "gone",
    "to": null,
-   "reason": "Post of unclear origin (theme demo or real article?): human to classify"
+   "reason": "Theme demo or non-academic post: 410 Gone (decided 2026-12-06)"
   },
   {
    "from": "/lms-wordpress-plugin/",
@@ -485,50 +485,50 @@
   },
   {
    "from": "/online-learning-glossary/",
-   "action": "review",
+   "action": "gone",
    "to": null,
-   "reason": "Post of unclear origin (theme demo or real article?): human to classify"
+   "reason": "Theme demo or non-academic post: 410 Gone (decided 2026-12-06)"
   },
   {
    "from": "/our-books/",
-   "action": "review",
+   "action": "gone",
    "to": null,
-   "reason": "Post of unclear origin (theme demo or real article?): human to classify"
+   "reason": "Theme demo or non-academic post: 410 Gone (decided 2026-12-06)"
   },
   {
    "from": "/our-classes/",
-   "action": "review",
-   "to": null,
-   "reason": "Post of unclear origin (theme demo or real article?): human to classify"
+   "action": "redirect",
+   "to": "/courses",
+   "reason": "Old academy classes page (decided 2026-12-06)"
   },
   {
    "from": "/our_team/",
    "action": "redirect",
-   "to": "/about",
+   "to": "/our-team",
    "reason": "Team lives on /about"
   },
   {
    "from": "/our_team/abdu/",
    "action": "redirect",
-   "to": "/about",
+   "to": "/our-team",
    "reason": "Team member"
   },
   {
    "from": "/our_team/ahammedshareen/",
    "action": "redirect",
-   "to": "/about",
+   "to": "/our-team",
    "reason": "Team member"
   },
   {
    "from": "/our_team/irfad-mayippadi/",
    "action": "redirect",
-   "to": "/about",
+   "to": "/our-team",
    "reason": "Team member"
   },
   {
    "from": "/our_team_category/our-team/",
    "action": "redirect",
-   "to": "/about",
+   "to": "/our-team",
    "reason": "Team taxonomy"
   },
   {
@@ -539,9 +539,9 @@
   },
   {
    "from": "/pricing-policy/",
-   "action": "review",
-   "to": null,
-   "reason": "No pricing page in IA; fees must be verified first. Suggest /terms or /courses"
+   "action": "redirect",
+   "to": "/fees",
+   "reason": "Pricing: fees page with counsellor contact (decided 2026-12-06)"
   },
   {
    "from": "/privacy-policy-2/",
@@ -587,9 +587,9 @@
   },
   {
    "from": "/reading/",
-   "action": "review",
+   "action": "gone",
    "to": null,
-   "reason": "Post of unclear origin (theme demo or real article?): human to classify"
+   "reason": "Theme demo or non-academic post: 410 Gone (decided 2026-12-06)"
   },
   {
    "from": "/register/",
@@ -611,9 +611,9 @@
   },
   {
    "from": "/relaxing-after-work/",
-   "action": "review",
+   "action": "gone",
    "to": null,
-   "reason": "Post of unclear origin (theme demo or real article?): human to classify"
+   "reason": "Theme demo or non-academic post: 410 Gone (decided 2026-12-06)"
   },
   {
    "from": "/reset-password/",
@@ -647,9 +647,9 @@
   },
   {
    "from": "/smile-courses/",
-   "action": "review",
-   "to": null,
-   "reason": "Unclear: academy courses or counselling courses? Check content"
+   "action": "redirect",
+   "to": "/courses",
+   "reason": "Old academy courses page (decided 2026-12-06)"
   },
   {
    "from": "/smile-events/",
@@ -767,9 +767,9 @@
   },
   {
    "from": "/tips-to-succeed-in-an-online-course/",
-   "action": "review",
-   "to": null,
-   "reason": "Post of unclear origin (theme demo or real article?): human to classify"
+   "action": "redirect",
+   "to": "/blog",
+   "reason": "Study-tips post: blog (decided 2026-12-06)"
   },
   {
    "from": "/transactions/",
@@ -803,15 +803,15 @@
   },
   {
    "from": "/why-you-should-read-every-day/",
-   "action": "review",
+   "action": "gone",
    "to": null,
-   "reason": "Post of unclear origin (theme demo or real article?): human to classify"
+   "reason": "Theme demo or non-academic post: 410 Gone (decided 2026-12-06)"
   },
   {
    "from": "/working/",
-   "action": "review",
+   "action": "gone",
    "to": null,
-   "reason": "Post of unclear origin (theme demo or real article?): human to classify"
+   "reason": "Theme demo or non-academic post: 410 Gone (decided 2026-12-06)"
   }
  ]
 }
