@@ -3,7 +3,7 @@
  * `path` is language-neutral ("/about").
  */
 import type { Metadata, Viewport } from "next";
-import { palettes, SITE_PALETTE } from "@/design/palettes";
+import { SITE_SKIN, SKIN_THEME_COLOR } from "@/design/skin";
 import { localePath, type Lang } from "./config";
 
 export const SITE_URL = (process.env.SITE_URL ?? "https://livetosmile.in").replace(/\/$/, "");
@@ -37,7 +37,7 @@ export const siteViewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: palettes[SITE_PALETTE].light.bg },
-    { media: "(prefers-color-scheme: dark)", color: palettes[SITE_PALETTE].dark.bg },
+    { media: "(prefers-color-scheme: light)", color: SKIN_THEME_COLOR[SITE_SKIN].light },
+    { media: "(prefers-color-scheme: dark)", color: SKIN_THEME_COLOR[SITE_SKIN].dark },
   ],
 };

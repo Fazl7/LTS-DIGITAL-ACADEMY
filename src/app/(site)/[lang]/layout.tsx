@@ -3,9 +3,12 @@ import { headers } from "next/headers";
 import { AssistantLauncher } from "@/components/assistant/AssistantLauncher";
 import "../../globals.css";
 import "../../exec.css";
+import "../../sunny.css";
 import { SITE_DIRECTION } from "@/design/tokens";
 import { SITE_PALETTE, paletteCss } from "@/design/palettes";
-import { directionFonts, execFonts } from "@/design/fonts";
+import { directionFonts, execFonts, sunnyFonts } from "@/design/fonts";
+import { SITE_SKIN } from "@/design/skin";
+import { PHONE_DISPLAY, PHONE_TEL } from "@/content/contact";
 import { V3_PALETTES, V3_SITE_PALETTE, v3Css, type V3PaletteId } from "@/design/v3/palettes";
 import { PALETTE_HEADER, UI_HEADER } from "@/design/v3/routes";
 import { Fx } from "@/components/x/Fx";
@@ -37,9 +40,9 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[la
   const v3 = h.get(UI_HEADER) === "v3";
   const asked = h.get(PALETTE_HEADER);
   const v3Palette: V3PaletteId = asked && (V3_PALETTES as readonly string[]).includes(asked) ? (asked as V3PaletteId) : V3_SITE_PALETTE;
-  const fonts = v3 ? execFonts : oldFonts;
+  const fonts = v3 ? (SITE_SKIN === "sunny" ? sunnyFonts : execFonts) : oldFonts;
   return (
-    <html lang={HTML_LANG[lang]} data-direction={SITE_DIRECTION} data-palette={SITE_PALETTE} data-ui={v3 ? "x" : undefined} data-v3-palette={v3 ? v3Palette : undefined}>
+    <html lang={HTML_LANG[lang]} data-direction={SITE_DIRECTION} data-palette={SITE_PALETTE} data-ui={v3 ? "x" : undefined} data-v3-palette={v3 ? v3Palette : undefined} data-skin={v3 ? SITE_SKIN : undefined}>
       <head>
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />
         <style nonce={nonce}>{v3 ? v3Css(v3Palette, `[data-ui="x"]`) : paletteStyles}</style>
@@ -70,8 +73,15 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[la
           <svg viewBox="0 0 24 24" aria-hidden="true" className="icon">
             <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" />
           </svg>
-          {c.whatsappShort}
+          <span className="sticky-wa-label">{c.whatsappShort}</span>
         </a>
+        {v3 && SITE_SKIN === "sunny" && (
+          <a className="x-fab-call" href={`tel:${PHONE_TEL}`} aria-label={lang === "ml" ? `വിളിക്കാം: ${PHONE_DISPLAY}` : `Call ${PHONE_DISPLAY}`}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="icon">
+              <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" />
+            </svg>
+          </a>
+        )}
       </body>
     </html>
   );

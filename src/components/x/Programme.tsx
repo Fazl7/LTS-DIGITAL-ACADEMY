@@ -18,6 +18,7 @@ import { breadcrumbJsonLd, courseJsonLd } from "@/lib/seo";
 import { Draft, Gap, JsonLd, Sources, whatsappHref } from "@/components/site/ui";
 import { Icon, type IconName } from "@/components/v3/art";
 import { Kicker, Mark, Title } from "./brand";
+import { SunnyArt } from "./SunnyArt";
 import { Batches } from "./interactive";
 import { Btn, Contact, Faq, Fees, Journey, Section, Stories } from "./sections";
 
@@ -75,6 +76,7 @@ export function ExecProgramme({ lang, slug, demoHref }: { lang: Lang; slug: Prog
           <i className="x-blob x-blob-1" />
           <i className="x-blob x-blob-2" />
           <i className="x-grid-lines" />
+          <SunnyArt />
         </div>
         <div className="x-wrap x-hero-grid">
           <div className="x-hero-copy">

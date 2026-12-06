@@ -9,6 +9,7 @@ import { WHATSAPP_NUMBER } from "@/content/contact";
 import { localePath, type Lang } from "@/i18n/config";
 import { showGaps } from "@/lib/gaps";
 import { Kicker, Title } from "@/components/x/brand";
+import { SunnyArt } from "@/components/x/SunnyArt";
 
 export { Gap, GapBlock } from "@/components/ui/Gap";
 
@@ -49,6 +50,7 @@ export function PageHeader({
         <i className="x-blob x-blob-1" />
         <i className="x-blob x-blob-2" />
         <i className="x-grid-lines" />
+        <SunnyArt />
       </div>
       <div className="x-wrap x-page-hero-in">
         {crumbs.length > 0 && (

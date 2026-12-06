@@ -18,7 +18,9 @@ import {
   Baloo_Chettan_2,
   Fraunces,
   Instrument_Serif,
+  Inter,
   Manjari,
+  Outfit,
   Noto_Sans_Malayalam,
   Noto_Serif_Malayalam,
   Plus_Jakarta_Sans,
@@ -69,4 +71,13 @@ export const execFonts = {
   className: `${jakarta.variable} ${instrument.variable} ${notoSans.variable}`,
   display: "var(--f-jakarta), var(--f-noto-sans), system-ui, sans-serif",
   text: "var(--f-jakarta), var(--f-noto-sans), system-ui, sans-serif",
+};
+
+/* Sunny skin (src/design/skin.ts): Outfit for headings and nav, Inter for body and UI; Malayalam from Noto Sans Malayalam. All SIL OFL 1.1. */
+const outfit = Outfit({ subsets: ["latin"], weight: "variable", variable: "--f-outfit", display: "swap", preload: true });
+const inter = Inter({ subsets: ["latin"], weight: "variable", variable: "--f-inter", display: "swap", preload: true });
+export const sunnyFonts = {
+  className: `${outfit.variable} ${inter.variable} ${notoSans.variable}`,
+  display: "var(--f-outfit), var(--f-noto-sans), system-ui, sans-serif",
+  text: "var(--f-inter), var(--f-noto-sans), system-ui, sans-serif",
 };
