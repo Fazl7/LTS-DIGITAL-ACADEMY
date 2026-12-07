@@ -16,7 +16,6 @@
 import {
   Allura,
   Anek_Malayalam,
-  Anton,
   Baloo_Chettan_2,
   Fraunces,
   Instrument_Serif,
@@ -26,6 +25,7 @@ import {
   Noto_Sans_Malayalam,
   Noto_Serif_Malayalam,
   Plus_Jakarta_Sans,
+  Source_Serif_4,
 } from "next/font/google";
 import type { Direction } from "./tokens";
 
@@ -84,13 +84,17 @@ export const sunnyFonts = {
   text: "var(--f-inter), var(--f-noto-sans), system-ui, sans-serif",
 };
 
-/* Convocation skin (src/design/skin.ts): Anton (condensed, convocation-badge style) for Latin headlines,
-   Anek Malayalam for Malayalam headlines, Inter + Noto Sans Malayalam for text, Allura script for the
-   brand tagline only. All SIL OFL 1.1. Anton is listed first so Latin glyphs never fall to Anek. */
-const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--f-anton", display: "swap", preload: false });
+/* Convocation skin (src/design/skin.ts): Source Serif 4 for Latin headlines (a formal, academic serif;
+   its optical-size axis redraws the letters for the size they are shown at, so headlines stay crisp on
+   a phone and refined on a desktop), Noto Serif Malayalam for Malayalam headlines, Inter + Noto Sans
+   Malayalam for text, Allura script for the brand tagline only. All SIL OFL 1.1.
+   Source Serif 4 is listed first so Latin glyphs never fall to the Malayalam face.
+   (Anton, the first headline face, was too heavy and condensed: replaced 2026-12-07.) */
+const sourceSerif = Source_Serif_4({ subsets: ["latin"], weight: "variable", axes: ["opsz"], variable: "--f-source-serif", display: "swap", preload: true });
+const notoSerifConvo = Noto_Serif_Malayalam({ subsets: ["malayalam"], weight: "variable", variable: "--f-noto-serif-ml", display: "swap", preload: false });
 const allura = Allura({ subsets: ["latin"], weight: "400", variable: "--f-allura", display: "swap", preload: false });
 export const convocationFonts = {
-  className: `${anton.variable} ${anek.variable} ${inter.variable} ${notoSans.variable} ${allura.variable}`,
-  display: "var(--f-anton), var(--f-anek), Impact, system-ui, sans-serif",
+  className: `${sourceSerif.variable} ${notoSerifConvo.variable} ${inter.variable} ${notoSans.variable} ${allura.variable}`,
+  display: "var(--f-source-serif), var(--f-noto-serif-ml), Georgia, serif",
   text: "var(--f-inter), var(--f-noto-sans), system-ui, sans-serif",
 };

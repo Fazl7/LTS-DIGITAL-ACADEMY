@@ -7,8 +7,9 @@
  * - "sunny": warm yellow, black and green (Outfit + Inter).
  *   Styles: src/app/sunny.css, layered on top of exec.css.
  * - "convocation": "Convocation Day". Smile yellow, ink black and admission-
- *   poster maroon, taken from the academy's Instagram and Facebook. Anton +
- *   Anek Malayalam headlines, Inter text, Allura script for the tagline.
+ *   poster maroon, taken from the academy's Instagram and Facebook. Source Serif 4 +
+ *   Noto Serif Malayalam headlines, Inter text, Allura script for the tagline.
+ *   Matte finish (2026-12-07): matte gold, soft white, no glows or blur.
  *   Dark-led: it always renders in dark mode (the theme toggle is hidden).
  *   Styles: src/app/convocation.css, layered on top of exec.css.
  *
@@ -23,7 +24,7 @@ export const SITE_SKIN = "convocation" as Skin;
 export const SKIN_THEME_COLOR: Record<Skin, { light: string; dark: string }> = {
   grounded: { light: "#1F2430", dark: "#14171F" },
   sunny: { light: "#FDD335", dark: "#0B0B0B" },
-  convocation: { light: "#3A080C", dark: "#3A080C" },
+  convocation: { light: "#35100F", dark: "#35100F" },
 };
 
 /** Skins that are designed dark-first: the page is always served in dark mode. */

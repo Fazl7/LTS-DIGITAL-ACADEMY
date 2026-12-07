@@ -170,7 +170,8 @@ export function Batches({ slots, copy, lang }: { slots: BatchSlot[]; copy: ExecC
             <span className="x-batch-n">{String(i + 1).padStart(2, "0")}</span>
             <span className="x-batch-label">{s.label}</span>
             <span className="x-batch-time">
-              {fmt(toMin(s.start) + shift, lang)} – {fmt(toMin(s.end) + shift, lang)}
+              {/* each time stays whole ("10:00 PM"); a narrow row breaks only at the dash */}
+              <span>{fmt(toMin(s.start) + shift, lang)}</span> – <span>{fmt(toMin(s.end) + shift, lang)}</span>
             </span>
             {i === liveIdx && <span className="x-badge x-badge-live">{copy.live}</span>}
             {i === nextIdx && <span className="x-badge">{copy.next}</span>}

@@ -570,6 +570,8 @@ html[data-theme="dark"] .x-tabs-ink { background: var(--lav-soft); }
 }
 .x-tab[aria-selected="true"] { color: var(--white); }
 html[data-theme="dark"] .x-tab[aria-selected="true"] { color: var(--navy); }
+/* Malayalam level names ("പത്താം ക്ലാസ്") are wider than a quarter of a phone: let them wrap onto two lines */
+:lang(ml) .x-tab { white-space: normal; text-align: center; line-height: 1.3; font-size: clamp(0.76rem, 3vw, 0.95rem); padding-block: 0.35rem; }
 .x-tab-count { display: none; min-width: 1.4rem; height: 1.4rem; padding: 0 0.3rem; border-radius: 999px; background: var(--lav-3); color: var(--navy); font-size: 0.72rem; line-height: 1.4rem; }
 @media (min-width: 30rem) { .x-tab-count { display: inline-block; } }
 .x-tab[aria-selected="true"] .x-tab-count { background: var(--sand); }
@@ -680,8 +682,12 @@ html[data-theme="dark"] .x-needle { background: var(--white); }
 .x-batch-n { font: 400 italic 1.6rem/1 var(--f-instrument), Georgia, serif; color: var(--lav-ink); }
 .x-batch-label { font-weight: 700; }
 .x-batch-time { font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; }
+.x-batch-time > span { white-space: nowrap; }
 .x-batch .x-badge { grid-column: 2 / -1; justify-self: start; }
-@media (min-width: 30rem) { .x-batch { grid-template-columns: auto minmax(0, 1fr) auto auto; } .x-batch .x-badge { grid-column: auto; grid-row: 1; grid-column-start: 3; } .x-batch-time { grid-column: 4; } }
+/* phones: the label keeps its width ("ബാച്ച് 1" was squeezed to nothing under the time); a long time range wraps instead */
+@media (max-width: 29.99rem) { .x-batch { grid-template-columns: auto max-content minmax(0, 1fr); } .x-batch-label { white-space: nowrap; } }
+/* wider screens: the label column never shrinks below its text, so the live badge sits beside it, not on it */
+@media (min-width: 30rem) { .x-batch { grid-template-columns: auto max-content minmax(0, 1fr) auto; } .x-batch-label { white-space: nowrap; } .x-batch .x-badge { grid-column: auto; grid-row: 1; grid-column-start: 3; } .x-batch-time { grid-column: 4; } }
 .x-batch.is-live { background: var(--navy); color: var(--white); }
 .x-batch.is-live .x-batch-n { color: var(--sand); }
 .x-badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.65rem; border-radius: 999px; background: var(--lav-3); color: var(--navy); font-size: 0.75rem; font-weight: 750; }

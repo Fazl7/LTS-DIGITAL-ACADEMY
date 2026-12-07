@@ -678,7 +678,11 @@ export function Contact({ lang }: { lang: Lang }) {
               </span>
               <span>
                 <small>{lang === "ml" ? "ഇമെയിൽ" : "Email"}</small>
-                <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+                {/* <wbr> lets a narrow phone break the address before the @, never mid-word */}
+                <a href={`mailto:${EMAIL}`}>
+                  {EMAIL.split("@")[0]}
+                  <wbr />@{EMAIL.split("@")[1]}
+                </a>
               </span>
             </li>
             <li>
