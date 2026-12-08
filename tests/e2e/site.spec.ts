@@ -22,6 +22,54 @@ function watch(page: Page) {
   return problems;
 }
 
+test("home courses carousel fits the requested screen widths", async ({ page }) => {
+  await page.goto("/");
+  const carousel = page.getByRole("region", { name: "Courses available at Live to Smile Digital Academy" });
+  await expect(carousel).toBeVisible();
+  const accessibleSets = carousel.locator(".x-auto-marquee-set:not(.x-auto-marquee-set--duplicate)");
+  const duplicateSets = carousel.locator(".x-auto-marquee-set--duplicate");
+  await expect(accessibleSets).toHaveCount(3);
+  await expect(duplicateSets).toHaveCount(3);
+  for (let i = 0; i < 3; i++) await expect(duplicateSets.nth(i)).toHaveAttribute("aria-hidden", "true");
+  await expect(carousel.locator(".x-auto-marquee-row:visible .x-auto-marquee-set:not(.x-auto-marquee-set--duplicate) .x-course-card")).toHaveCount(28);
+
+  for (const width of [360, 390, 440, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const layout = await carousel.evaluate((region) => {
+      const visibleRow = region.querySelector<HTMLElement>(window.innerWidth < 768 ? ".x-auto-marquee-row--mobile" : ".x-auto-marquee-row--desktop");
+      const track = visibleRow?.querySelector<HTMLElement>(".x-auto-marquee-track");
+      const card = visibleRow?.querySelector<HTMLElement>(".x-course-card");
+      if (!track || !card) throw new Error("Course marquee track or first card is missing");
+      return {
+        pageOverflow: document.documentElement.scrollWidth - window.innerWidth,
+        cardWidth: card.getBoundingClientRect().width,
+        animation: getComputedStyle(track).animationName,
+      };
+    });
+
+    expect(layout.pageOverflow, `page overflow at ${width}px`).toBeLessThanOrEqual(0);
+    expect(layout.animation).toBe("x-auto-marquee");
+    const expectedCardWidth = width < 768 ? Math.min(320, Math.max(260, width * 0.78)) : 340;
+    expect(Math.abs(layout.cardWidth - expectedCardWidth), `card width at ${width}px`).toBeLessThan(1);
+  }
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const reducedMotion = await carousel.evaluate((region) => {
+    const marquee = region as HTMLElement;
+    const track = region.querySelector<HTMLElement>(".x-auto-marquee-track");
+    const duplicate = region.querySelector<HTMLElement>(".x-auto-marquee-set--duplicate");
+    if (!marquee || !track || !duplicate) throw new Error("Course marquee controls are missing");
+    return {
+      animation: getComputedStyle(track).animationName,
+      duplicateDisplay: getComputedStyle(duplicate).display,
+      overflowX: getComputedStyle(marquee).overflowX,
+    };
+  });
+  expect(reducedMotion.animation).toBe("none");
+  expect(reducedMotion.duplicateDisplay).toBe("none");
+  expect(reducedMotion.overflowX).toBe("auto");
+});
+
 for (const path of PAGES) {
   for (const url of [path, ml(path)]) {
     test(`page ${url}`, async ({ page }, info) => {

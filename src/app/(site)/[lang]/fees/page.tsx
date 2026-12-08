@@ -21,6 +21,8 @@ const C = {
     intro: "Your fee depends on the programme, the board or university, and the subjects you choose. Instead of a price list that may not fit your case, a counsellor explains the full fee for your route, including what the board or university charges, before you join.",
     talk: "Talk to a counsellor",
     call: "Call",
+    through: "Through",
+    more: "Know more",
     waText: (n: string) => `Hello, I'd like to know the fee for ${n}.`,
     includesH: "What the counsellor tells you",
     includes: [
@@ -44,6 +46,8 @@ const C = {
     intro: "കോഴ്സ്, ബോർഡ് അല്ലെങ്കിൽ യൂണിവേഴ്സിറ്റി, തിരഞ്ഞെടുക്കുന്ന വിഷയങ്ങൾ എന്നിവ അനുസരിച്ചാണ് ഫീസ്. എല്ലാവർക്കും ചേരാത്ത ഒരു വിലപ്പട്ടികയ്ക്കു പകരം, ബോർഡോ യൂണിവേഴ്സിറ്റിയോ ഈടാക്കുന്നതുൾപ്പെടെ നിങ്ങളുടെ മുഴുവൻ ഫീസും ചേരുന്നതിനു മുൻപ് കൗൺസിലർ വിശദീകരിക്കും.",
     talk: "കൗൺസിലറോട് സംസാരിക്കാം",
     call: "വിളിക്കാം",
+    through: "വഴി",
+    more: "കൂടുതൽ അറിയാം",
     waText: (n: string) => `നമസ്കാരം, ${n}-ന്റെ ഫീസ് അറിയണം.`,
     includesH: "കൗൺസിലർ പറഞ്ഞുതരുന്നത്",
     includes: [
@@ -78,12 +82,24 @@ export default async function Fees({ params }: PageProps<"/[lang]/fees">) {
       <JsonLd data={breadcrumbJsonLd(lang, crumbs, siteCopy[lang].breadcrumbHome)} />
       <PageHeader lang={lang} title={c.title} intro={<p>{c.intro}</p>} crumbs={crumbs} />
       <Section id="programmes">
-        <CardGrid>
+        <CardGrid variant="course">
           {PROGRAMME_SLUGS.map((s) => {
             const p = programmes[s];
             return (
-              <Card key={s} title={p.name[lang]}>
-                <p className="small muted">{p.provider[lang]}</p>
+              <Card
+                key={s}
+                variant="course"
+                title={p.cardName?.[lang] ?? p.name[lang]}
+                href={L(`/courses/${s}`)}
+                footer={
+                  <>
+                    <span className="course-through-label">{c.through}</span>
+                    <span className="course-through-name">{p.provider[lang]}</span>
+                  </>
+                }
+                linkLabel={c.more}
+              >
+                <p>{p.cardSummary?.[lang] ?? p.summary[lang]}</p>
                 <div className="actions">
                   <a className="x-btn x-btn-primary x-btn-sm" href={whatsappHref(c.waText(p.name[lang]))} target="_blank" rel="noopener noreferrer">
                     <span className="x-btn-label">{c.talk}</span>

@@ -22,6 +22,7 @@ const C = {
     intro: "Every course is taught in Malayalam, with live classes, recordings and one coordinator who follows up with you.",
     levels: { school: "10th and Plus Two", degree: "Degrees", pg: "Postgraduate" } as Record<Level, string>,
     by: "Through",
+    more: "Know more",
     unsure: "Not sure which one fits?",
     check: "Book a free demo and guidance",
   },
@@ -31,6 +32,7 @@ const C = {
     intro: "എല്ലാ കോഴ്സുകളും മലയാളത്തിൽ: ലൈവ് ക്ലാസുകൾ, റെക്കോർഡിങ്ങുകൾ, നിങ്ങളെ ഫോളോ-അപ്പ് ചെയ്യുന്ന ഒരു കോർഡിനേറ്റർ.",
     levels: { school: "പത്താം ക്ലാസും പ്ലസ് ടുവും", degree: "ഡിഗ്രി", pg: "പിജി" } as Record<Level, string>,
     by: "വഴി",
+    more: "കൂടുതൽ അറിയാം",
     unsure: "ഏതാണ് യോജിക്കുക എന്ന് ഉറപ്പില്ലേ?",
     check: "സൗജന്യ ഡെമോയും മാർഗനിർദേശവും",
   },
@@ -63,12 +65,24 @@ export default async function Courses({ params }: PageProps<"/[lang]/courses">) 
       </Section>
       {levels.map((lv) => (
         <Section key={lv} id={lv} title={c.levels[lv]}>
-          <CardGrid>
+          <CardGrid variant="course">
             {PROGRAMME_SLUGS.filter((s) => programmes[s].levels.includes(lv)).map((s) => {
               const p = programmes[s];
               return (
-                <Card key={s} title={p.name[lang]} href={localePath(lang, `/courses/${s}`)} footer={`${c.by}: ${p.provider[lang]}`}>
-                  <p>{p.summary[lang]}</p>
+                <Card
+                  key={s}
+                  variant="course"
+                  title={p.cardName?.[lang] ?? p.name[lang]}
+                  href={localePath(lang, `/courses/${s}`)}
+                  footer={
+                    <>
+                      <span className="course-through-label">{c.by}</span>
+                      <span className="course-through-name">{p.provider[lang]}</span>
+                    </>
+                  }
+                  linkLabel={c.more}
+                >
+                  <p>{p.cardSummary?.[lang] ?? p.summary[lang]}</p>
                 </Card>
               );
             })}

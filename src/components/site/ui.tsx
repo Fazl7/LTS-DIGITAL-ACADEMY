@@ -267,26 +267,55 @@ export function Steps({ items }: { items: { title: string; body?: ReactNode }[] 
   );
 }
 
-export function CardGrid({ children }: { children: ReactNode }) {
+export function CardGrid({ children, variant }: { children: ReactNode; variant?: "course" }) {
   return (
-    <div className="card-grid x-card-grid" data-spotlight>
+    <div className={`card-grid x-card-grid${variant === "course" ? " is-course-grid" : ""}`} data-spotlight>
       {children}
     </div>
   );
 }
 
-export function Card({ title, children, href, footer }: { title: string; children?: ReactNode; href?: string; footer?: ReactNode }) {
+export function Card({
+  title,
+  children,
+  href,
+  footer,
+  variant,
+  linkLabel,
+}: {
+  title: string;
+  children?: ReactNode;
+  href?: string;
+  footer?: ReactNode;
+  variant?: "course";
+  linkLabel?: string;
+}) {
+  const isCourseCard = variant === "course";
   return (
-    <article className={`card x-spot x-card${href ? " is-link" : ""}`} data-tilt="4">
+    <article className={`card x-spot x-card${href ? " is-link" : ""}${isCourseCard ? " is-course-card" : ""}`} data-tilt="4">
       <span className="x-spot-glow" aria-hidden="true" />
       <h3>{href ? <a href={href}>{title}</a> : title}</h3>
       {children && <div className="card-body">{children}</div>}
-      {footer && <div className="card-footer">{footer}</div>}
-      {href && (
-        <span className="x-card-arrow" aria-hidden="true">
-          →
-        </span>
+      {footer && (
+        <div className={`card-footer${isCourseCard ? " course-card-footer" : ""}`}>
+          {footer}
+          {isCourseCard && href && linkLabel && (
+            <a className="course-card-cta" href={href}>
+              {linkLabel} <span aria-hidden="true">→</span>
+            </a>
+          )}
+        </div>
       )}
+      {href &&
+        (isCourseCard ? (
+          <a className="x-card-arrow course-card-arrow" href={href} aria-label={`${linkLabel ?? title}: ${title}`}>
+            <span aria-hidden="true">→</span>
+          </a>
+        ) : (
+          <span className="x-card-arrow" aria-hidden="true">
+            →
+          </span>
+        ))}
     </article>
   );
 }

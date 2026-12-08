@@ -4,6 +4,7 @@
  * sections in a row look the same. Every block works without JS.
  */
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { QuoteCard } from "./QuoteCard";
 import { EXEC, type ExecCopy } from "@/content/copy/exec";
 import { BODY_IDS, bodies, LOGO_SIZE } from "@/content/bodies";
@@ -12,7 +13,6 @@ import { ADDRESS, EMAIL, MAP_URL, PHONE_DISPLAY, PHONE_TEL, SOCIAL, UAE_DISPLAY,
 import { PROGRAMME_SLUGS } from "@/content/programmes";
 import { localePath, type Lang } from "@/i18n/config";
 import type { Photo, Story } from "@/lib/trust/types";
-import { Picture } from "@/components/site/proof";
 import { Gap, whatsappHref } from "@/components/site/ui";
 import { LangSwitch } from "@/components/site/LangSwitch";
 import { LiteToggle } from "@/components/site/LiteToggle";
@@ -20,8 +20,11 @@ import { LeadForm } from "@/components/site/LeadForm";
 import { ThemeToggle } from "@/components/v3/ThemeToggle";
 import { Icon, type IconName } from "@/components/v3/art";
 import { Kicker, Logo, Mark, Title } from "./brand";
+import { AutoMarquee } from "./AutoMarquee";
+import { CoursesCarousel } from "./CoursesCarousel";
 import { SunnyArt } from "./SunnyArt";
 import { ConvoArt } from "./ConvoArt";
+import type { StudentCount } from "@/lib/trust/types";
 
 const copyOf = (lang: Lang) => EXEC[lang] as ExecCopy;
 
@@ -156,7 +159,6 @@ export function ExecHeader({ lang }: { lang: Lang }) {
 export function Hero({
   lang,
   count,
-  findHref,
 }: {
   lang: Lang;
   count: {
@@ -165,10 +167,8 @@ export function Hero({
     startYear: number;
     asOf: string;
   } | null;
-  findHref: string;
 }) {
   const x = copyOf(lang).hero;
-  const s = siteCopy[lang];
   const loc = lang === "ml" ? "ml-IN" : "en-IN";
   return (
     <section className="x-hero" aria-labelledby="hero-title">
@@ -182,58 +182,7 @@ export function Hero({
       </div>
       <div className="x-wrap x-hero-grid">
         <div className="x-hero-copy">
-          <Kicker dark>{x.eyebrow}</Kicker>
           <Title as="h1" id="hero-title" a={x.h1a} hi={x.h1b} className="x-hero-title" />
-          <p className="x-hero-sub" data-reveal style={{ ["--d" as string]: "500ms" }}>
-            {x.sub}
-          </p>
-          <div className="x-cta-row" data-reveal style={{ ["--d" as string]: "650ms" }}>
-            <Btn href={findHref} variant="sand" size="lg" icon="arrow">
-              {x.primary}
-            </Btn>
-            <Btn href={whatsappHref(s.whatsappText)} variant="ghost" size="lg" icon="wa" wa>
-              {x.secondary}
-            </Btn>
-          </div>
-          {count ? (
-            <dl className="x-hero-stats" data-reveal style={{ ["--d" as string]: "800ms" }}>
-              <div>
-                <dt className="x-sr">{x.learners}</dt>
-                <dd>
-                  <strong>
-                    <span data-count={count.count} data-locale={loc}>
-                      {count.count.toLocaleString(loc)}
-                    </span>
-                    +
-                  </strong>
-                  <span>{x.learners}</span>
-                </dd>
-              </div>
-              {count.graduates ? (
-                <div>
-                  <dt className="x-sr">{x.graduates}</dt>
-                  <dd>
-                    <strong>
-                      <span data-count={count.graduates} data-locale={loc}>
-                        {count.graduates.toLocaleString(loc)}
-                      </span>
-                      +
-                    </strong>
-                    <span>{x.graduates}</span>
-                  </dd>
-                </div>
-              ) : null}
-              <div>
-                <dt className="x-sr">{x.since}</dt>
-                <dd>
-                  <strong>{count.startYear}</strong>
-                  <span>{x.since}</span>
-                </dd>
-              </div>
-            </dl>
-          ) : (
-            <Gap slot="student-count" />
-          )}
         </div>
 
         <div className="x-hero-stage" aria-hidden="true">
@@ -259,9 +208,6 @@ export function Hero({
               </p>
               <p className="x-msg x-msg-out" style={{ ["--d" as string]: "2.7s" }}>
                 {x.chat.m2}
-              </p>
-              <p className="x-msg x-msg-in" style={{ ["--d" as string]: "3.8s" }}>
-                {x.chat.m3}
               </p>
               <p className="x-msg x-msg-out" style={{ ["--d" as string]: "4.9s" }}>
                 {x.chat.m4}
@@ -292,6 +238,48 @@ export function Hero({
           </div>
         </div>
       </div>
+      <CoursesCarousel lang={lang} />
+      <div className="x-wrap">
+        {count ? (
+          <dl className="x-hero-stats" data-reveal style={{ ["--d" as string]: "800ms" }}>
+            <div>
+              <dt className="x-sr">{x.learners}</dt>
+              <dd>
+                <strong>
+                  <span data-count={count.count} data-locale={loc}>
+                    {count.count.toLocaleString(loc)}
+                  </span>
+                  +
+                </strong>
+                <span>{x.learners}</span>
+              </dd>
+            </div>
+            {count.graduates ? (
+              <div>
+                <dt className="x-sr">{x.graduates}</dt>
+                <dd>
+                  <strong>
+                    <span data-count={count.graduates} data-locale={loc}>
+                      {count.graduates.toLocaleString(loc)}
+                    </span>
+                    +
+                  </strong>
+                  <span>{x.graduates}</span>
+                </dd>
+              </div>
+            ) : null}
+            <div>
+              <dt className="x-sr">{x.since}</dt>
+              <dd>
+                <strong>{count.startYear}</strong>
+                <span>{x.since}</span>
+              </dd>
+            </div>
+          </dl>
+        ) : (
+          <Gap slot="student-count" />
+        )}
+      </div>
       <a className="x-scroll-cue" href="#unis" aria-label={lang === "ml" ? "താഴേക്ക്" : "Scroll down"}>
         <i />
       </a>
@@ -299,7 +287,7 @@ export function Hero({
   );
 }
 
-/* ---------------- university marquee ---------------- */
+/* ---------------- programme logo carousel ---------------- */
 
 export function Unis({ lang }: { lang: Lang }) {
   const x = copyOf(lang);
@@ -352,6 +340,7 @@ export function Who({ lang }: { lang: Lang }) {
             </span>
             <p className="x-tag">{c.tag}</p>
             <h3>{c.t}</h3>
+            <span className="x-spot-rule" aria-hidden="true" />
             <p>{c.b}</p>
           </li>
         ))}
@@ -480,9 +469,10 @@ export function Proof({
 
 export function Stories({ lang, stories }: { lang: Lang; stories: Story[] }) {
   const x = copyOf(lang).stories;
-  const items = stories.filter((s) => s.quote);
+  const featuredNames = ["Ummu", "Aysha", "Saleem", "Mohasin"];
+  const items = featuredNames.map((name) => stories.find((story) => story.firstName === name && story.quote)).filter((story): story is Story => Boolean(story));
   if (!items.length) return <Gap slot="stories" />;
-  const all = lang === "ml" ? "എല്ലാ അനുഭവങ്ങളും" : "All stories";
+  const all = lang === "ml" ? "എല്ലാ അനുഭവങ്ങളും" : "See all stories";
   return (
     <section id="stories" className="x-sec x-sec-paper x-stories" aria-labelledby="stories-title">
       <div className="x-wrap">
@@ -491,7 +481,7 @@ export function Stories({ lang, stories }: { lang: Lang; stories: Story[] }) {
           <Title id="stories-title" a={x.h} hi={x.hi} />
         </div>
         {/* Grid on tablets and desktops; a swipeable row on phones. */}
-        <div className="x-quotes-scroll" tabIndex={0} role="region" aria-labelledby="stories-title">
+        <div className="x-quotes-scroll" role="region" aria-labelledby="stories-title">
           <ul className="x-quotes">
             {items.map((s) => (
               <li key={s.id}>
@@ -513,49 +503,69 @@ export function Stories({ lang, stories }: { lang: Lang; stories: Story[] }) {
 /** Newest first: year folders, then file name (which carries the date). */
 export const newestFirst = (photos: Photo[]) => [...photos].sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || b.id.localeCompare(a.id));
 
-export function Convocations({ lang, photos, limit = 6 }: { lang: Lang; photos: Photo[]; limit?: number }) {
+export function Convocations({
+  lang,
+  photos,
+  count,
+  limit = 6,
+}: {
+  lang: Lang;
+  photos: Photo[];
+  count: StudentCount | null;
+  limit?: number;
+}) {
   const list = newestFirst(photos).slice(0, limit);
   if (!list.length) return <Gap slot="convocation-any" />;
-  const t =
+  const copy =
     lang === "ml"
       ? {
-          kicker: "കോൺവൊക്കേഷനുകൾ",
-          h: "അവർ പൂർത്തിയാക്കി.",
-          hi: "ഞങ്ങൾ ആഘോഷിച്ചു.",
-          sub: "കേരളത്തിലും ദുബായിലും അജ്മാനിലുമായി നടന്ന കോൺവൊക്കേഷനുകളിൽ നിന്ന്.",
-          all: "എല്ലാ ഫോട്ടോകളും റിസൾട്ടുകളും",
+          eyebrow: "ഞങ്ങളുടെ ബിരുദധാരികൾ",
+          title: "യഥാർത്ഥ ആളുകൾ.",
+          highlight: "യഥാർത്ഥ കോൺവൊക്കേഷനുകൾ.",
+          label: "ബിരുദദാന ചടങ്ങുകളുടെ ചിത്രങ്ങൾ",
+          trust: count?.graduates
+            ? `${count.count.toLocaleString("ml-IN")}+ പഠിതാക്കൾ · ${count.graduates.toLocaleString("ml-IN")}+ ബിരുദധാരികൾ`
+            : null,
         }
       : {
-          kicker: "Convocations",
-          h: "They finished.",
-          hi: "We celebrated.",
-          sub: "From our convocations across Kerala, Dubai and Ajman.",
-          all: "All photos and results",
+          eyebrow: "Our graduates",
+          title: "Real people.",
+          highlight: "Real convocations.",
+          label: "Photos from learner convocations",
+          trust: count?.graduates
+            ? `${count.count.toLocaleString("en-IN")}+ learners · ${count.graduates.toLocaleString("en-IN")}+ graduates`
+            : null,
         };
+  const photoCard = (photo: Photo) => (
+    <figure className="x-convo-card" key={photo.id}>
+      <Image
+        src={photo.fallback.url}
+        width={photo.fallback.width}
+        height={photo.fallback.height}
+        alt={photo.alt[lang]}
+        sizes="(min-width: 64rem) 260px, 66vw"
+        loading="lazy"
+      />
+      <figcaption>{photo.caption[lang]}</figcaption>
+    </figure>
+  );
+  const split = Math.ceil(list.length / 2);
   return (
-    <Section id="convocations" tone="white" labelledBy="convo-title">
-      <div className="x-head">
-        <Kicker>{t.kicker}</Kicker>
-        <Title id="convo-title" a={t.h} hi={t.hi} />
-        <p className="x-lead" data-reveal>
-          {t.sub}
-        </p>
+    <Section id="convocations" tone="navy" labelledBy="convo-title" className="x-convocations">
+      <div className="x-head x-head-center">
+        <Kicker>{copy.eyebrow}</Kicker>
+        <Title id="convo-title" a={copy.title} hi={copy.highlight} />
       </div>
-      <ul className="x-convo">
-        {list.map((p, i) => (
-          <li key={p.id} data-reveal style={{ ["--d" as string]: `${i * 80}ms` }}>
-            <figure>
-              <Picture photo={p} lang={lang} sizes="(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw" />
-              <figcaption>{p.caption[lang]}</figcaption>
-            </figure>
-          </li>
-        ))}
-      </ul>
-      <p className="x-convo-more">
-        <Btn href={localePath(lang, "/results-reviews")} variant="ghost" icon="arrow">
-          {t.all}
-        </Btn>
-      </p>
+      <AutoMarquee
+        className="x-auto-marquee--photos"
+        label={copy.label}
+        rows={[
+          { id: "mobile", content: list.map(photoCard), className: "x-auto-marquee-row--mobile" },
+          { id: "desktop-one", content: list.slice(0, split).map(photoCard), className: "x-auto-marquee-row--desktop" },
+          { id: "desktop-two", content: list.slice(split).map(photoCard), className: "x-auto-marquee-row--desktop", reverse: true },
+        ]}
+      />
+      {copy.trust && <p className="x-convo-trust">{copy.trust}</p>}
     </Section>
   );
 }

@@ -5,6 +5,7 @@ import "../../globals.css";
 import "../../exec.css";
 import "../../sunny.css";
 import "../../convocation.css";
+import "../../site-loader.css";
 import { SITE_DIRECTION } from "@/design/tokens";
 import { SITE_PALETTE, paletteCss } from "@/design/palettes";
 import { convocationFonts, directionFonts, execFonts, sunnyFonts } from "@/design/fonts";
@@ -22,6 +23,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { HEAD_SCRIPT } from "@/lib/head-script";
 import { analyticsConfig } from "@/lib/analytics";
 import { whatsappHref } from "@/components/site/ui";
+import { SiteLoader } from "@/components/site/SiteLoader";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => LANGS.map((lang) => ({ lang }));
@@ -48,6 +50,9 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[la
       <head>
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />
         <style nonce={nonce}>{v3 ? v3Css(v3Palette, `[data-ui="x"]`) : paletteStyles}</style>
+        <noscript>
+          <style nonce={nonce} dangerouslySetInnerHTML={{ __html: ".x-site-loader { display: none !important; }" }} />
+        </noscript>
         {analytics && <script defer nonce={nonce} data-domain={analytics.domain} src={analytics.src} />}
       </head>
       <body
@@ -56,6 +61,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[la
         data-palette={SITE_PALETTE}
         style={{ ["--font-display" as string]: fonts.display, ["--font-text" as string]: fonts.text }}
       >
+        <SiteLoader />
         <a href="#main" className="skip-link">
           {c.skip}
         </a>

@@ -281,7 +281,72 @@ html[data-skin="convocation"] .x-unis { background: var(--bg); border-bottom-col
 html[data-skin="convocation"] .x-unis-label { color: var(--muted); }
 html[data-skin="convocation"] .x-uni-logo { border-radius: 14px; box-shadow: none; }
 
-/* ---------------- "Spread Smile" ribbon (between stories and the convocation wall) ---------------- */
+/* ---------------- shared auto-marquee and home courses ---------------- */
+.x-courses { width: 100%; min-width: 0; margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: clamp(2rem, 4vw, 3rem); padding-bottom: clamp(1.5rem, 3vw, 2.5rem); border-top: 1px solid color-mix(in srgb, var(--yellow) 18%, transparent); background: var(--ink-0); color: var(--white); }
+.x-courses-heading { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+.x-courses-heading .x-kicker { color: var(--yellow); }
+html[data-skin="convocation"] .x-courses-heading .x-title { max-width: 18ch; margin-top: 0.65rem; font-size: clamp(1.65rem, 2.7vw, 2.6rem); line-height: 1.2; }
+html[data-skin="convocation"]:lang(ml) .x-courses-heading .x-title { font-size: clamp(1.4rem, 1rem + 1.75vw, 2.25rem); line-height: 1.45; }
+.x-auto-marquee {
+  display: grid; width: 100%; min-width: 0; gap: clamp(1rem, 2.5vw, 1.75rem); overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, var(--on-yellow) 4%, var(--on-yellow) 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent, var(--on-yellow) 4%, var(--on-yellow) 96%, transparent);
+}
+.x-auto-marquee-row { min-width: 0; overflow: hidden; padding-block: 0.75rem; }
+.x-auto-marquee-track { display: flex; width: max-content; align-items: stretch; animation: x-auto-marquee 80s linear infinite; }
+.x-auto-marquee-track--reverse { animation-direction: reverse; }
+.x-auto-marquee-set { display: flex; flex: 0 0 auto; align-items: stretch; gap: 1rem; padding-right: 1rem; }
+.x-auto-marquee-set--duplicate { pointer-events: none; }
+.x-auto-marquee-row--mobile { display: none; }
+.x-auto-marquee--courses .x-auto-marquee-track { animation-duration: 110s; }
+.x-auto-marquee--photos .x-auto-marquee-track { animation-duration: 28s; }
+.x-course-card {
+  display: flex; flex: 0 0 clamp(260px, 78vw, 320px); flex-direction: column; gap: 0.7rem; min-width: 0; padding: clamp(1.15rem, 2vw, 1.5rem);
+  border: 1px solid var(--glass-line); border-radius: var(--r-lg); background: var(--ink-0); color: var(--white); box-shadow: var(--sh-1);
+}
+.x-course-level { align-self: flex-start; padding: 0.3rem 0.65rem; border-radius: 999px; background: var(--yellow); color: var(--on-yellow); font-size: 0.68rem; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; }
+.x-course-card h3 { margin: 0; color: inherit; font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 600; line-height: 1.2; }
+.x-course-university { margin: 0; color: inherit; font-size: 0.86rem; line-height: 1.4; overflow-wrap: anywhere; }
+.x-course-tagline { display: -webkit-box; overflow: hidden; margin: 0; color: inherit; font-size: 0.82rem; line-height: 1.45; opacity: 0.88; -webkit-box-orient: vertical; -webkit-line-clamp: 1; }
+.x-course-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+.x-course-duration { color: inherit; font-size: 0.8rem; font-weight: 600; }
+.x-course-link { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 0.4rem; padding: 0.45rem 0.7rem; border-radius: 999px; background: var(--on-yellow); color: var(--yellow); font-size: 0.85rem; font-weight: 700; white-space: nowrap; }
+.x-course-card:nth-child(3n + 1) { border-color: var(--on-yellow); background: var(--yellow); color: var(--on-yellow); }
+.x-course-card:nth-child(3n + 1) .x-course-level { background: var(--on-yellow); color: var(--yellow); }
+.x-course-card:nth-child(3n + 2) { border-color: var(--glass-line); background: var(--ink-0); color: var(--white); }
+.x-course-card:nth-child(3n + 2) .x-course-level { background: var(--yellow); color: var(--on-yellow); }
+.x-course-card:nth-child(3n + 2) .x-course-link { padding: 0; background: none; color: var(--yellow); }
+.x-course-card:nth-child(3n + 3) { border: 1px solid var(--ink-0); background: var(--convo-red); color: var(--white); box-shadow: 0 0 0 1px var(--ink-0), var(--sh-1); }
+.x-course-card:nth-child(3n + 3) .x-course-level { background: var(--ink-0); color: var(--yellow); }
+.x-course-card:nth-child(3n + 3) .x-course-link { padding: 0; background: none; color: var(--yellow); }
+.x-course-card:nth-child(3n + 1) .x-course-university,
+.x-course-card:nth-child(3n + 1) .x-course-tagline { color: var(--on-yellow-2); opacity: 1; }
+.x-course-card:focus-within { outline: 2px solid var(--yellow); outline-offset: 3px; }
+@media (min-width: 48rem) {
+  .x-course-card { flex-basis: 340px; }
+}
+@keyframes x-auto-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (hover: hover) and (min-width: 48rem) {
+  .x-auto-marquee:hover .x-auto-marquee-track { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .x-auto-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .x-auto-marquee-row { overflow: visible; }
+  .x-auto-marquee-track { animation: none; }
+  .x-auto-marquee-set--duplicate { display: none; }
+}
+@media (max-width: 47.99rem) {
+  .x-auto-marquee-row--mobile { display: block; }
+  .x-auto-marquee-row--desktop { display: none; }
+}
+@media (min-width: 64rem) {
+  .x-courses { margin-top: 0; padding-bottom: clamp(6.5rem, 8vw, 7.5rem); }
+}
+
+/* ---------------- "Spread Smile" ribbon ---------------- */
 .x-ribbon { display: none; }
 html[data-skin="convocation"] .x-ribbon {
   display: block; position: relative; z-index: 2; overflow: hidden; padding: 0.4rem 0;
@@ -297,17 +362,17 @@ html.motion:not([data-lite]) .x-ribbon-track { animation: x-marquee 40s linear i
 html:not(.motion) .x-ribbon-row[aria-hidden], html[data-lite] .x-ribbon-row[aria-hidden] { display: none; }
 html:not(.motion) .x-ribbon-track, html[data-lite] .x-ribbon-track { width: auto; justify-content: center; }
 
-/* ---------------- who: dark glass bento, one yellow hero card ---------------- */
-html[data-skin="convocation"] .x-spot { background: var(--glass); border-color: var(--glass-line); border-radius: 20px; }
-html[data-skin="convocation"] .x-spot:hover { border-color: rgb(230 193 74 / 0.4); box-shadow: none; }
-html[data-skin="convocation"] .x-spot-glow { display: none; }
-html[data-skin="convocation"] .x-spot.x-bento-1 { background: var(--yellow); border-color: transparent; }
-html[data-skin="convocation"] .x-bento-n { opacity: 0.14; }
-html[data-skin="convocation"] .x-bento-1 .x-bento-n { opacity: 0.16; color: var(--maroon); }
-html[data-skin="convocation"] .x-ico, html[data-skin="convocation"] .x-ico.is-dark { background: rgb(230 193 74 / 0.12); color: var(--yellow); border-radius: 16px; }
-html[data-skin="convocation"] .x-bento-1 .x-ico { background: var(--on-yellow); color: var(--yellow); }
-html[data-skin="convocation"] .x-tag { font-family: var(--font-text); color: var(--yellow); }
-html[data-skin="convocation"] .x-bento-1 .x-tag { color: var(--maroon); }
+/* ---------------- who: quiet cards with a repeating three-color cycle ---------------- */
+html[data-skin="convocation"] .x-bento .x-spot {
+  min-height: 0; justify-content: flex-start; grid-column: auto; grid-row: auto;
+  border: 1px solid var(--glass-line); border-radius: 20px; box-shadow: none;
+}
+html[data-skin="convocation"] .x-bento :is(.x-spot-glow, .x-bento-n, .x-ico, .x-tag) { display: none; }
+html[data-skin="convocation"] .x-bento .x-spot:hover { border-color: inherit; box-shadow: none; }
+html[data-skin="convocation"] .x-bento .x-spot p:not(.x-tag) { color: inherit; }
+html[data-skin="convocation"] .x-bento .x-spot:nth-child(3n + 1) { border-color: var(--on-yellow); background: var(--yellow); color: var(--on-yellow); }
+html[data-skin="convocation"] .x-bento .x-spot:nth-child(3n + 2) { border-color: var(--glass-line); background: var(--ink-0); color: var(--white); }
+html[data-skin="convocation"] .x-bento .x-spot:nth-child(3n + 3) { border-color: var(--ink-0); background: var(--convo-red); color: var(--white); box-shadow: 0 0 0 1px var(--ink-0), var(--sh-1); }
 
 /* ---------------- finder, catalogue ---------------- */
 html[data-skin="convocation"] .x-glass { background: var(--card); border-color: var(--glass-line); backdrop-filter: none; -webkit-backdrop-filter: none; }
@@ -340,51 +405,68 @@ html[data-skin="convocation"] .x-proof-sec .x-small { color: var(--on-yellow-2);
 
 /* ---------------- batches ---------------- */
 html[data-skin="convocation"] .x-batches { background: var(--glass); border-color: var(--glass-line); }
-html[data-skin="convocation"] .x-batch { background: rgb(255 255 255 / 0.05); }
-html[data-skin="convocation"] .x-batch-n { color: var(--yellow); }
-html[data-skin="convocation"] .x-batch.is-live .x-batch-n { color: var(--maroon); }
-html[data-skin="convocation"] .x-badge { background: rgb(255 255 255 / 0.1); color: var(--text); }
-html[data-skin="convocation"] .x-badge-live { background: var(--on-yellow); color: var(--yellow); }
+html[data-skin="convocation"] .x-batch-list .x-batch { border: 1px solid var(--glass-line); background: var(--ink-0); color: var(--white); box-shadow: none; }
+html[data-skin="convocation"] .x-batch-list .x-batch:nth-child(3n + 1) { border-color: var(--on-yellow); background: var(--yellow); color: var(--on-yellow); }
+html[data-skin="convocation"] .x-batch-list .x-batch:nth-child(3n + 2) { border-color: var(--glass-line); background: var(--ink-0); color: var(--white); }
+html[data-skin="convocation"] .x-batch-list .x-batch:nth-child(3n + 3) { border-color: var(--ink-0); background: var(--convo-red); color: var(--white); box-shadow: 0 0 0 1px var(--ink-0), var(--sh-1); }
+html[data-skin="convocation"] .x-batch-list .x-batch :is(.x-batch-n, .x-batch-label, .x-batch-time) { color: inherit; }
+html[data-skin="convocation"] .x-batch-list .x-batch .x-badge { background: var(--yellow); color: var(--on-yellow); }
+html[data-skin="convocation"] .x-batch-list .x-batch:nth-child(3n + 1) .x-badge,
+html[data-skin="convocation"] .x-batch-list .x-batch:nth-child(3n + 3) .x-badge { background: var(--on-yellow); color: var(--yellow); }
+html[data-skin="convocation"] .x-batch-list .x-batch:nth-child(3n + 2) .x-badge { background: var(--yellow); color: var(--on-yellow); }
 html[data-skin="convocation"] .x-track-seg { background: rgb(255 255 255 / 0.08); }
 html[data-skin="convocation"] .x-track-seg.is-live { background: var(--yellow); }
 html[data-skin="convocation"] .x-clock-dot { background: var(--whatsapp); }
 
-/* ---------------- stories: glass cards, yellow programme ribbon ---------------- */
+/* ---------------- stories ---------------- */
 html[data-skin="convocation"] .x-stories { background: var(--paper); }
-html[data-skin="convocation"] .x-quote { background: var(--glass); border-color: var(--glass-line); box-shadow: none; }
-html[data-skin="convocation"] .x-quote:hover { border-color: rgb(230 193 74 / 0.45); }
-html[data-skin="convocation"] .x-quote-mark { fill: var(--yellow); }
-html[data-skin="convocation"] .x-quote figcaption { border-top-color: var(--glass-line); }
+html[data-skin="convocation"] .x-quote { gap: 0.8rem; border: 1px solid var(--glass-line); box-shadow: none; }
+html[data-skin="convocation"] .x-quote-mark,
+html[data-skin="convocation"] .x-quote .x-avatar { display: none; }
+html[data-skin="convocation"] .x-stories .x-quote blockquote { -webkit-line-clamp: 2; line-clamp: 2; }
+html[data-skin="convocation"] .x-stories .x-quote:has(.x-quote-more[open]) blockquote { -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
+html[data-skin="convocation"] .x-quote figcaption { margin-top: 0; padding-top: 0.25rem; border-top: 0; }
 html[data-skin="convocation"] .x-quote figcaption b { font-size: 1.05rem; }
 html[data-skin="convocation"] .x-quote small {
-  justify-self: start; width: fit-content; margin-top: 0.3rem; padding: 0.2rem 0.9rem 0.2rem 0.6rem;
-  background: var(--yellow); color: var(--on-yellow); font-weight: 600; font-size: 0.78rem; line-height: 1.4;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 50%, 100% 100%, 0 100%);
+  justify-self: start; width: fit-content; margin-top: 0.25rem; padding: 0.2rem 0.6rem;
+  background: var(--on-yellow); color: var(--yellow); font-weight: 600; font-size: 0.78rem; line-height: 1.4; border-radius: 999px;
 }
-html[data-skin="convocation"] .x-avatar { background: var(--maroon); color: var(--yellow); box-shadow: 0 0 0 2px var(--yellow); }
-html[data-skin="convocation"] :is(.x-quotes-all a, .x-quote-more summary, .x-quote-video) { color: var(--yellow); }
+html[data-skin="convocation"] .x-quotes > li:nth-child(3n + 1) .x-quote { border-color: var(--on-yellow); background: var(--yellow); color: var(--on-yellow); }
+html[data-skin="convocation"] .x-quotes > li:nth-child(3n + 1) .x-quote small { background: var(--on-yellow); color: var(--yellow); }
+html[data-skin="convocation"] .x-quotes > li:nth-child(3n + 2) .x-quote { border-color: var(--glass-line); background: var(--ink-0); color: var(--white); }
+html[data-skin="convocation"] .x-quotes > li:nth-child(3n + 2) .x-quote small { background: var(--yellow); color: var(--on-yellow); }
+html[data-skin="convocation"] .x-quotes > li:nth-child(3n + 3) .x-quote { border-color: var(--ink-0); background: var(--convo-red); color: var(--white); box-shadow: 0 0 0 1px var(--ink-0), var(--sh-1); }
+html[data-skin="convocation"] .x-quotes > li:nth-child(3n + 3) .x-quote small { background: var(--ink-0); color: var(--yellow); }
+html[data-skin="convocation"] .x-quotes-all a { color: var(--yellow); }
+html[data-skin="convocation"] .x-quotes > li:nth-child(3n + 1) :is(.x-quote-more summary, .x-quote-video) { color: var(--on-yellow); }
+html[data-skin="convocation"] .x-quotes > li:nth-child(3n + 2) :is(.x-quote-more summary, .x-quote-video) { color: var(--yellow); }
+html[data-skin="convocation"] .x-quotes > li:nth-child(3n + 3) :is(.x-quote-more summary, .x-quote-video) { color: var(--white); }
 
-/* ---------------- the convocation wall: round badges on maroon ---------------- */
-html[data-skin="convocation"] #convocations {
-  background:
-    var(--maroon);
-  padding-top: clamp(6rem, 14vw, 10rem);
+/* ---------------- convocation photo wall ---------------- */
+html[data-skin="convocation"] .x-convocations { background: var(--ink-0); }
+html[data-skin="convocation"] .x-convocations .x-head { margin-bottom: clamp(2rem, 4vw, 3rem); }
+html[data-skin="convocation"] .x-convo-card {
+  position: relative; flex: 0 0 clamp(210px, 66vw, 270px); aspect-ratio: 4 / 5; margin: 0; overflow: hidden;
+  border: 1px solid var(--yellow); border-radius: 20px; box-shadow: 0 14px 30px -18px var(--ink-0);
+  transition: transform 350ms var(--spring), box-shadow 350ms var(--spring);
 }
-html[data-skin="convocation"] #convocations .x-head { text-align: center; }
-html[data-skin="convocation"] #convocations .x-lead { margin-inline: auto; color: var(--text); opacity: 0.85; }
-html[data-skin="convocation"] #convocations .x-kicker { justify-content: center; }
-html[data-skin="convocation"] .x-convo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2.5rem); }
-@media (min-width: 64rem) { html[data-skin="convocation"] .x-convo { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-html[data-skin="convocation"] .x-convo figure { background: none; box-shadow: none; border-radius: 0; overflow: visible; align-items: center; text-align: center; gap: 0.9rem; }
-html[data-skin="convocation"] .x-convo picture { order: 1; display: block; width: 100%; }
-html[data-skin="convocation"] .x-convo img {
-  width: min(100%, 15rem); aspect-ratio: 1; border-radius: 50%; margin-inline: auto;
-  border: 5px solid var(--convo-red); box-shadow: 0 0 0 3px var(--yellow);
-  transition: transform 0.6s var(--spring);
+html[data-skin="convocation"] .x-convo-card:nth-child(odd) { transform: rotate(-1.5deg); }
+html[data-skin="convocation"] .x-convo-card:nth-child(even) { transform: rotate(1.5deg); }
+html[data-skin="convocation"] .x-convo-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+html[data-skin="convocation"] .x-convo-card figcaption {
+  position: absolute; right: 0.65rem; bottom: 0.65rem; left: 0.65rem; display: -webkit-box; overflow: hidden;
+  padding: 0.45rem 0.7rem; border: 1px solid var(--yellow); border-radius: 12px; background: var(--ink-0);
+  color: var(--yellow); font-size: 0.75rem; line-height: 1.35; text-align: center; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
 }
-html[data-skin="convocation"] .x-convo li:nth-child(even) img { border-color: var(--convo-navy); }
-html[data-skin="convocation"] .x-convo li:hover img { transform: scale(1.04) rotate(-2deg); }
-html[data-skin="convocation"] .x-convo figcaption { order: 3; padding: 0; color: var(--text); opacity: 0.88; max-width: 18rem; }
+html[data-skin="convocation"] .x-convo-card:nth-child(3n + 1) figcaption { border-color: var(--ink-0); background: var(--yellow); color: var(--on-yellow); }
+html[data-skin="convocation"] .x-convo-card:nth-child(3n + 2) figcaption { border-color: var(--yellow); background: var(--ink-0); color: var(--yellow); }
+html[data-skin="convocation"] .x-convo-card:nth-child(3n + 3) figcaption { border-color: var(--ink-0); background: var(--convo-red); color: var(--white); }
+html[data-skin="convocation"] .x-convo-card:nth-child(3n + 3) { box-shadow: 0 0 0 1px var(--ink-0), 0 14px 30px -18px var(--ink-0); }
+html[data-skin="convocation"] .x-convo-card:hover { z-index: 1; transform: scale(1.04) rotate(0); box-shadow: 0 18px 34px -16px var(--ink-0); }
+html[data-skin="convocation"] .x-convo-trust { margin: clamp(1.25rem, 3vw, 2rem) 0 0; color: var(--yellow); font-size: 0.9rem; font-weight: 600; text-align: center; }
+@media (min-width: 48rem) {
+  html[data-skin="convocation"] .x-convo-card { flex-basis: 260px; }
+}
 
 /* ---------------- fees: a yellow poster card ---------------- */
 html[data-skin="convocation"] .x-fees { border: 0; border-radius: 28px; }
@@ -415,9 +497,21 @@ html[data-skin="convocation"] :is(.x-form-card .form, .x-body .form) :is(input, 
 html[data-skin="convocation"] .x-form-card .btn-primary { background: var(--yellow); color: var(--on-yellow); }
 html[data-skin="convocation"] .x-form-card .btn-primary:hover { background: var(--amber); box-shadow: none; }
 
-/* ---------------- shared blocks (inner pages) ---------------- */
+/* ---------------- shared card lists ---------------- */
 html[data-skin="convocation"] .x-card { background: var(--glass); border: 1px solid var(--glass-line); border-radius: 20px; }
 html[data-skin="convocation"] .x-card .card-footer { color: var(--yellow); }
+html[data-skin="convocation"] .x-card-grid .x-card:nth-child(3n + 1) { border-color: var(--on-yellow); background: var(--yellow); color: var(--on-yellow); box-shadow: var(--sh-1); }
+html[data-skin="convocation"] .x-card-grid .x-card:nth-child(3n + 2) { border-color: var(--glass-line); background: var(--ink-0); color: var(--white); box-shadow: var(--sh-1); }
+html[data-skin="convocation"] .x-card-grid .x-card:nth-child(3n + 3) { border-color: var(--ink-0); background: var(--convo-red); color: var(--white); box-shadow: 0 0 0 1px var(--ink-0), var(--sh-1); }
+html[data-skin="convocation"] .x-card-grid .x-card h3 a { color: inherit !important; }
+html[data-skin="convocation"] .x-card-grid .x-card .card-body,
+html[data-skin="convocation"] .x-card-grid .x-card .card-footer { color: inherit; }
+html[data-skin="convocation"] .x-card-grid .x-card:nth-child(3n + 1) .card-body { color: var(--on-yellow-2); }
+html[data-skin="convocation"] .x-card-grid .x-card:nth-child(3n + 1) .card-footer { border-color: var(--on-yellow); }
+html[data-skin="convocation"] .x-card-grid .x-card:nth-child(3n + 1) .x-card-arrow,
+html[data-skin="convocation"] .x-card-grid .x-card:nth-child(3n + 3) .x-card-arrow { border-color: var(--on-yellow); background: var(--on-yellow); color: var(--yellow); }
+html[data-skin="convocation"] .x-card-grid .x-card:nth-child(3n + 2) .card-footer { border-color: var(--glass-line); color: var(--yellow); }
+html[data-skin="convocation"] .x-card-grid .x-card:nth-child(3n + 2) .x-card-arrow { border-color: var(--yellow); background: var(--yellow); color: var(--on-yellow); }
 html[data-skin="convocation"] .x-body :is(.chip, .chip-link) { border-radius: 999px; border-color: var(--glass-line); }
 html[data-skin="convocation"] .x-body :is(.chip, .chip-link):hover { border-color: var(--yellow); }
 html[data-skin="convocation"] .x-steps .steps-n { color: var(--yellow); }
@@ -475,21 +569,26 @@ html[data-skin="convocation"] .x-body .assistant-launch {
 }
 html[data-skin="convocation"] .x-body .assistant-dot { background: var(--yellow); }
 @media (max-width: 47.99rem) {
-  html[data-skin="convocation"] .x-body { padding-bottom: 0; }
-  html[data-skin="convocation"] .x-footer { padding-bottom: calc(60px + 1.5rem + env(safe-area-inset-bottom)); }
+  html[data-skin="convocation"] .x-body main#main { padding-bottom: calc(clamp(4rem, 8vw, 5.5rem) + env(safe-area-inset-bottom)); }
+  html[data-skin="convocation"] .x-footer { padding-bottom: calc(52px + 2.25rem + env(safe-area-inset-bottom)); }
+  html[data-skin="convocation"] .x-body :is(.assistant-launch, .assistant-panel) { display: none !important; }
+  html[data-skin="convocation"] .x-quotes-scroll { overflow: visible; margin-inline: 0; }
+  html[data-skin="convocation"] .x-quotes { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; grid-auto-columns: auto; width: auto; min-width: 0; padding: 0; }
+  html[data-skin="convocation"] .x-quotes > li { scroll-snap-align: none; }
+  html[data-skin="convocation"] .x-quotes > li:nth-child(n + 4) { display: none; }
   html[data-skin="convocation"] .x-body :is(.sticky-wa, .x-fab-call) {
-    display: flex; align-items: center; justify-content: center; gap: 0.6rem;
-    top: auto; bottom: 0; width: 50%; height: auto; min-height: 60px; padding-bottom: env(safe-area-inset-bottom);
-    border-radius: 0; box-shadow: none; transform: none;
-    font: 600 0.9rem/1 var(--font-text); letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;
+    top: auto; bottom: calc(0.75rem + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: center; gap: 0.55rem;
+    height: 52px; min-height: 48px; padding: 0 0.75rem; border: 1px solid var(--yellow); border-radius: 999px;
+    background: var(--ink-0); box-shadow: 0 4px 12px -6px rgb(0 0 0 / 0.5); transform: none;
+    font: 600 0.82rem/1 var(--font-text); letter-spacing: 0; text-transform: none; text-decoration: none;
   }
-  html[data-skin="convocation"]:lang(ml) .x-body :is(.sticky-wa, .x-fab-call) { letter-spacing: 0; text-transform: none; }
-  html[data-skin="convocation"] .x-body .x-fab-call { left: 0; right: auto; box-shadow: inset 0 1px 0 rgb(230 193 74 / 0.4); }
-  html[data-skin="convocation"] .x-body .sticky-wa { right: 0; left: auto; }
-  html[data-skin="convocation"] .x-body .sticky-wa-label { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+  html[data-skin="convocation"] .x-body .x-fab-call { left: calc(50% - 8rem); right: auto; width: 6.5rem; color: var(--yellow); }
+  html[data-skin="convocation"] .x-body .sticky-wa { left: calc(50% + 0.5rem); right: auto; width: 7.5rem; border-color: var(--whatsapp); color: var(--whatsapp) !important; }
+  html[data-skin="convocation"] .x-body .sticky-wa .icon { width: 22px; height: 22px; fill: currentColor; }
+  html[data-skin="convocation"] .x-body .sticky-wa-label { position: static; width: auto; height: auto; overflow: visible; clip: auto; color: inherit; }
   html[data-skin="convocation"] .x-body .x-fab-label { display: inline; }
-  html[data-skin="convocation"] .x-body .x-fab-call .x-fab-label { color: var(--white); }
-  html[data-skin="convocation"] .x-body .assistant-launch { bottom: calc(60px + 0.75rem + env(safe-area-inset-bottom)); width: 52px; height: 52px; }
+  html[data-skin="convocation"] .x-body .x-fab-call .x-fab-label { color: var(--yellow); }
+  html[data-skin="convocation"] .x-body .assistant-launch { bottom: calc(0.75rem + 52px + 0.75rem + env(safe-area-inset-bottom)); width: 52px; height: 52px; }
 }
 html.x-menu-open .x-fab-call { display: none !important; }
 @media print { .x-fab-call, .x-convo-art, .x-ribbon { display: none !important; } }
@@ -530,5 +629,402 @@ html[data-skin="convocation"]:lang(ml) .x-faq-grid .x-title { font-size: clamp(1
 /* Malayalam card headings: the global ".x-body :lang(ml) { line-height: 1.8 }" reaches inner spans; keep the heading's own */
 html[data-skin="convocation"]:lang(ml) :is(.x-spot h3, .x-jstep h3, .x-card h3, .x-form-h) * { line-height: inherit; }
 html[data-skin="convocation"]:lang(ml) :is(.x-spot h3, .x-jstep h3, .x-card h3) { line-height: 1.45; }
-/* phones: no chat-phone mockup in the hero; the headline, buttons and numbers carry it (client request 2026-12-07) */
-@media (max-width: 47.99rem) { html[data-skin="convocation"] .x-hero-stage { display: none; } }
+/* Keep the chat mockup for desktop only. */
+@media (max-width: 63.99rem) { html[data-skin="convocation"] .x-hero-stage { display: none; } }
+
+/* Programme cards are shared by the course directory and fees page. */
+.x-card-grid.is-course-grid {
+  --course-card-black: var(--ink-0, #0e0d0c); /* hex-allowed: course card token fallback */
+  --course-card-yellow: var(--yellow, var(--accent, #e6c14a)); /* hex-allowed: course card token fallback */
+  --course-card-red: var(--convo-red, #993229); /* hex-allowed: course card token fallback */
+  --course-card-white: var(--white, #f3efe7); /* hex-allowed: existing soft-white token fallback */
+  align-items: stretch;
+  grid-auto-rows: 1fr;
+  row-gap: 1rem;
+  column-gap: 1.25rem;
+}
+
+.x-card-grid.is-course-grid .x-card.is-course-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  padding: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+  gap: 1rem;
+}
+
+.x-card-grid.is-course-grid .x-card.is-course-card .x-spot-glow {
+  display: none;
+}
+
+.x-card-grid.is-course-grid .x-card.is-course-card .course-card-arrow {
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  color: inherit;
+  text-decoration: none;
+}
+
+.x-card-grid.is-course-grid .x-card.is-course-card:nth-child(3n + 1) .course-card-arrow,
+.x-card-grid.is-course-grid .x-card.is-course-card:nth-child(3n + 3) .course-card-arrow {
+  border-color: var(--course-card-black);
+  background: var(--course-card-black);
+  color: var(--course-card-yellow);
+}
+
+.x-card-grid.is-course-grid .x-card.is-course-card:nth-child(3n + 2) .course-card-arrow {
+  border-color: var(--course-card-yellow);
+  background: var(--course-card-yellow);
+  color: var(--course-card-black);
+}
+
+.x-card-grid.is-course-grid .x-card.is-course-card:nth-child(3n + 1) {
+  border-color: var(--course-card-black);
+  background: var(--course-card-yellow);
+  color: var(--course-card-black);
+  box-shadow: none;
+}
+
+.x-card-grid.is-course-grid .x-card.is-course-card:nth-child(3n + 2) {
+  border-color: color-mix(in srgb, var(--course-card-white) 24%, transparent);
+  background: var(--course-card-black);
+  color: var(--course-card-white);
+  box-shadow: none;
+}
+
+.x-card-grid.is-course-grid .x-card.is-course-card:nth-child(3n + 3) {
+  border-color: var(--course-card-black);
+  background: var(--course-card-red);
+  color: var(--course-card-white);
+  box-shadow: 0 0 0 1px var(--course-card-black);
+}
+
+html[data-skin="convocation"] .x-card-grid.is-course-grid .x-card.is-course-card:nth-child(3n + 1) .card-body {
+  color: var(--course-card-black);
+}
+
+.x-card-grid.is-course-grid .x-card.is-course-card h3 {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  padding-right: 3rem;
+  color: inherit;
+  font-family: var(--font-display, Georgia), Georgia, serif;
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.x-card-grid.is-course-grid .x-card.is-course-card h3 a {
+  color: inherit !important;
+  text-decoration: none;
+}
+
+.x-card-grid.is-course-grid .x-card.is-course-card.is-link h3 a::after {
+  display: none;
+}
+
+.x-card-grid.is-course-grid .x-card.is-course-card .card-body {
+  min-width: 0;
+  color: inherit;
+}
+
+.x-card-grid.is-course-grid .x-card.is-course-card .card-body > p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-text, system-ui), system-ui, sans-serif;
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+  font-weight: 400;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.x-card-grid.is-course-grid .x-card.is-course-card:nth-child(3n + 1) .card-body > p { opacity: 0.8; }
+.x-card-grid.is-course-grid .x-card.is-course-card:nth-child(3n + 2) .card-body > p { opacity: 0.72; }
+.x-card-grid.is-course-grid .x-card.is-course-card:nth-child(3n + 3) .card-body > p { opacity: 0.85; }
+
+.x-card-grid.is-course-grid .x-card.is-course-card .course-card-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  color: inherit;
+  font-size: 0.9rem;
+  font-weight: 400;
+  gap: 0.25rem;
+}
+
+.x-card-grid.is-course-grid .course-through-label {
+  width: fit-content;
+  color: inherit;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  opacity: 0.6;
+  text-transform: uppercase;
+}
+
+.x-card-grid.is-course-grid .x-card.is-course-card:nth-child(3n + 1) .course-through-label {
+  opacity: 0.7;
+}
+
+.x-card-grid.is-course-grid .x-card.is-course-card:nth-child(3n + 2) .course-through-label {
+  color: var(--course-card-white);
+}
+
+.x-card-grid.is-course-grid .course-through-name {
+  max-width: 100%;
+  color: inherit;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.x-card-grid.is-course-grid .course-card-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.x-card-grid.is-course-grid .x-card.is-course-card:nth-child(3n + 1) .course-card-cta,
+.x-card-grid.is-course-grid .x-card.is-course-card:nth-child(3n + 3) .course-card-cta {
+  background: var(--course-card-black);
+  color: var(--course-card-yellow);
+}
+
+.x-card-grid.is-course-grid .x-card.is-course-card:nth-child(3n + 2) .course-card-cta {
+  background: var(--course-card-yellow);
+  color: var(--course-card-black);
+}
+
+.x-card-grid.is-course-grid .x-card.is-course-card:nth-child(3n + 3) .course-through-label {
+  padding: 0.12rem 0.25rem;
+  background: var(--course-card-black);
+  color: color-mix(in srgb, var(--course-card-white) 60%, transparent);
+  opacity: 1;
+}
+
+html:lang(ml) .x-card-grid.is-course-grid .course-through-label {
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+@media (min-width: 64rem) {
+  html[data-skin="convocation"] .x-hero {
+    min-height: 100svh;
+    justify-content: flex-start;
+    padding-block: clamp(6.5rem, 9vw, 8rem) clamp(2rem, 4vw, 3rem);
+  }
+  html[data-skin="convocation"] .x-hero-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: start;
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
+  html[data-skin="convocation"] .x-hero-stage {
+    min-height: 0;
+    height: 460px;
+    max-height: 460px;
+    justify-items: end;
+    align-items: start;
+  }
+  html[data-skin="convocation"] .x-phone {
+    justify-self: end;
+    max-height: 460px;
+    transform: perspective(1400px) rotateX(var(--rx, 4deg)) rotateY(var(--ry, -10deg)) scale(0.85);
+    transform-origin: top right;
+  }
+  html[data-skin="convocation"] .x-chat { min-height: 220px; }
+  html[data-skin="convocation"] .x-chat .x-typing { display: none !important; }
+  html[data-skin="convocation"] .x-float-3 { display: none; }
+  html[data-skin="convocation"] .x-hero .x-hero-stats { margin-top: 0; }
+}
+
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  html[data-skin="convocation"] .x-float-1,
+  html[data-skin="convocation"] .x-float-2 { display: none; }
+}
+
+@media (min-width: 80rem) {
+  html[data-skin="convocation"] .x-float-1,
+  html[data-skin="convocation"] .x-float-2 {
+    left: 0;
+    right: auto;
+    max-width: 9rem;
+    padding: 0.55rem 0.65rem;
+    font-size: 0.76rem;
+    white-space: normal;
+  }
+  html[data-skin="convocation"] .x-float-1 { top: 4%; }
+  html[data-skin="convocation"] .x-float-2 { top: auto; bottom: 4%; }
+}
+
+/* Audience cards: consistent top alignment and a clear eyebrow / title / copy rhythm. */
+html[data-skin="convocation"] .x-bento {
+  align-items: stretch;
+  grid-auto-rows: 1fr;
+  gap: clamp(1rem, 2vw, 1.25rem);
+}
+html[data-skin="convocation"] .x-bento .x-spot {
+  align-self: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  padding: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+  transform: none;
+}
+html[data-skin="convocation"] .x-bento .x-spot:hover {
+  --lift: 0px;
+  transform: none;
+  box-shadow: none;
+}
+html[data-skin="convocation"] .x-bento .x-spot .x-tag {
+  display: block;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  color: inherit;
+  font: 700 0.75rem/1.35 var(--font-text);
+  letter-spacing: 0.12em;
+  opacity: 1;
+  text-transform: uppercase;
+}
+html[data-skin="convocation"] .x-bento .x-spot h3 {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+html[data-skin="convocation"] .x-bento .x-spot-rule {
+  display: block;
+  flex: none;
+  width: 32px;
+  height: 3px;
+  margin: 0.4rem 0 0.35rem;
+  background: var(--yellow);
+}
+html[data-skin="convocation"] .x-bento .x-spot p:not(.x-tag) {
+  max-width: 32ch;
+  margin: 0;
+  color: inherit;
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+  font-weight: 400;
+  line-height: 1.55;
+  opacity: 0.72;
+}
+html[data-skin="convocation"] .x-bento .x-spot:nth-child(3n + 1) .x-spot-rule { background: var(--on-yellow); }
+html[data-skin="convocation"] .x-bento .x-spot:nth-child(3n + 2) .x-tag,
+html[data-skin="convocation"] .x-bento .x-spot:nth-child(3n + 2) h3 { color: var(--yellow); }
+html[data-skin="convocation"] .x-bento .x-spot:nth-child(3n + 3) .x-tag { color: var(--white); }
+html[data-skin="convocation"] .x-bento .x-spot:nth-child(3n + 2) .x-spot-rule,
+html[data-skin="convocation"] .x-bento .x-spot:nth-child(3n + 3) .x-spot-rule { background: var(--yellow); }
+html[data-skin="convocation"] .x-bento .x-spot:nth-child(3n + 2) .x-tag,
+html[data-skin="convocation"] .x-bento .x-spot:nth-child(3n + 3) .x-tag { background: none; opacity: 1; }
+html[data-skin="convocation"] .x-bento .x-spot:nth-child(3n + 2) p:not(.x-tag) { color: var(--white); opacity: 0.7; }
+html[data-skin="convocation"] .x-bento .x-spot:nth-child(3n + 3) p:not(.x-tag) { color: var(--white); opacity: 0.8; }
+html[data-skin="convocation"]:lang(ml) .x-bento .x-spot .x-tag { letter-spacing: 0.01em; text-transform: none; }
+html[data-skin="convocation"]:lang(ml) .x-bento .x-spot h3 { line-height: 1.45; }
+
+/* Apply the same heading / supporting-copy contrast to adjacent homepage lists. */
+html[data-skin="convocation"] .x-jstep-n { margin: 0; font-size: 0.75rem; line-height: 1.35; }
+html[data-skin="convocation"] .x-jstep h3 {
+  margin-top: 0.6rem;
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+html[data-skin="convocation"] .x-jstep p:not(.x-jstep-n) {
+  max-width: 32ch;
+  margin-top: 0.75rem;
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+  font-weight: 400;
+  line-height: 1.55;
+  opacity: 0.8;
+}
+html[data-skin="convocation"]:lang(ml) .x-jstep h3 { line-height: 1.45; }
+html[data-skin="convocation"] .x-batch-label {
+  font-size: clamp(1.05rem, 1rem + 0.35vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+html[data-skin="convocation"] .x-batch-time {
+  font-size: clamp(0.9rem, 0.86rem + 0.15vw, 1rem);
+  font-weight: 400;
+  line-height: 1.45;
+}
+html[data-skin="convocation"] .x-faq-item summary {
+  font-size: clamp(1.05rem, 1rem + 0.35vw, 1.2rem);
+  line-height: 1.35;
+}
+html[data-skin="convocation"] .x-faq-a {
+  padding-top: 0.35rem;
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+  font-weight: 400;
+  line-height: 1.55;
+  opacity: 1;
+}
+html[data-skin="convocation"] .x-quote figcaption {
+  order: -2;
+  align-items: flex-start;
+}
+html[data-skin="convocation"] .x-quote figcaption b {
+  font-size: clamp(1.1rem, 1.05rem + 0.35vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+html[data-skin="convocation"] .x-quote small {
+  width: auto;
+  margin-top: 0.2rem;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.45;
+  opacity: 1;
+}
+html[data-skin="convocation"] .x-stories .x-quote blockquote {
+  order: -1;
+  color: inherit;
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+  font-weight: 400;
+  line-height: 1.55;
+}
+html[data-skin="convocation"] .x-quotes > li:nth-child(3n + 1) .x-quote blockquote { opacity: 0.72; }
+html[data-skin="convocation"] .x-quotes > li:nth-child(3n + 2) .x-quote blockquote { opacity: 0.7; }
+html[data-skin="convocation"] .x-quotes > li:nth-child(3n + 3) .x-quote blockquote { opacity: 0.8; }
+html[data-skin="convocation"] .x-quotes > li:nth-child(3n + 1) .x-quote small,
+html[data-skin="convocation"] .x-quotes > li:nth-child(3n + 2) .x-quote small,
+html[data-skin="convocation"] .x-quotes > li:nth-child(3n + 3) .x-quote small {
+  background: none;
+  color: inherit;
+}

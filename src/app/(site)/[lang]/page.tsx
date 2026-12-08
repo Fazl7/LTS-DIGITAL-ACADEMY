@@ -3,9 +3,8 @@
  * new LTS logo). Same routes; content from /content (numbers, batches,
  * catalogue) and src/content/copy/exec.ts.
  *
- * Rhythm: navy hero → marquee → white bento → sand finder → white catalogue
- * → navy scroll story → sand counters → white batches → paper stories →
- * white fees → lavender FAQ → navy contact → navy footer.
+ * Rhythm: hero and courses → university strip → graduate photo wall → audience,
+ * finder/catalogue → journey/proof/batches → stories → fees/FAQ → contact/footer.
  */
 import type { Metadata } from "next";
 import { EXEC, type ExecCopy } from "@/content/copy/exec";
@@ -58,8 +57,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <div className="x-page">
       <JsonLd data={orgJsonLd(lang)} />
-      <Hero lang={lang} count={count} findHref="#finder" />
+      <Hero lang={lang} count={count} />
       <Unis lang={lang} />
+      <Convocations lang={lang} photos={getPhotos("convocation")} count={count} />
       <Who lang={lang} />
 
       <Section id="finder" tone="sand" labelledBy="finder-title">
@@ -115,7 +115,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       <Stories lang={lang} stories={getStories()} />
       <SmileRibbon />
-      <Convocations lang={lang} photos={getPhotos("convocation")} />
       <Fees lang={lang} />
       <Faq lang={lang} items={x.faq.items} />
       <Contact lang={lang} />

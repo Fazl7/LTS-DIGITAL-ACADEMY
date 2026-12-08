@@ -45,11 +45,15 @@ export interface Course {
 export interface Programme {
   slug: ProgrammeSlug;
   name: L10n;
+  /** Short title for programme cards; detail pages keep the full name. */
+  cardName?: L10n;
   provider: L10n;
   bodies: BodyId[];
   levels: Level[];
-  /** One-line summary for cards. */
+  /** Programme overview used on detail pages and in metadata. */
   summary: L10n;
+  /** Concise one-sentence copy for programme listing cards. */
+  cardSummary?: L10n;
   whoFor: L10n[];
   courses: Course[];
   eligibility: RuleRef[];
@@ -82,12 +86,17 @@ export const programmes: Record<ProgrammeSlug, Programme> = {
   "nios-10th-secondary": {
     slug: "nios-10th-secondary",
     name: { en: "NIOS 10th (Secondary)", ml: "NIOS പത്താം ക്ലാസ് (സെക്കൻഡറി)" },
+    cardName: { en: "NIOS 10th", ml: "NIOS പത്താം ക്ലാസ്" },
     provider: NIOS,
     bodies: ["nios"],
     levels: ["school"],
     summary: {
       en: "Finish your 10th through NIOS, with live classes in Malayalam and a coordinator who follows up.",
       ml: "NIOS വഴി പത്താം ക്ലാസ് പൂർത്തിയാക്കാം. മലയാളത്തിൽ ലൈവ് ക്ലാസുകൾ, കൂടെ ഒരു കോർഡിനേറ്ററും.",
+    },
+    cardSummary: {
+      en: "Finish 10th through NIOS with live Malayalam classes and a mentor.",
+      ml: "NIOS വഴി മലയാളത്തിലെ ലൈവ് ക്ലാസുകളോടും മെന്ററുടെ സഹായത്തോടും കൂടി പത്താം ക്ലാസ് പൂർത്തിയാക്കാം.",
     },
     whoFor: [
       { en: "You passed 8th, or studied that far, and want your 10th certificate.", ml: "എട്ടാം ക്ലാസ് ജയിച്ചവർക്കും അത്രയും പഠിച്ചവർക്കും പത്താം ക്ലാസ് സർട്ടിഫിക്കറ്റ് നേടാം." },
@@ -116,12 +125,17 @@ export const programmes: Record<ProgrammeSlug, Programme> = {
   "nios-plus-two": {
     slug: "nios-plus-two",
     name: { en: "NIOS Plus Two (Senior Secondary)", ml: "NIOS പ്ലസ് ടു (സീനിയർ സെക്കൻഡറി)" },
+    cardName: { en: "NIOS Plus Two", ml: "NIOS പ്ലസ് ടു" },
     provider: NIOS,
     bodies: ["nios"],
     levels: ["school"],
     summary: {
       en: "Complete Plus Two in Science, Commerce or Humanities through NIOS, at your own pace, with a mentor.",
       ml: "സയൻസ്, കൊമേഴ്സ്, ഹ്യുമാനിറ്റീസ്: NIOS വഴി പ്ലസ് ടു പൂർത്തിയാക്കാം, ഒരു മെന്ററോടൊപ്പം.",
+    },
+    cardSummary: {
+      en: "Complete Plus Two through NIOS with live classes, flexible study and mentor support.",
+      ml: "NIOS വഴി ലൈവ് ക്ലാസുകളും മെന്ററുടെ സഹായവും നേടി പ്ലസ് ടു പൂർത്തിയാക്കാം.",
     },
     whoFor: [
       { en: "You passed 10th and want to complete Plus Two.", ml: "പത്താം ക്ലാസ് ജയിച്ച്, പ്ലസ് ടു പൂർത്തിയാക്കാൻ ആഗ്രഹിക്കുന്നവർക്ക്." },
@@ -143,12 +157,17 @@ export const programmes: Record<ProgrammeSlug, Programme> = {
   "bosse-jamia-urdu": {
     slug: "bosse-jamia-urdu",
     name: { en: "10th and Plus Two through BOSSE and Jamia Urdu", ml: "BOSSE, ജാമിഅ ഉർദു വഴി പത്താം ക്ലാസും പ്ലസ് ടുവും" },
+    cardName: { en: "BOSSE and Jamia Urdu", ml: "BOSSE, ജാമിഅ ഉർദു" },
     provider: { en: "BOSSE (Sikkim) and Jamia Urdu, Aligarh: authorised study centre", ml: "BOSSE (സിക്കിം), ജാമിഅ ഉർദു, അലിഗഢ്: അംഗീകൃത പഠന കേന്ദ്രം" },
     bodies: ["bosse", "jamia-urdu"],
     levels: ["school"],
     summary: {
       en: "10th and Plus Two through BOSSE or Jamia Urdu, Aligarh, with Live to Smile as an authorised study centre. Classes are online, and learners in the Gulf can join too.",
       ml: "ലിവ് ടു സ്മൈൽ അംഗീകൃത പഠന കേന്ദ്രമായ BOSSE, ജാമിഅ ഉർദു (അലിഗഢ്) വഴി പത്താം ക്ലാസും പ്ലസ് ടുവും. ക്ലാസുകൾ ഓൺലൈനാണ്; ഗൾഫിലുള്ളവർക്കും ചേരാം.",
+    },
+    cardSummary: {
+      en: "Complete 10th or Plus Two through BOSSE or Jamia Urdu with online classes.",
+      ml: "BOSSE അല്ലെങ്കിൽ ജാമിഅ ഉർദു വഴി പത്താം ക്ലാസോ പ്ലസ് ടുവോ ഓൺലൈനായി പൂർത്തിയാക്കാം.",
     },
     whoFor: [
       { en: "You want to finish 10th or Plus Two, with an authorised study centre handling your registration.", ml: "പത്താം ക്ലാസോ പ്ലസ് ടുവോ പൂർത്തിയാക്കണം, രജിസ്ട്രേഷൻ നോക്കാൻ ഒരു അംഗീകൃത പഠന കേന്ദ്രം വേണം." },
@@ -170,12 +189,17 @@ export const programmes: Record<ProgrammeSlug, Programme> = {
   "ignou-programs": {
     slug: "ignou-programs",
     name: { en: "IGNOU degree and PG programmes", ml: "IGNOU ഡിഗ്രി, പിജി കോഴ്സുകൾ" },
+    cardName: { en: "IGNOU degrees and PG", ml: "IGNOU ഡിഗ്രി, പിജി" },
     provider: { en: "IGNOU (Indira Gandhi National Open University)", ml: "IGNOU (ഇന്ദിരാഗാന്ധി നാഷണൽ ഓപ്പൺ യൂണിവേഴ്സിറ്റി)" },
     bodies: ["ignou"],
     levels: ["degree", "pg"],
     summary: {
       en: "IGNOU degrees and postgraduate programmes, with help on assignments, exam forms and hall tickets.",
       ml: "IGNOU ഡിഗ്രി, പിജി കോഴ്സുകൾ. അസൈൻമെന്റുകൾ, പരീക്ഷാ ഫോം, ഹാൾ ടിക്കറ്റ് എന്നിവയിൽ സഹായം.",
+    },
+    cardSummary: {
+      en: "Study IGNOU degrees and postgraduate programmes with help on assignments and exam forms.",
+      ml: "അസൈൻമെന്റുകൾക്കും പരീക്ഷാ ഫോമുകൾക്കും സഹായത്തോടെ IGNOU ഡിഗ്രിയും പിജിയും പഠിക്കാം.",
     },
     whoFor: [
       { en: "You passed Plus Two and want a degree while you work.", ml: "പ്ലസ് ടു കഴിഞ്ഞ്, ജോലിയോടൊപ്പം ഡിഗ്രി പഠിക്കാൻ ആഗ്രഹിക്കുന്നവർക്ക്." },
@@ -201,12 +225,17 @@ export const programmes: Record<ProgrammeSlug, Programme> = {
   "jain-university-online": {
     slug: "jain-university-online",
     name: { en: "Jain University online programmes", ml: "ജെയിൻ യൂണിവേഴ്സിറ്റി ഓൺലൈൻ കോഴ്സുകൾ" },
+    cardName: { en: "JAIN Online programmes", ml: "ജെയിൻ ഓൺലൈൻ കോഴ്സുകൾ" },
     provider: { en: "JAIN (Deemed-to-be University), Online", ml: "ജെയിൻ (ഡീംഡ്-ടു-ബി യൂണിവേഴ്സിറ്റി), ഓൺലൈൻ" },
     bodies: ["jain"],
     levels: ["degree", "pg"],
     summary: {
       en: "BBA, BCom, BCA, MBA and MCA through JAIN Online, with mentoring from our team from admission to result.",
       ml: "ജെയിൻ ഓൺലൈൻ വഴി BBA, BCom, BCA, MBA, MCA. അഡ്മിഷൻ മുതൽ റിസൾട്ട് വരെ ഞങ്ങളുടെ ടീമിന്റെ മെന്ററിങ്.",
+    },
+    cardSummary: {
+      en: "Study BBA, BCom, BCA, MBA or MCA online with team mentoring.",
+      ml: "ടീമിന്റെ മെന്ററിങ്ങോടെ BBA, BCom, BCA, MBA അല്ലെങ്കിൽ MCA ഓൺലൈനായി പഠിക്കാം.",
     },
     whoFor: [
       { en: "You want an online degree from a university, studied around your work.", ml: "ജോലിക്കൊപ്പം ഒരു യൂണിവേഴ്സിറ്റിയിൽ നിന്ന് ഓൺലൈൻ ഡിഗ്രി ആഗ്രഹിക്കുന്നവർക്ക്." },
@@ -256,12 +285,17 @@ export const programmes: Record<ProgrammeSlug, Programme> = {
   "subharti-university-online": {
     slug: "subharti-university-online",
     name: { en: "Subharti University (SVSU) degrees", ml: "സുഭാർതി യൂണിവേഴ്സിറ്റി (SVSU) ഡിഗ്രികൾ" },
+    cardName: { en: "SVSU degrees", ml: "SVSU ഡിഗ്രികൾ" },
     provider: { en: "Swami Vivekanand Subharti University (SVSU), Meerut", ml: "സ്വാമി വിവേകാനന്ദ് സുഭാർതി യൂണിവേഴ്സിറ്റി (SVSU), മീററ്റ്" },
     bodies: ["svsu"],
     levels: ["degree"],
     summary: {
       en: "BBA, BCom and BA through Swami Vivekanand Subharti University (SVSU), with live classes in Malayalam and a mentor from admission to result.",
       ml: "സ്വാമി വിവേകാനന്ദ് സുഭാർതി യൂണിവേഴ്സിറ്റി (SVSU) വഴി BBA, BCom, BA. മലയാളത്തിൽ ലൈവ് ക്ലാസുകളും അഡ്മിഷൻ മുതൽ റിസൾട്ട് വരെ ഒരു മെന്ററും.",
+    },
+    cardSummary: {
+      en: "Study BBA, BCom or BA online with Malayalam classes and mentor support.",
+      ml: "മലയാളത്തിലെ ക്ലാസുകളും മെന്ററുടെ സഹായവും നേടി BBA, BCom, BA എന്നിവ പഠിക്കാം.",
     },
     whoFor: [
       { en: "You passed Plus Two and want a degree you can study from home.", ml: "പ്ലസ് ടു കഴിഞ്ഞ്, വീട്ടിലിരുന്ന് പഠിക്കാവുന്ന ഡിഗ്രി ആഗ്രഹിക്കുന്നവർക്ക്." },
@@ -306,12 +340,17 @@ export const programmes: Record<ProgrammeSlug, Programme> = {
   "sngou-calicut-programs": {
     slug: "sngou-calicut-programs",
     name: { en: "Kerala universities: SNGOU and University of Calicut", ml: "കേരളത്തിലെ സർവകലാശാലകൾ: SNGOU, കാലിക്കറ്റ് സർവകലാശാല" },
+    cardName: { en: "SNGOU and Calicut University", ml: "SNGOU, കാലിക്കറ്റ് സർവകലാശാല" },
     provider: { en: "Sreenarayanaguru Open University (SNGOU) and University of Calicut", ml: "ശ്രീനാരായണഗുരു ഓപ്പൺ യൂണിവേഴ്സിറ്റി (SNGOU), കാലിക്കറ്റ് സർവകലാശാല" },
     bodies: ["sngou", "calicut"],
     levels: ["degree", "pg"],
     summary: {
       en: "Degrees from Kerala's own universities: BA History and BA Sociology (Honours) from the University of Calicut, and SNGOU's degree and PG programmes, with classes in Malayalam.",
       ml: "കേരളത്തിലെ സ്വന്തം സർവകലാശാലകളിൽ നിന്നുള്ള ഡിഗ്രികൾ: കാലിക്കറ്റ് സർവകലാശാലയുടെ BA ഹിസ്റ്ററി, BA സോഷ്യോളജി, SNGOU-വിന്റെ ഓപ്പൺ യൂണിവേഴ്സിറ്റി കോഴ്സുകൾ; മലയാളത്തിൽ ക്ലാസുകൾ.",
+    },
+    cardSummary: {
+      en: "Explore SNGOU and Calicut University degrees with online Malayalam classes.",
+      ml: "മലയാളത്തിലെ ഓൺലൈൻ ക്ലാസുകളോടെ SNGOU, കാലിക്കറ്റ് സർവകലാശാല കോഴ്സുകൾ പഠിക്കാം.",
     },
     whoFor: [
       { en: "You want a degree from a Kerala university.", ml: "കേരളത്തിലെ ഒരു സർവകലാശാലയിൽ നിന്ന് ഡിഗ്രി ആഗ്രഹിക്കുന്നവർക്ക്." },
