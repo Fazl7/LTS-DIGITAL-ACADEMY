@@ -3,6 +3,7 @@
  * Resources | [Free Demo & Guidance]. Menus are <details>, so they work
  * with JS off. Our Team, Virtual Campus and Partners live in the footer.
  */
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { siteCopy } from "@/content/copy/site";
 import { PROGRAMME_SLUGS } from "@/content/programmes";
@@ -55,10 +56,7 @@ export function SiteHeader({ lang, extra }: { lang: Lang; extra?: ReactNode }) {
   return (
     <header className="site-header">
       <a href={localePath(lang, "/")} className="brand">
-        <svg viewBox="0 0 32 32" aria-hidden="true" className="brand-mark">
-          <path d="M4 24 C 10 8, 20 30, 28 8" className="brand-path" />
-          <circle cx="4" cy="24" r="3.4" className="brand-dot" />
-        </svg>
+        <Image src="/images/logo.jpg" width={64} height={64} alt="" aria-hidden className="brand-mark" style={{ borderRadius: "50%" }} />
         <span>
           {c.brand.name} <span className="brand-sub">{c.brand.sub}</span>
         </span>

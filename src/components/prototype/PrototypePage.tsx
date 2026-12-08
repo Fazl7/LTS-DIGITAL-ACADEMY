@@ -3,6 +3,7 @@
  * across directions; only tokens, type and the path's line style differ.
  * Server-rendered from URL params so every state works with JS off.
  */
+import Image from "next/image";
 import Link from "next/link";
 import { homeCopy, ML_REVIEWED } from "@/content/copy/home";
 import { prototypeNotes } from "@/content/prototype-notes";
@@ -142,10 +143,7 @@ export function PrototypePage({ direction, state }: { direction: Direction; stat
 
       <header className="site-header">
         <a href={href(direction, { lang, theme, palette: state.palette })} className="brand">
-          <svg viewBox="0 0 32 32" aria-hidden="true" className="brand-mark">
-            <path d="M4 24 C 10 8, 20 30, 28 8" className="brand-path" />
-            <circle cx="4" cy="24" r="3.4" className="brand-dot" />
-          </svg>
+          <Image src="/images/logo.jpg" width={64} height={64} alt="" aria-hidden className="brand-mark" style={{ borderRadius: "50%" }} />
           <span>
             Live to Smile <span className="brand-sub">Digital Academy</span>
           </span>

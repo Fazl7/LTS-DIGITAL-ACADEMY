@@ -1,17 +1,21 @@
 import { Fragment } from "react";
+import Image from "next/image";
 /**
- * The LTS mark, redrawn as SVG from public/images/Digital Academy new logo.png
- * (navy tile, white chevron, lavender dot, sand bar) so it stays crisp at any
- * size and can draw itself in. Colours come from the logo file itself.
+ * The Live to Smile badge (public/images/logo.jpg — the round black/yellow
+ * "LIVE TO Smile" logo). Clipped to a circle so the JPEG's white corners
+ * never show on dark backgrounds.
  */
 export function Mark({ className = "", title }: { className?: string; title?: string }) {
   return (
-    <svg viewBox="0 0 64 64" className={`x-mark ${className}`} role={title ? "img" : undefined} aria-hidden={title ? undefined : true} aria-label={title}>
-      <rect width="64" height="64" rx="16" className="x-mark-tile" />
-      <path d="M17 39 L32 19 L47 39" className="x-mark-chev" pathLength={1} />
-      <rect x="20" y="46" width="24" height="4" rx="2" className="x-mark-bar" />
-      <circle cx="32" cy="19" r="4.6" className="x-mark-dot" />
-    </svg>
+    <Image
+      src="/images/logo.jpg"
+      width={120}
+      height={120}
+      alt={title ?? ""}
+      aria-hidden={title ? undefined : true}
+      className={`x-mark ${className}`}
+      style={{ borderRadius: "50%", objectFit: "cover" }}
+    />
   );
 }
 
