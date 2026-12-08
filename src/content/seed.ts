@@ -187,12 +187,6 @@ export const mentors: Mentor[] = [
     provenance: { ...verifiedBySpec },
   },
   {
-    slug: "abdul-rahman-erol",
-    name: "Abdul Rahman Erol",
-    role: "Director",
-    provenance: { ...verifiedBySpec },
-  },
-  {
     slug: "ahammed-shareen",
     name: "Ahammed Shareen",
     role: "Director",

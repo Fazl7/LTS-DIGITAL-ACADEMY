@@ -23,7 +23,6 @@ Nothing held back.
 
 | File | Note |
 |---|---|
-| `content/media/team/abdul-rahman-erol.jpeg` | no alt_en; using the suggestion "Portrait of a team member". Write a better one in its .json file. |
 | `content/media/team/ahammed-shareen.jpeg` | no alt_en; using the suggestion "Portrait of a team member". Write a better one in its .json file. |
 | `content/media/team/irfad-mayippadi.jpeg` | no alt_en; using the suggestion "Portrait of a team member". Write a better one in its .json file. |
 
