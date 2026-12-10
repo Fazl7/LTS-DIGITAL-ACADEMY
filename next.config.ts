@@ -48,6 +48,9 @@ const nextConfig: NextConfig = {
       { source: "/ml/eligibility-checker/:path*", destination: "/ml/courses", permanent: true as const },
       { source: "/courses/subharti-teamlease-programs", destination: "/courses/subharti-university-online", permanent: true as const },
       { source: "/ml/courses/subharti-teamlease-programs", destination: "/ml/courses/subharti-university-online", permanent: true as const },
+      // The level pages briefly lived under /programmes/; they are /courses/<level>.
+      { source: "/programmes/:slug(10th|plus-two|degree|pg)", destination: "/courses/:slug", permanent: true as const },
+      { source: "/ml/programmes/:slug(10th|plus-two|degree|pg)", destination: "/ml/courses/:slug", permanent: true as const },
     ];
     return [...site, ...(process.env.LEGACY_REDIRECTS === "on" ? legacyRedirects() : [])];
   },

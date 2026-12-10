@@ -5,6 +5,12 @@
  *
  * Rhythm: hero and courses → university strip → graduate photo wall → audience,
  * finder/catalogue → journey/proof/batches → stories → fees/FAQ → contact/footer.
+ *
+ * Colour: every section declares its surface here, so red, black and yellow
+ * take equal turns and never repeat back to back (convocation.css blends each
+ * boundary): red hero → black courses band → yellow → black → red → black →
+ * red → black → yellow → red → (yellow ribbon) → black → yellow → red → black
+ * → yellow footer.
  */
 import type { Metadata } from "next";
 import { EXEC, type ExecCopy } from "@/content/copy/exec";
@@ -58,11 +64,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     <div className="x-page">
       <JsonLd data={orgJsonLd(lang)} />
       <Hero lang={lang} count={count} />
-      <Unis lang={lang} />
-      <Convocations lang={lang} photos={getPhotos("convocation")} count={count} />
-      <Who lang={lang} />
+      <Unis lang={lang} surface="yellow" />
+      <Convocations lang={lang} photos={getPhotos("convocation")} count={count} surface="black" />
+      <Who lang={lang} surface="red" />
 
-      <Section id="finder" tone="sand" labelledBy="finder-title">
+      <Section id="finder" tone="sand" labelledBy="finder-title" surface="black">
         <div className="x-split">
           <div className="x-head">
             <Kicker>{x.finder.kicker}</Kicker>
@@ -77,7 +83,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </Section>
 
-      <Section id="programmes" tone="white" labelledBy="cat-title">
+      <Section id="programmes" tone="white" labelledBy="cat-title" surface="red">
         <div className="x-head">
           <Kicker>{x.catalogue.kicker}</Kicker>
           <Title id="cat-title" a={x.catalogue.h} hi={x.catalogue.hi} />
@@ -97,10 +103,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         ) : null}
       </Section>
 
-      <Journey lang={lang} steps={x.journey.steps} kicker={x.journey.kicker} h={x.journey.h} hi={x.journey.hi} />
-      <Proof lang={lang} count={count} batches={slots.length} />
+      <Journey lang={lang} steps={x.journey.steps} kicker={x.journey.kicker} h={x.journey.h} hi={x.journey.hi} surface="black" />
+      <Proof lang={lang} count={count} batches={slots.length} surface="yellow" />
 
-      <Section id="batches" tone="white" labelledBy="batches-title">
+      <Section id="batches" tone="white" labelledBy="batches-title" surface="red">
         <div className="x-split">
           <div className="x-head">
             <Kicker>{x.batches.kicker}</Kicker>
@@ -113,11 +119,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </Section>
 
-      <Stories lang={lang} stories={getStories()} />
       <SmileRibbon />
-      <Fees lang={lang} />
-      <Faq lang={lang} items={x.faq.items} />
-      <Contact lang={lang} />
+      <Stories lang={lang} stories={getStories()} surface="black" />
+      <Fees lang={lang} surface="yellow" />
+      <Faq lang={lang} items={x.faq.items} surface="red" />
+      <Contact lang={lang} surface="black" />
     </div>
   );
 }

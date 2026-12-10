@@ -48,10 +48,10 @@ describe("WhatsApp enquiry message", () => {
   it("sends Gulf numbers to the UAE helpdesk, others to Kerala", () => {
     expect(helpdeskFor("+971501234567")).toEqual({ number: "971502125961", gulf: true });
     expect(helpdeskFor("+966551234567").gulf).toBe(true);
-    expect(helpdeskFor("+919895572077")).toEqual({ number: "917356532232", gulf: false });
+    expect(helpdeskFor("+919895572077")).toEqual({ number: "919778068118", gulf: false });
     expect(helpdeskFor("+447700900123").gulf).toBe(false);
   });
   it("encodes the message into a wa.me link", () => {
-    expect(waLink("917356532232", "Hi & bye\nName: A")).toBe("https://wa.me/917356532232?text=Hi%20%26%20bye%0AName%3A%20A");
+    expect(waLink("919778068118", "Hi & bye\nName: A")).toBe("https://wa.me/919778068118?text=Hi%20%26%20bye%0AName%3A%20A");
   });
 });

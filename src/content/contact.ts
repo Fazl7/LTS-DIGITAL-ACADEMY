@@ -4,11 +4,16 @@
  * WhatsApp and every website lead; the UAE helpdesk serves Gulf learners.
  */
 
-/** Kerala helpdesk: calls and WhatsApp. All leads go here. */
-export const WHATSAPP_NUMBER = "917356532232";
-export const WHATSAPP_DISPLAY = "+91 73565 32232";
-export const PHONE_DISPLAY = "+91 73565 32232";
-export const PHONE_TEL = "+917356532232";
+/** Kerala helpdesk: calls and WhatsApp. All leads go here. The ONE place the
+ * main number lives; every other format is derived from these digits. */
+const MAIN_DIGITS = "919778068118";
+/** wa.me form: digits only. */
+export const WHATSAPP_NUMBER = MAIN_DIGITS;
+/** tel: form. */
+export const PHONE_TEL = `+${MAIN_DIGITS}`;
+/** Shown to people. */
+export const PHONE_DISPLAY = "+91 97780 68118";
+export const WHATSAPP_DISPLAY = PHONE_DISPLAY;
 
 /** UAE helpdesk: calls and WhatsApp. */
 export const UAE_WHATSAPP_NUMBER = "971502125961";

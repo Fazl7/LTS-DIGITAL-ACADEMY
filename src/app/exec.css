@@ -394,13 +394,6 @@ html.motion:not([data-lite]) .x-float-3 { animation-delay: 5.4s, 6.2s; }
 @media (max-width: 40rem) { .x-orbit { width: 380px; height: 380px; margin: -190px 0 0 -190px; } }
 html.motion:not([data-lite]) .x-orbit { animation: x-spin 40s linear infinite; }
 @keyframes x-spin { to { transform: rotate(360deg); } }
-.x-scroll-cue { display: none; }
-@media (min-width: 64rem) {
-  .x-scroll-cue { position: absolute; left: 50%; bottom: 2rem; display: block; width: 26px; height: 42px; margin-left: -13px; border: 1.5px solid rgb(255 255 255 / 0.35); border-radius: 14px; }
-  .x-scroll-cue i { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--white); }
-  html.motion:not([data-lite]) .x-scroll-cue i { animation: x-cue 1.8s var(--ease) infinite; }
-}
-@keyframes x-cue { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
 
 /* hero load-in (CSS only, no JS needed; html.motion is set before first paint) */
 html.motion:not([data-lite]) .x-hero .x-word > span { display: inline-block; animation: x-word 1.1s var(--ease) both; animation-delay: calc(180ms + var(--i) * 70ms); }
@@ -805,7 +798,7 @@ html[data-theme="dark"] .x-form-card .btn-primary { background: var(--lav-soft);
 .x-foot-cta-h:lang(ml), :lang(ml) .x-foot-cta-h { font-size: clamp(1.6rem, 4.5vw, 2.75rem); line-height: 1.3; letter-spacing: 0; }
 .x-foot-grid { display: grid; gap: 2.5rem; padding-block: clamp(2.5rem, 6vw, 4rem); }
 @media (min-width: 40rem) { .x-foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 64rem) { .x-foot-grid { grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 3rem; } }
+@media (min-width: 64rem) { .x-foot-grid { grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr)); gap: 2.5rem; } }
 .x-foot-brand p { margin-top: 1.25rem; max-width: 22rem; color: var(--mist); }
 .x-foot-brand address { display: grid; gap: 0.4rem; margin-top: 1.5rem; font-style: normal; }
 .x-foot-brand address a { color: var(--white); text-decoration: none; opacity: 0.85; width: fit-content; }

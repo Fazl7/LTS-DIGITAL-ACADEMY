@@ -23,7 +23,7 @@ test.describe("enquiry forms open WhatsApp", () => {
     const [popup] = await Promise.all([page.waitForEvent("popup"), form.getByRole("button", { name: "Request my demo class" }).click()]);
     const url = new URL(popup.url());
     expect(url.host).toBe("wa.me");
-    expect(url.pathname).toBe("/917356532232");
+    expect(url.pathname).toBe("/919778068118");
     const text = url.searchParams.get("text")!;
     expect(text).toContain("free demo class");
     expect(text).toContain("Name: Asha");
@@ -85,7 +85,7 @@ test.describe("with JavaScript off", () => {
     });
     const form = await fillDemo(page, "9895572077");
     await form.getByRole("button", { name: "Request my demo class" }).click();
-    await expect.poll(() => target).toContain("https://wa.me/917356532232?text=");
+    await expect.poll(() => target).toContain("https://wa.me/919778068118?text=");
     expect(decodeURIComponent(target)).toContain("Name: Asha");
   });
   test("mistakes come back from the server with the typing kept", async ({ page }) => {

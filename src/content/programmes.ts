@@ -78,7 +78,7 @@ const DOCS_NOTE: L10n = {
   en: "Scanned copies (JPG) are enough. Your coordinator tells you where to send them; you never upload documents on this website.",
   ml: "സ്കാൻ ചെയ്ത പകർപ്പുകൾ (JPG) മതി. എവിടെ അയക്കണമെന്ന് കോർഡിനേറ്റർ പറഞ്ഞുതരും; ഈ വെബ്സൈറ്റിൽ ഒന്നും അപ്‌ലോഡ് ചെയ്യേണ്ടതില്ല.",
 };
-export { DOCS_NOTE };
+export { DOCS_NOTE, DEGREE_DOCUMENTS };
 
 const SEM = (n: number) => `Semester ${["I", "II", "III", "IV", "V", "VI"][n - 1]}`;
 

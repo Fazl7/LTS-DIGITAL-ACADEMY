@@ -22,35 +22,46 @@ function watch(page: Page) {
   return problems;
 }
 
-test("home courses carousel fits the requested screen widths", async ({ page }) => {
+test("home courses band: four pills, evenly spaced, fits every screen width", async ({ page }) => {
   await page.goto("/");
   const carousel = page.getByRole("region", { name: "Courses available at Live to Smile Digital Academy" });
   await expect(carousel).toBeVisible();
   const accessibleSets = carousel.locator(".x-auto-marquee-set:not(.x-auto-marquee-set--duplicate)");
   const duplicateSets = carousel.locator(".x-auto-marquee-set--duplicate");
-  await expect(accessibleSets).toHaveCount(3);
-  await expect(duplicateSets).toHaveCount(3);
-  for (let i = 0; i < 3; i++) await expect(duplicateSets.nth(i)).toHaveAttribute("aria-hidden", "true");
-  await expect(carousel.locator(".x-auto-marquee-row:visible .x-auto-marquee-set:not(.x-auto-marquee-set--duplicate) .x-course-card")).toHaveCount(28);
+  await expect(accessibleSets).toHaveCount(1);
+  await expect(duplicateSets).toHaveCount(1);
+  await expect(duplicateSets.first()).toHaveAttribute("aria-hidden", "true");
+  // Only the first copy of the four pills is read out and focusable; the rest are decoration.
+  const pills = accessibleSets.first().locator(".x-course-pill");
+  await expect(pills).toHaveCount(16);
+  const focusable = accessibleSets.first().locator(".x-course-pill:not([data-repeat])");
+  await expect(focusable).toHaveCount(4);
+  const hrefs = await focusable.evaluateAll((els) => els.map((e) => e.getAttribute("href")));
+  expect(hrefs).toEqual(["/courses/10th", "/courses/plus-two", "/courses/degree", "/courses/pg"]);
+  await expect(accessibleSets.first().locator(".x-course-pill[data-repeat]:not([tabindex='-1'])")).toHaveCount(0);
 
   for (const width of [360, 390, 440, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     const layout = await carousel.evaluate((region) => {
-      const visibleRow = region.querySelector<HTMLElement>(window.innerWidth < 768 ? ".x-auto-marquee-row--mobile" : ".x-auto-marquee-row--desktop");
-      const track = visibleRow?.querySelector<HTMLElement>(".x-auto-marquee-track");
-      const card = visibleRow?.querySelector<HTMLElement>(".x-course-card");
-      if (!track || !card) throw new Error("Course marquee track or first card is missing");
+      const set = region.querySelector<HTMLElement>(".x-auto-marquee-set");
+      const track = region.querySelector<HTMLElement>(".x-auto-marquee-track");
+      const first = set?.querySelector<HTMLElement>(".x-course-pill");
+      if (!set || !track || !first) throw new Error("Course marquee track or first pill is missing");
+      const cs = getComputedStyle(set);
       return {
         pageOverflow: document.documentElement.scrollWidth - window.innerWidth,
-        cardWidth: card.getBoundingClientRect().width,
+        pillHeight: first.getBoundingClientRect().height,
+        gap: parseFloat(cs.columnGap),
+        seam: parseFloat(cs.paddingRight),
         animation: getComputedStyle(track).animationName,
       };
     });
-
     expect(layout.pageOverflow, `page overflow at ${width}px`).toBeLessThanOrEqual(0);
     expect(layout.animation).toBe("x-auto-marquee");
-    const expectedCardWidth = width < 768 ? Math.min(320, Math.max(260, width * 0.78)) : 340;
-    expect(Math.abs(layout.cardWidth - expectedCardWidth), `card width at ${width}px`).toBeLessThan(1);
+    expect(layout.pillHeight, `pill height at ${width}px`).toBeGreaterThanOrEqual(56);
+    expect(layout.pillHeight, `pill height at ${width}px`).toBeLessThanOrEqual(72);
+    expect(layout.gap, `gap at ${width}px`).toBeGreaterThanOrEqual(20);
+    expect(Math.abs(layout.seam - layout.gap), `seam equals gap at ${width}px`).toBeLessThan(0.5);
   }
 
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -58,16 +69,19 @@ test("home courses carousel fits the requested screen widths", async ({ page }) 
     const marquee = region as HTMLElement;
     const track = region.querySelector<HTMLElement>(".x-auto-marquee-track");
     const duplicate = region.querySelector<HTMLElement>(".x-auto-marquee-set--duplicate");
-    if (!marquee || !track || !duplicate) throw new Error("Course marquee controls are missing");
+    const repeat = region.querySelector<HTMLElement>(".x-course-pill[data-repeat]");
+    if (!marquee || !track || !duplicate || !repeat) throw new Error("Course marquee controls are missing");
     return {
       animation: getComputedStyle(track).animationName,
       duplicateDisplay: getComputedStyle(duplicate).display,
-      overflowX: getComputedStyle(marquee).overflowX,
+      repeatDisplay: getComputedStyle(repeat).display,
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
     };
   });
   expect(reducedMotion.animation).toBe("none");
   expect(reducedMotion.duplicateDisplay).toBe("none");
-  expect(reducedMotion.overflowX).toBe("auto");
+  expect(reducedMotion.repeatDisplay).toBe("none");
+  expect(reducedMotion.overflow).toBeLessThanOrEqual(0);
 });
 
 for (const path of PAGES) {

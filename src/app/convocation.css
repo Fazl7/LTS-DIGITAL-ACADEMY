@@ -251,8 +251,6 @@ html[data-skin="convocation"]:lang(ml) .x-hero-stats span:not([data-count]) { te
 html[data-skin="convocation"] .x-phone { background: rgb(255 255 255 / 0.05); border-color: rgb(230 193 74 / 0.18); backdrop-filter: none; -webkit-backdrop-filter: none; }
 html[data-skin="convocation"] .x-typing { background: rgb(230 193 74 / 0.22); }
 html[data-skin="convocation"] .x-float { border-radius: 20px; }
-html[data-skin="convocation"] .x-scroll-cue { border-color: rgb(230 193 74 / 0.5); }
-html[data-skin="convocation"] .x-scroll-cue i { background: var(--yellow); }
 html[data-skin="convocation"] .x-hero :is(.x-crumbs, .crumbs) a { color: var(--yellow); }
 html[data-skin="convocation"] .x-facts { background: var(--glass-line); }
 html[data-skin="convocation"] .x-facts > div { background: rgb(14 13 12 / 0.55); }
@@ -281,12 +279,14 @@ html[data-skin="convocation"] .x-unis { background: var(--bg); border-bottom-col
 html[data-skin="convocation"] .x-unis-label { color: var(--muted); }
 html[data-skin="convocation"] .x-uni-logo { border-radius: 14px; box-shadow: none; }
 
-/* ---------------- shared auto-marquee and home courses ---------------- */
-.x-courses { width: 100%; min-width: 0; margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: clamp(2rem, 4vw, 3rem); padding-bottom: clamp(1.5rem, 3vw, 2.5rem); border-top: 1px solid color-mix(in srgb, var(--yellow) 18%, transparent); background: var(--ink-0); color: var(--white); }
-.x-courses-heading { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
-.x-courses-heading .x-kicker { color: var(--yellow); }
-html[data-skin="convocation"] .x-courses-heading .x-title { max-width: 18ch; margin-top: 0.65rem; font-size: clamp(1.65rem, 2.7vw, 2.6rem); line-height: 1.2; }
-html[data-skin="convocation"]:lang(ml) .x-courses-heading .x-title { font-size: clamp(1.4rem, 1rem + 1.75vw, 2.25rem); line-height: 1.45; }
+/* ---------------- shared auto-marquee and home courses band ---------------- */
+/* A slim black band: four serif pills (10th, Plus Two, Degree, PG) rolling by. */
+/* Stacked at every width: eyebrow in the container, marquee full-bleed under it.
+   (Own class: .x-courses is the programme page's course grid in exec.css.) */
+.x-courses-band { display: block; width: 100%; min-width: 0; padding-block: clamp(1.25rem, 1rem + 1.5vw, 2.5rem); background: var(--ink-0); color: var(--white); }
+.x-courses-band > .x-auto-marquee { width: 100%; max-width: none; }
+.x-courses-eyebrow { margin-block: 0 0.75rem; text-align: start; color: var(--yellow); font: 600 0.72rem/1.4 var(--font-text); letter-spacing: 0.14em; text-transform: uppercase; }
+.x-courses-eyebrow:lang(ml) { font-size: 0.82rem; letter-spacing: 0.01em; text-transform: none; }
 .x-auto-marquee {
   display: grid; width: 100%; min-width: 0; gap: clamp(1rem, 2.5vw, 1.75rem); overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, var(--on-yellow) 4%, var(--on-yellow) 96%, transparent);
@@ -298,33 +298,28 @@ html[data-skin="convocation"]:lang(ml) .x-courses-heading .x-title { font-size: 
 .x-auto-marquee-set { display: flex; flex: 0 0 auto; align-items: stretch; gap: 1rem; padding-right: 1rem; }
 .x-auto-marquee-set--duplicate { pointer-events: none; }
 .x-auto-marquee-row--mobile { display: none; }
-.x-auto-marquee--courses .x-auto-marquee-track { animation-duration: 110s; }
+.x-auto-marquee--courses .x-auto-marquee-row { padding-block: 0.3rem; }
+/* the same space between every pill and at the loop seam (padding-right = gap) */
+.x-auto-marquee--courses .x-auto-marquee-set { --pill-gap: clamp(1.25rem, 1rem + 1.5vw, 2.5rem); gap: var(--pill-gap); padding-right: var(--pill-gap); }
+.x-auto-marquee--courses .x-auto-marquee-track { animation-duration: 48s; }
 .x-auto-marquee--photos .x-auto-marquee-track { animation-duration: 28s; }
-.x-course-card {
-  display: flex; flex: 0 0 clamp(260px, 78vw, 320px); flex-direction: column; gap: 0.7rem; min-width: 0; padding: clamp(1.15rem, 2vw, 1.5rem);
-  border: 1px solid var(--glass-line); border-radius: var(--r-lg); background: var(--ink-0); color: var(--white); box-shadow: var(--sh-1);
+.x-course-pill {
+  display: inline-flex; flex: none; align-items: center; gap: 0.7rem;
+  min-height: clamp(56px, 4.5vw, 72px); padding: 0 clamp(1.75rem, 1.2rem + 1.8vw, 2.6rem);
+  border: 1.5px solid transparent; border-radius: 999px; text-decoration: none; white-space: nowrap;
+  font-family: var(--font-display); font-weight: 500; font-optical-sizing: auto; font-size: clamp(1.35rem, 1rem + 1.2vw, 1.9rem); line-height: 1;
+  transition: transform 0.2s var(--ease);
 }
-.x-course-level { align-self: flex-start; padding: 0.3rem 0.65rem; border-radius: 999px; background: var(--yellow); color: var(--on-yellow); font-size: 0.68rem; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; }
-.x-course-card h3 { margin: 0; color: inherit; font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 600; line-height: 1.2; }
-.x-course-university { margin: 0; color: inherit; font-size: 0.86rem; line-height: 1.4; overflow-wrap: anywhere; }
-.x-course-tagline { display: -webkit-box; overflow: hidden; margin: 0; color: inherit; font-size: 0.82rem; line-height: 1.45; opacity: 0.88; -webkit-box-orient: vertical; -webkit-line-clamp: 1; }
-.x-course-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
-.x-course-duration { color: inherit; font-size: 0.8rem; font-weight: 600; }
-.x-course-link { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 0.4rem; padding: 0.45rem 0.7rem; border-radius: 999px; background: var(--on-yellow); color: var(--yellow); font-size: 0.85rem; font-weight: 700; white-space: nowrap; }
-.x-course-card:nth-child(3n + 1) { border-color: var(--on-yellow); background: var(--yellow); color: var(--on-yellow); }
-.x-course-card:nth-child(3n + 1) .x-course-level { background: var(--on-yellow); color: var(--yellow); }
-.x-course-card:nth-child(3n + 2) { border-color: var(--glass-line); background: var(--ink-0); color: var(--white); }
-.x-course-card:nth-child(3n + 2) .x-course-level { background: var(--yellow); color: var(--on-yellow); }
-.x-course-card:nth-child(3n + 2) .x-course-link { padding: 0; background: none; color: var(--yellow); }
-.x-course-card:nth-child(3n + 3) { border: 1px solid var(--ink-0); background: var(--convo-red); color: var(--white); box-shadow: 0 0 0 1px var(--ink-0), var(--sh-1); }
-.x-course-card:nth-child(3n + 3) .x-course-level { background: var(--ink-0); color: var(--yellow); }
-.x-course-card:nth-child(3n + 3) .x-course-link { padding: 0; background: none; color: var(--yellow); }
-.x-course-card:nth-child(3n + 1) .x-course-university,
-.x-course-card:nth-child(3n + 1) .x-course-tagline { color: var(--on-yellow-2); opacity: 1; }
-.x-course-card:focus-within { outline: 2px solid var(--yellow); outline-offset: 3px; }
-@media (min-width: 48rem) {
-  .x-course-card { flex-basis: 340px; }
-}
+.x-course-pill:lang(ml) { font-weight: 600; font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.45rem); }
+.x-course-pill-arrow { font-family: var(--font-text); font-size: 0.6em; font-weight: 600; }
+/* yellow, black, red, black: no two same-colour pills touch, even at the seam
+   (each half holds a multiple of four, so it ends on black and the next starts yellow).
+   Black pills always carry a yellow rim on the black band. */
+.x-course-pill:nth-child(4n + 1) { background: var(--yellow); color: var(--on-yellow); }
+.x-course-pill:nth-child(2n) { background: var(--ink-0); color: var(--yellow); border-color: var(--yellow); }
+.x-course-pill:nth-child(4n + 3) { background: var(--convo-red); color: var(--white); }
+.x-course-pill:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+@media (hover: hover) { .x-course-pill:hover { transform: translateY(-2px); } }
 @keyframes x-auto-marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
@@ -337,13 +332,16 @@ html[data-skin="convocation"]:lang(ml) .x-courses-heading .x-title { font-size: 
   .x-auto-marquee-row { overflow: visible; }
   .x-auto-marquee-track { animation: none; }
   .x-auto-marquee-set--duplicate { display: none; }
+  /* courses: the four pills once, wrapped and centred; nothing to swipe */
+  .x-auto-marquee--courses { overflow: visible; }
+  .x-auto-marquee--courses .x-auto-marquee-track { width: auto; }
+  .x-auto-marquee--courses .x-auto-marquee-set { flex: 1 1 auto; flex-wrap: wrap; justify-content: center; padding-inline: 1rem; }
+  .x-course-pill[data-repeat] { display: none; }
+  .x-course-pill { transition: none; }
 }
 @media (max-width: 47.99rem) {
   .x-auto-marquee-row--mobile { display: block; }
   .x-auto-marquee-row--desktop { display: none; }
-}
-@media (min-width: 64rem) {
-  .x-courses { margin-top: 0; padding-bottom: clamp(6.5rem, 8vw, 7.5rem); }
 }
 
 /* ---------------- "Spread Smile" ribbon ---------------- */
@@ -1028,3 +1026,164 @@ html[data-skin="convocation"] .x-quotes > li:nth-child(3n + 3) .x-quote small {
   background: none;
   color: inherit;
 }
+
+/* =========================================================================
+   SECTION SURFACES: red, black and yellow, equal partners.
+   A section declares its colour once with data-surface="red|black|yellow"
+   (the home page sets them all in one place). Each surface sets
+   --section-bg / --section-fg; the section after it learns its colour as
+   --prev-bg and opens with a soft gradient bridge from that colour, so the
+   page flows instead of stopping at hard lines. Only the three brand
+   tokens are used: red = --maroon (the hero's red; yellow on it 8.2:1,
+   muted text 5.7:1), black = --ink-0, yellow = --yellow. Static gradients
+   only: no motion, no layout shift.
+   ========================================================================= */
+html[data-skin="convocation"] {
+  --surface-bridge: clamp(80px, 6vw, 120px); /* red <-> black soft fade: short */
+  --surface-divider: clamp(40px, 4vw + 1rem, 80px); /* any yellow boundary: hard curved edge */
+}
+html[data-skin="convocation"] [data-surface="red"] { --section-bg: var(--maroon); --section-fg: var(--white); --text-2: var(--muted); }
+html[data-skin="convocation"] [data-surface="black"] { --section-bg: var(--ink-0); --section-fg: var(--white); --text-2: var(--muted); }
+html[data-skin="convocation"] [data-surface="yellow"] {
+  --section-bg: var(--yellow); --section-fg: var(--on-yellow);
+  --text: var(--on-yellow); --text-2: var(--on-yellow-2); --mist: var(--on-yellow-2);
+  --lav-ink: var(--maroon); --sand-ink: var(--maroon); --line-x: rgb(0 0 0 / 0.14); --focus: var(--on-yellow);
+}
+
+/* what came before: one rule per colour (the tilted ribbon is skipped over) */
+html[data-skin="convocation"] :is([data-surface="red"] + *, [data-surface="red"] + .x-ribbon + *) { --prev-bg: var(--maroon); }
+html[data-skin="convocation"] :is([data-surface="black"] + *, [data-surface="black"] + .x-ribbon + *) { --prev-bg: var(--ink-0); }
+html[data-skin="convocation"] :is([data-surface="yellow"] + *, [data-surface="yellow"] + .x-ribbon + *) { --prev-bg: var(--yellow); }
+/* the hero ends on its black courses band, so the next section starts from black */
+html[data-skin="convocation"] .x-hero:has(> .x-courses-band) + * { --prev-bg: var(--ink-0); }
+/* the footer sits outside <main>: read the last section of the page */
+html[data-skin="convocation"] main:has(> .x-page > [data-surface="red"]:last-child) ~ .x-footer { --prev-bg: var(--maroon); }
+html[data-skin="convocation"] main:has(> .x-page > [data-surface="black"]:last-child) ~ .x-footer { --prev-bg: var(--ink-0); }
+html[data-skin="convocation"] main:has(> .x-page > [data-surface="yellow"]:last-child) ~ .x-footer { --prev-bg: var(--yellow); }
+
+/* paint: the bridge, then the section's own colour */
+html[data-skin="convocation"] .x-page > [data-surface],
+html[data-skin="convocation"] .x-footer[data-surface] {
+  background: linear-gradient(to bottom, var(--prev-bg, var(--section-bg)), var(--section-bg) var(--surface-bridge)) var(--section-bg);
+  color: var(--section-fg);
+}
+html[data-skin="convocation"] .x-page > [data-surface="yellow"] { color: var(--text); }
+
+/* Yellow boundaries: a gradient between black (or red) and yellow passes through
+   a muddy olive, so they get a hard edge instead: the section is flat and its top
+   carries a curved divider in the previous section's colour, so the new colour
+   rises into the old one. Fill is a brand token; the SVG is only the mask shape. */
+html[data-skin="convocation"] :is(.x-page > [data-surface="yellow"], .x-footer[data-surface="yellow"]),
+html[data-skin="convocation"] .x-page > :is([data-surface="yellow"] + [data-surface], [data-surface="yellow"] + .x-ribbon + [data-surface]),
+html[data-skin="convocation"] main:has(> .x-page > [data-surface="yellow"]:last-child) ~ .x-footer[data-surface] {
+  position: relative; background: var(--section-bg);
+}
+html[data-skin="convocation"] :is(.x-page > [data-surface="yellow"], .x-footer[data-surface="yellow"])::before,
+html[data-skin="convocation"] .x-page > :is([data-surface="yellow"] + [data-surface], [data-surface="yellow"] + .x-ribbon + [data-surface])::before,
+html[data-skin="convocation"] main:has(> .x-page > [data-surface="yellow"]:last-child) ~ .x-footer[data-surface]::before {
+  content: ""; position: absolute; inset-inline: 0; top: -1px; height: var(--surface-divider);
+  background: var(--prev-bg, transparent); pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V80C1080 0 360 0 0 80Z'/%3E%3C/svg%3E") top / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V80C1080 0 360 0 0 80Z'/%3E%3C/svg%3E") top / 100% 100% no-repeat;
+}
+html[data-skin="convocation"] main:has(> .x-page > [data-surface]:last-child) ~ .x-footer { padding-top: calc(max(var(--surface-bridge), var(--surface-divider)) + 1rem); }
+
+/* yellow surfaces: ink type, maroon accents */
+html[data-skin="convocation"] [data-surface="yellow"] .x-em { color: var(--maroon); }
+html[data-skin="convocation"] [data-surface="yellow"] .x-kicker { color: var(--on-yellow); }
+html[data-skin="convocation"] [data-surface="yellow"] .x-kicker-dot { background: var(--maroon); box-shadow: none; }
+/* a yellow fees block on a yellow section is no card at all: let it sit flat */
+html[data-skin="convocation"] [data-surface="yellow"] .x-fees { background: transparent; border: 0; padding-inline: 0; }
+
+/* hero → courses band: the red hero fades to black just above the band */
+/* the band follows the stats closely: no full-viewport stretch, no auto margin;
+   the gap above it is exactly the short fade (decorations stay as they are) */
+html[data-skin="convocation"] .x-hero:has(> .x-courses-band) { padding-bottom: 0; min-height: 0; }
+html[data-skin="convocation"] .x-hero > .x-courses-band { position: relative; margin-top: var(--surface-bridge); }
+html[data-skin="convocation"] .x-hero > .x-courses-band::before {
+  content: ""; position: absolute; inset-inline: 0; bottom: 100%; height: var(--surface-bridge);
+  background: linear-gradient(to bottom, transparent, var(--ink-0)); pointer-events: none;
+}
+
+/* the logo strip is slim: give its label room below the bridge */
+html[data-skin="convocation"] .x-unis[data-surface] { padding-top: calc(var(--surface-bridge) + 0.5rem); border-bottom: 0; }
+html[data-skin="convocation"] .x-unis[data-surface="yellow"] { padding-top: calc(var(--surface-divider) + 0.75rem); }
+html[data-skin="convocation"] .x-unis[data-surface="yellow"] .x-unis-label { color: var(--on-yellow-2); }
+
+/* never a card on its own colour without a rim */
+html[data-skin="convocation"] [data-surface="red"] .x-bento .x-spot:nth-child(3n + 3),
+html[data-skin="convocation"] [data-surface="red"] .x-batch-list .x-batch:nth-child(3n + 3),
+html[data-skin="convocation"] [data-surface="red"] .x-quotes > li:nth-child(3n + 3) .x-quote { border-color: var(--yellow); box-shadow: none; }
+html[data-skin="convocation"] [data-surface="black"] .x-bento .x-spot:nth-child(3n + 2),
+html[data-skin="convocation"] [data-surface="black"] .x-batch-list .x-batch:nth-child(3n + 2),
+html[data-skin="convocation"] [data-surface="black"] .x-quotes > li:nth-child(3n + 2) .x-quote,
+html[data-skin="convocation"] [data-surface="black"] .x-glass { border-color: color-mix(in srgb, var(--yellow) 45%, transparent); }
+
+/* =========================================================================
+   LEVEL PAGES (/courses/10th, plus-two, degree, pg): LevelPage.tsx.
+   Surfaces come from data-surface (above); only brand tokens. Cards are
+   outlined in the text colour, so none sits on its own colour unmarked.
+   ========================================================================= */
+html[data-skin="convocation"] .x-lv-hero { padding-top: calc(clamp(5.5rem, 4rem + 6vw, 9rem) + 2rem); padding-bottom: clamp(3.5rem, 2rem + 6vw, 6.5rem); }
+html[data-skin="convocation"] .x-lv-h1 { font-size: clamp(2.6rem, 1.6rem + 5vw, 5.25rem); line-height: 1.02; }
+html[data-skin="convocation"] .x-lv-hero .x-lead { max-width: 38rem; }
+/* the fixed header is white type: over a yellow hero it starts solid ink */
+html[data-skin="convocation"] body:has(.x-lv-hero[data-surface="yellow"]) .x-header:not(.is-solid) { background: var(--ink-0); }
+html[data-skin="convocation"] .x-lv .x-cta-row { margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.25rem); }
+html[data-skin="convocation"] .x-lv-cta { margin-top: clamp(2rem, 1.5rem + 2vw, 3rem); }
+html[data-skin="convocation"] .x-lv .x-title { color: var(--section-fg); }
+/* small text on red is white, never yellow */
+html[data-skin="convocation"] .x-lv[data-surface="red"] .x-kicker { color: var(--white); }
+html[data-skin="convocation"] .x-lv[data-surface="red"] .x-kicker-dot { background: var(--white); }
+/* on yellow: ink buttons */
+html[data-skin="convocation"] .x-lv[data-surface="yellow"] .x-btn-primary { background: var(--on-yellow); color: var(--white) !important; }
+html[data-skin="convocation"] .x-lv[data-surface="yellow"] .x-btn-primary::before { background: var(--maroon); }
+html[data-skin="convocation"] .x-lv[data-surface="yellow"] .x-btn-primary .x-btn-icon { background: var(--yellow); color: var(--on-yellow); }
+
+html[data-skin="convocation"] .x-lv-points { display: grid; gap: clamp(0.9rem, 0.6rem + 1vw, 1.25rem); max-width: 48rem; margin: 0; padding: 0; list-style: none; }
+html[data-skin="convocation"] .x-lv-points > li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.85rem; align-items: start; font-size: clamp(1.02rem, 0.95rem + 0.3vw, 1.15rem); line-height: 1.55; }
+html[data-skin="convocation"] .x-lv-tick { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; margin-top: 0.1rem; border: 1.5px solid currentColor; border-radius: 50%; }
+html[data-skin="convocation"] .x-lv-tick svg { width: 0.9rem; height: 0.9rem; }
+html[data-skin="convocation"] .x-lv-src { display: block; margin-top: 0.3rem; overflow-wrap: anywhere; }
+
+html[data-skin="convocation"] .x-lv-card { min-width: 0; padding: clamp(1.1rem, 0.8rem + 1vw, 1.5rem); border: 1.5px solid color-mix(in srgb, currentColor 32%, transparent); border-radius: 1.1rem; background: transparent; }
+html[data-skin="convocation"] .x-lv-card h3 { margin: 0; font-family: var(--font-display); font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem); line-height: 1.25; }
+html[data-skin="convocation"] .x-lv-courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: clamp(1rem, 0.75rem + 1vw, 1.5rem); margin: 0; padding: 0; list-style: none; }
+html[data-skin="convocation"] .x-lv-courses .x-small { margin: 0.35rem 0 1rem; }
+html[data-skin="convocation"] .x-lv-ask { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+html[data-skin="convocation"] .x-lv-ask .x-wa { width: 1.15rem; height: 1.15rem; fill: currentColor; }
+html[data-skin="convocation"] .x-lv-docs { max-width: 48rem; margin-top: clamp(2rem, 1.5rem + 2vw, 3rem); }
+html[data-skin="convocation"] .x-lv-docs ul { margin: 0.75rem 0; padding-left: 1.2rem; line-height: 1.7; }
+html[data-skin="convocation"] .x-lv-docs a { color: inherit; font-weight: 600; text-underline-offset: 0.2em; }
+
+html[data-skin="convocation"] .x-lv-steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: clamp(1.5rem, 1rem + 2vw, 2.5rem); margin: 0; padding: 0; list-style: none; }
+html[data-skin="convocation"] .x-lv-steps h3 { margin: 0.35rem 0 0.4rem; font-family: var(--font-display); font-size: 1.25rem; }
+html[data-skin="convocation"] .x-lv-steps p { margin: 0; color: var(--text-2); line-height: 1.55; }
+html[data-skin="convocation"] .x-lv-n { font: 600 0.8rem/1 var(--font-text); letter-spacing: 0.12em; color: var(--text-2); }
+
+html[data-skin="convocation"] .x-lv-quotes { margin: 0; padding: 0; list-style: none; }
+
+html[data-skin="convocation"] .x-lv-path { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.5rem, 0.25rem + 1vw, 1rem); margin: 0; padding: 0; list-style: none; counter-reset: lv; }
+html[data-skin="convocation"] .x-lv-path > li > * {
+  display: flex; flex-direction: column; justify-content: center; gap: 0.3rem; min-height: 5.5rem; height: 100%; padding: 1rem;
+  border: 1.5px solid color-mix(in srgb, currentColor 32%, transparent); border-radius: 1rem; color: inherit; text-decoration: none;
+}
+html[data-skin="convocation"] .x-lv-path b { font-family: var(--font-display); font-size: clamp(1.15rem, 1rem + 0.8vw, 1.6rem); font-weight: 600; }
+html[data-skin="convocation"] .x-lv-path small { font-size: 0.85rem; color: var(--text-2); }
+html[data-skin="convocation"] .x-lv-path a:hover { border-color: currentColor; }
+html[data-skin="convocation"] .x-lv-path .is-here > * { border-color: currentColor; border-width: 2.5px; }
+@media (max-width: 40rem) { html[data-skin="convocation"] .x-lv-path { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+html[data-skin="convocation"] .x-lv-end .x-wrap { text-align: center; }
+html[data-skin="convocation"] .x-lv-end .x-lead { margin-inline: auto; }
+html[data-skin="convocation"] .x-lv-end .x-cta-row { justify-content: center; }
+html[data-skin="convocation"] .x-lv .x-cta-row:has(.x-lv-ask) { align-items: center; gap: 1rem 1.5rem; }
+
+/* footer: brand + four link columns on desktop, two on tablet, one on phones */
+@media (min-width: 64rem) { html[data-skin="convocation"] .x-foot-grid { grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr)); gap: 2.5rem; } }
+html[data-skin="convocation"] .x-foot-col ul { gap: 0.1rem; margin: 0; padding: 0; list-style: none; }
+html[data-skin="convocation"] .x-foot-col a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.25rem 0; line-height: 1.35; }
+/* keep the last links clear of the floating WhatsApp / Call buttons (right) and the AI pill (left) */
+@media (min-width: 48rem) { html[data-skin="convocation"] .x-footer { padding-bottom: calc(58px + 2.5rem); } }
+html[data-skin="convocation"] .x-lv-points a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+html[data-skin="convocation"] .x-lv-tick .x-wa { width: 0.95rem; height: 0.95rem; fill: currentColor; }

@@ -4,6 +4,7 @@
  * 27 pages in spec v2 §3/§8, plus the share page (noindex) and articles.
  */
 import { PROGRAMME_SLUGS } from "./programmes";
+import { LEVEL_SLUGS } from "./levels";
 
 export const STATIC_ROUTES = [
   "/",
@@ -15,6 +16,7 @@ export const STATIC_ROUTES = [
   "/contact",
   "/courses",
   ...PROGRAMME_SLUGS.map((s) => `/courses/${s}`),
+  ...LEVEL_SLUGS.map((s) => `/courses/${s}`),
   "/fees",
   "/free-demo-class",
   "/resources",

@@ -11,6 +11,7 @@ import { BODY_IDS, bodies, LOGO_SIZE } from "@/content/bodies";
 import { siteCopy } from "@/content/copy/site";
 import { ADDRESS, EMAIL, MAP_URL, PHONE_DISPLAY, PHONE_TEL, SOCIAL, UAE_DISPLAY, UAE_TEL, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from "@/content/contact";
 import { PROGRAMME_SLUGS } from "@/content/programmes";
+import { LEVEL_SLUGS, LEVELS } from "@/content/levels";
 import { localePath, type Lang } from "@/i18n/config";
 import type { Photo, Story } from "@/lib/trust/types";
 import { Gap, whatsappHref } from "@/components/site/ui";
@@ -28,21 +29,27 @@ import type { StudentCount } from "@/lib/trust/types";
 
 const copyOf = (lang: Lang) => EXEC[lang] as ExecCopy;
 
+/** Section colour (convocation.css "section surfaces"): the home page sets one
+ * per section so red, black and yellow take turns and blend at each boundary. */
+export type Surface = "red" | "black" | "yellow";
+
 export function Section({
   id,
   tone = "white",
   children,
   labelledBy,
   className = "",
+  surface,
 }: {
   id?: string;
   tone?: "white" | "paper" | "navy" | "sand" | "lav";
   children: ReactNode;
   labelledBy?: string;
   className?: string;
+  surface?: Surface;
 }) {
   return (
-    <section id={id} className={`x-sec x-sec-${tone} ${className}`} aria-labelledby={labelledBy}>
+    <section id={id} className={`x-sec x-sec-${tone} ${className}`} aria-labelledby={labelledBy} data-surface={surface}>
       <div className="x-wrap">{children}</div>
     </section>
   );
@@ -171,7 +178,7 @@ export function Hero({
   const x = copyOf(lang).hero;
   const loc = lang === "ml" ? "ml-IN" : "en-IN";
   return (
-    <section className="x-hero" aria-labelledby="hero-title">
+    <section className="x-hero" aria-labelledby="hero-title" data-surface="red">
       <div className="x-aurora" aria-hidden="true">
         <i className="x-blob x-blob-1" />
         <i className="x-blob x-blob-2" />
@@ -238,7 +245,6 @@ export function Hero({
           </div>
         </div>
       </div>
-      <CoursesCarousel lang={lang} />
       <div className="x-wrap">
         {count ? (
           <dl className="x-hero-stats" data-reveal style={{ ["--d" as string]: "800ms" }}>
@@ -280,16 +286,15 @@ export function Hero({
           <Gap slot="student-count" />
         )}
       </div>
-      <a className="x-scroll-cue" href="#unis" aria-label={lang === "ml" ? "താഴേക്ക്" : "Scroll down"}>
-        <i />
-      </a>
+      {/* the black courses band closes the red hero; red fades into it */}
+      <CoursesCarousel lang={lang} />
     </section>
   );
 }
 
 /* ---------------- programme logo carousel ---------------- */
 
-export function Unis({ lang }: { lang: Lang }) {
+export function Unis({ lang, surface }: { lang: Lang; surface?: Surface }) {
   const x = copyOf(lang);
   const row = (hidden: boolean) => (
     <ul className="x-marquee-row" aria-hidden={hidden || undefined}>
@@ -308,7 +313,7 @@ export function Unis({ lang }: { lang: Lang }) {
     </ul>
   );
   return (
-    <section id="unis" className="x-unis" aria-label={x.unis}>
+    <section id="unis" className="x-unis" aria-label={x.unis} data-surface={surface}>
       <p className="x-unis-label">{x.unis}</p>
       <div className="x-marquee" tabIndex={0} role="region" aria-label={x.unis}>
         <div className="x-marquee-track">
@@ -322,10 +327,10 @@ export function Unis({ lang }: { lang: Lang }) {
 
 /* ---------------- who it's for: bento with spotlight ---------------- */
 
-export function Who({ lang }: { lang: Lang }) {
+export function Who({ lang, surface }: { lang: Lang; surface?: Surface }) {
   const x = copyOf(lang).who;
   return (
-    <Section id="who" tone="white" labelledBy="who-title">
+    <Section id="who" tone="white" labelledBy="who-title" surface={surface}>
       <div className="x-head">
         <Kicker>{x.kicker}</Kicker>
         <Title id="who-title" a={x.h} hi={x.hi} />
@@ -351,9 +356,9 @@ export function Who({ lang }: { lang: Lang }) {
 
 /* ---------------- journey: sticky scroll story ---------------- */
 
-export function Journey({ lang, steps, kicker, h, hi, id = "how" }: { lang: Lang; steps: { icon: string; t: string; b: string }[]; kicker: string; h: string; hi: string; id?: string }) {
+export function Journey({ lang, steps, kicker, h, hi, id = "how", surface }: { lang: Lang; steps: { icon: string; t: string; b: string }[]; kicker: string; h: string; hi: string; id?: string; surface?: Surface }) {
   return (
-    <section id={id} className="x-sec x-sec-navy x-journey-sec" aria-labelledby={`${id}-title`}>
+    <section id={id} className="x-sec x-sec-navy x-journey-sec" aria-labelledby={`${id}-title`} data-surface={surface}>
       <div className="x-wrap">
         <div className="x-head">
           <Kicker dark>{kicker}</Kicker>
@@ -406,8 +411,10 @@ export function Proof({
   lang,
   count,
   batches,
+  surface,
 }: {
   lang: Lang;
+  surface?: Surface;
   count: {
     count: number;
     graduates?: number | null;
@@ -434,7 +441,7 @@ export function Proof({
     batches > 0 && { n: batches, plus: false, label: x.batches },
   ].filter(Boolean) as { n: number; plus: boolean; label: string }[];
   return (
-    <Section tone="sand" labelledBy="proof-title" className="x-proof-sec">
+    <Section tone="sand" labelledBy="proof-title" className="x-proof-sec" surface={surface}>
       <div className="x-head x-head-center">
         <Kicker>{x.kicker}</Kicker>
         <h2 id="proof-title" className="x-sr">
@@ -467,14 +474,14 @@ export function Proof({
 
 /* ---------------- stories ---------------- */
 
-export function Stories({ lang, stories }: { lang: Lang; stories: Story[] }) {
+export function Stories({ lang, stories, surface }: { lang: Lang; stories: Story[]; surface?: Surface }) {
   const x = copyOf(lang).stories;
   const featuredNames = ["Ummu", "Aysha", "Saleem", "Mohasin"];
   const items = featuredNames.map((name) => stories.find((story) => story.firstName === name && story.quote)).filter((story): story is Story => Boolean(story));
   if (!items.length) return <Gap slot="stories" />;
   const all = lang === "ml" ? "എല്ലാ അനുഭവങ്ങളും" : "See all stories";
   return (
-    <section id="stories" className="x-sec x-sec-paper x-stories" aria-labelledby="stories-title">
+    <section id="stories" className="x-sec x-sec-paper x-stories" aria-labelledby="stories-title" data-surface={surface}>
       <div className="x-wrap">
         <div className="x-head x-head-center">
           <Kicker>{x.kicker}</Kicker>
@@ -508,11 +515,13 @@ export function Convocations({
   photos,
   count,
   limit = 6,
+  surface,
 }: {
   lang: Lang;
   photos: Photo[];
   count: StudentCount | null;
   limit?: number;
+  surface?: Surface;
 }) {
   const list = newestFirst(photos).slice(0, limit);
   if (!list.length) return <Gap slot="convocation-any" />;
@@ -551,7 +560,7 @@ export function Convocations({
   );
   const split = Math.ceil(list.length / 2);
   return (
-    <Section id="convocations" tone="navy" labelledBy="convo-title" className="x-convocations">
+    <Section id="convocations" tone="navy" labelledBy="convo-title" className="x-convocations" surface={surface}>
       <div className="x-head x-head-center">
         <Kicker>{copy.eyebrow}</Kicker>
         <Title id="convo-title" a={copy.title} hi={copy.highlight} />
@@ -572,7 +581,7 @@ export function Convocations({
 
 /* ---------------- fees: message us ---------------- */
 
-export function Fees({ lang, programme }: { lang: Lang; programme?: string }) {
+export function Fees({ lang, programme, surface }: { lang: Lang; programme?: string; surface?: Surface }) {
   const x = copyOf(lang).fees;
   const waText = programme
     ? lang === "ml"
@@ -582,7 +591,7 @@ export function Fees({ lang, programme }: { lang: Lang; programme?: string }) {
       ? "നമസ്കാരം, കോഴ്സ് ഫീസ് അറിയണം."
       : "Hello, I'd like to know the course fees.";
   return (
-    <Section id="fees" tone="white" labelledBy="fees-title">
+    <Section id="fees" tone="white" labelledBy="fees-title" surface={surface}>
       <div className="x-fees" data-reveal>
         <div className="x-fees-copy">
           <Kicker>{x.kicker}</Kicker>
@@ -614,10 +623,10 @@ export function Fees({ lang, programme }: { lang: Lang; programme?: string }) {
 
 /* ---------------- FAQ ---------------- */
 
-export function Faq({ lang, items, kicker, h, hi }: { lang: Lang; items: { q: string; a: string }[]; kicker?: string; h?: string; hi?: string }) {
+export function Faq({ lang, items, kicker, h, hi, surface }: { lang: Lang; items: { q: string; a: string }[]; kicker?: string; h?: string; hi?: string; surface?: Surface }) {
   const x = copyOf(lang).faq;
   return (
-    <Section id="faq" tone="lav" labelledBy="faq-title">
+    <Section id="faq" tone="lav" labelledBy="faq-title" surface={surface}>
       <div className="x-faq-grid">
         <div className="x-head">
           <Kicker>{kicker ?? x.kicker}</Kicker>
@@ -643,12 +652,12 @@ export function Faq({ lang, items, kicker, h, hi }: { lang: Lang; items: { q: st
 
 /* ---------------- contact ---------------- */
 
-export function Contact({ lang }: { lang: Lang }) {
+export function Contact({ lang, surface }: { lang: Lang; surface?: Surface }) {
   const x = copyOf(lang).contact;
   const s = siteCopy[lang];
   const L = (p: string) => localePath(lang, p);
   return (
-    <section id="contact" className="x-sec x-sec-navy x-contact" aria-labelledby="contact-title">
+    <section id="contact" className="x-sec x-sec-navy x-contact" aria-labelledby="contact-title" data-surface={surface}>
       <div className="x-aurora is-soft" aria-hidden="true">
         <i className="x-blob x-blob-1" />
         <i className="x-blob x-blob-3" />
@@ -748,7 +757,7 @@ export function ExecFooter({ lang }: { lang: Lang }) {
     </nav>
   );
   return (
-    <footer className="x-footer">
+    <footer className="x-footer" data-surface="yellow">
       <div className="x-wrap">
         <div className="x-foot-cta" data-reveal>
           <p className="x-foot-cta-h">
@@ -785,7 +794,8 @@ export function ExecFooter({ lang }: { lang: Lang }) {
               ))}
             </ul>
           </div>
-          {col(x.cols.learn, [...PROGRAMME_SLUGS.map((sl): [string, string] => [`/courses/${sl}`, s.programmes[sl]])])}
+          {col(x.cols.learn, LEVEL_SLUGS.map((sl): [string, string] => [`/courses/${sl}`, LEVELS[sl].name[lang]]))}
+          {col(x.cols.unis, PROGRAMME_SLUGS.map((sl): [string, string] => [`/courses/${sl}`, s.programmes[sl]]))}
           {col(x.cols.academy, [
             ["/about", f.about],
             ["/our-team", f.team],
