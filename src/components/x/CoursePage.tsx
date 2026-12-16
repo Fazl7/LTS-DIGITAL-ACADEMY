@@ -15,7 +15,8 @@ import { END_TO_END, METHOD } from "@/content/programmes";
 import { LEVELS } from "@/content/levels";
 import { COURSE_DATA, courseBySlug, coursePath, courseWaText, siteDuration, tr, tx, uniList, type CourseDetail } from "@/content/courses";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
-import { JsonLd, whatsappHref } from "@/components/site/ui";
+import { JsonLd, Sources, whatsappHref } from "@/components/site/ui";
+import { checkedOnLabel } from "@/lib/content/publish";
 import { Icon } from "@/components/v3/art";
 import { Kicker, Title } from "./brand";
 import { StickyWaContext } from "./StickyWaContext";
@@ -23,12 +24,12 @@ import { WaIcon } from "./sections";
 import { Sec, WaBtn, surfaces } from "./LevelPage";
 
 /** Renders text, marking an English fallback on a Malayalam page as English. */
-function T({ v, lang }: { v: L10n; lang: Lang }): ReactNode {
+export function T({ v, lang }: { v: L10n; lang: Lang }): ReactNode {
   const { text, fallback } = tr(v, lang);
   return fallback ? <span lang="en">{text}</span> : text;
 }
 
-function Tick({ children }: { children: ReactNode }) {
+export function Tick({ children }: { children: ReactNode }) {
   return (
     <li>
       <span className="x-lv-tick" aria-hidden="true">
@@ -174,6 +175,16 @@ export function CoursePage({ lang, course }: { lang: Lang; course: CourseDetail 
                   {name}
                   {d ? ` · ${d[lang]}` : ""}
                 </p>
+                {u.note && (
+                  <p className="x-cp-card-note">
+                    <T v={u.note} lang={lang} />
+                  </p>
+                )}
+                {u.source && (
+                  <p className="x-small x-lv-src">
+                    {checkedOnLabel({ lastChecked: u.checkedOn ?? null }, lang)} · <Sources urls={[u.source]} lang={lang} />
+                  </p>
+                )}
                 <a className="x-lv-ask" href={whatsappHref(courseWaText(lang, course, u))} target="_blank" rel="noopener noreferrer">
                   <WaIcon /> {t.askCourse}
                 </a>

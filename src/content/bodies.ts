@@ -13,7 +13,7 @@
  */
 import type { L10n } from "@/i18n/config";
 
-export const BODY_IDS = ["nios", "bosse", "jamia-urdu", "ignou", "jain", "svsu", "sngou", "calicut"] as const;
+export const BODY_IDS = ["nios", "bosse", "jamia-urdu", "ignou", "jain", "svsu", "sngou", "calicut", "andhra"] as const;
 export type BodyId = (typeof BODY_IDS)[number];
 export type Relationship = "study-centre" | "support";
 
@@ -167,6 +167,23 @@ export const bodies: Record<BodyId, Body> = {
     statusSources: ["https://cdoe.uoc.ac.in/"],
     checkedOn: CHECKED,
   },
+  andhra: {
+    id: "andhra",
+    name: { en: "Andhra University, Visakhapatnam", ml: "ആന്ധ്ര യൂണിവേഴ്സിറ്റി, വിശാഖപട്ടണം" },
+    short: "Andhra University",
+    kind: "university",
+    relationship: "support",
+    official: "https://www.andhrauniversity.edu.in/",
+    pages: ["https://www.andhrauniversity.edu.in/colleges/col-ausde.php", "https://andhrauniversity.edu.in/file-desk/cdoe/circulars/Elgibility.pdf"],
+    logo: null,
+    status: {
+      en: "Andhra University was established in 1926 by the Madras University Act and is accredited NAAC A++ (score 3.74, awarded in 2023, valid to 2030). Its Centre for Distance and Online Education lists its distance programmes as entitled by the Distance Education Bureau, UGC.",
+      // Malayalam translation pending review (docs/COURSE-PAGES.md); English shown until then.
+      ml: "Andhra University was established in 1926 by the Madras University Act and is accredited NAAC A++ (score 3.74, awarded in 2023, valid to 2030). Its Centre for Distance and Online Education lists its distance programmes as entitled by the Distance Education Bureau, UGC.",
+    },
+    statusSources: ["https://www.andhrauniversity.edu.in/", "https://andhrauniversity.edu.in/file-desk/cdoe/circulars/Elgibility.pdf"],
+    checkedOn: "2026-12-16",
+  },
 };
 
 /** How we describe our relationship, everywhere it appears. */
@@ -197,4 +214,5 @@ export const LOGO_SIZE: Record<BodyId, [number, number]> = {
   svsu: [515, 96],
   sngou: [95, 96],
   calicut: [282, 54],
+  andhra: [96, 96], // no logo file yet: the name is shown
 };

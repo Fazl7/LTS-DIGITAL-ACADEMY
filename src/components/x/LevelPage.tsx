@@ -14,7 +14,7 @@ import { siteCopy } from "@/content/copy/site";
 import { bodies } from "@/content/bodies";
 import { DEGREE_DOCUMENTS, DOCS_NOTE, END_TO_END, METHOD, programmes } from "@/content/programmes";
 import { LEVEL_SLUGS, LEVELS, levelCourses, levelWaText, type LevelSlug } from "@/content/levels";
-import { COURSE_DATA, courseForCard, coursePath, courseWaText, newOfferings, tr, tx } from "@/content/courses";
+import { COURSE_DATA, boardForCard, boardPath, courseForCard, coursePath, courseWaText, newOfferings, tr, tx } from "@/content/courses";
 import { rules } from "@/lib/checker/engine";
 import { checkedOnLabel } from "@/lib/content/publish";
 import { getBatches, getStories } from "@/lib/trust";
@@ -56,6 +56,32 @@ export function Sec({ id, surface, children, className = "" }: { id: string; sur
   );
 }
 
+/** Eligibility rules from rules.v1.json, each with its checked-on date and sources. */
+export function FactItems({ facts, lang }: { facts: (keyof typeof rules.facts)[]; lang: Lang }) {
+  return facts.map((key) => {
+    const f = rules.facts[key];
+    const text = lang === "ml" ? (f.textMl ?? f.text) : f.text;
+    return (
+      <li key={key}>
+        <span className="x-lv-tick" aria-hidden="true">
+          <Icon name="check" />
+        </span>
+        <span>
+          <span lang={lang === "ml" && !f.textMl ? "en" : undefined}>{text}</span>
+          <span className="x-small x-lv-src">
+            {checkedOnLabel({ lastChecked: rules.lastChecked }, lang)} · <Sources urls={f.sources} lang={lang} />
+          </span>
+          {f.conflict && (
+            <Draft lang={lang} note={lang === "ml" ? "ഉറവിടങ്ങളിൽ വ്യത്യാസമുണ്ട്" : "Sources differ"}>
+              <p>{f.conflict}</p>
+            </Draft>
+          )}
+        </span>
+      </li>
+    );
+  });
+}
+
 export function LevelPage({ lang, level }: { lang: Lang; level: LevelSlug }) {
   const info = LEVELS[level];
   const x = EXEC[lang] as ExecCopy;
@@ -67,6 +93,7 @@ export function LevelPage({ lang, level }: { lang: Lang; level: LevelSlug }) {
   const courses = levelCourses(level);
   const uniLevel = level === "degree" || level === "pg" ? level : null;
   const extra = uniLevel ? newOfferings(uniLevel) : [];
+  const schoolLevel = level === "10th" || level === "plus-two" ? level : null;
 
   const seen = new Set<string>();
   const slots = [...new Set(courses.map((c) => c.programme))]
@@ -85,7 +112,8 @@ export function LevelPage({ lang, level }: { lang: Lang; level: LevelSlug }) {
   );
 
   const offered = [...new Set(courses.map((c) => c.programme))];
-  const ids = ["hero", "who", "study", "boards", "eligibility", "how", "batches", "fees", ...(stories.length ? ["stories"] : []), "faq", "path", "talk"];
+  const kerala = level === "plus-two" ? COURSE_DATA.keralaState : null;
+  const ids = ["hero", ...(kerala ? ["kerala"] : []), "who", "study", "boards", "eligibility", "how", "batches", "fees", ...(stories.length ? ["stories"] : []), "faq", "path", "talk"];
   const order = surfaces(info.hero, ids.length);
   const tone = Object.fromEntries(ids.map((id, i) => [id, order[i]])) as Record<string, Surface>;
 
@@ -123,6 +151,38 @@ export function LevelPage({ lang, level }: { lang: Lang; level: LevelSlug }) {
         </div>
       </section>
 
+      {/* 1b. Plus Two only: the Kerala Government Plus One + Plus Two programme, highlighted */}
+      {kerala && (
+        <Sec id="kerala" surface={tone.kerala} className="x-cp-kerala">
+          <div className="x-head">
+            <Kicker>{tx(kerala.kicker, lang)}</Kicker>
+            <p className="x-cp-badge">{tx(kerala.badge, lang)}</p>
+            <Title id="kerala-title" a={tx(kerala.h, lang)} hi={tx(kerala.hi, lang)} />
+            <p className="x-lead">{tx(kerala.lead, lang)}</p>
+          </div>
+          <ol className="x-lv-courses x-cp-years">
+            {kerala.years.map((y) => (
+              <li key={y.name.en} className="x-lv-card">
+                <p className="x-small">{tx(y.tag, lang)}</p>
+                <h3>{tx(y.name, lang)}</h3>
+                <p className="x-cp-card-note">{tx(y.body, lang)}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="x-cp-block">
+            <h3 className="x-cp-sub">{tx(kerala.featuresH, lang)}</h3>
+            <ul className="x-cp-chips">
+              {kerala.features.map((f) => (
+                <li key={f.en}>{tx(f, lang)}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="x-cta-row x-lv-cta">
+            <WaBtn href={whatsappHref(tx(kerala.whatsapp, lang))}>{tx(kerala.cta, lang)}</WaBtn>
+          </div>
+        </Sec>
+      )}
+
       {/* 2. Who it's for */}
       <Sec id="who" surface={tone.who}>
         <div className="x-head">
@@ -152,9 +212,12 @@ export function LevelPage({ lang, level }: { lang: Lang; level: LevelSlug }) {
             {courses.map(({ programme, course }) => {
               const cname = course.name[lang];
               const detail = uniLevel ? courseForCard(uniLevel, course.body, course.name.en) : undefined;
+              const board = schoolLevel ? boardForCard(schoolLevel, course.body, course.name.en) : undefined;
+              // No course page yet (e.g. BCA, MCA, SNGOU groups): the university's programme page.
+              const href = detail ? L(coursePath(detail)) : board ? L(boardPath(board)) : L(`/courses/${programme}`);
               return (
                 <li key={`${programme}-${course.name.en}`} className="x-lv-card">
-                  <h3>{detail ? <a href={L(coursePath(detail))} className="x-cp-link">{cname}</a> : cname}</h3>
+                  <h3>{href ? <a href={href} className="x-cp-link">{cname}</a> : cname}</h3>
                   <p className="x-small">
                     {bodies[course.body].short} · {course.duration[lang]}
                   </p>
@@ -218,28 +281,7 @@ export function LevelPage({ lang, level }: { lang: Lang; level: LevelSlug }) {
           <p className="x-lead">{t.eligSub}</p>
         </div>
         <ul className="x-lv-points">
-          {info.facts.map((key) => {
-            const f = rules.facts[key];
-            const text = lang === "ml" ? (f.textMl ?? f.text) : f.text;
-            return (
-              <li key={key}>
-                <span className="x-lv-tick" aria-hidden="true">
-                  <Icon name="check" />
-                </span>
-                <span>
-                  <span lang={lang === "ml" && !f.textMl ? "en" : undefined}>{text}</span>
-                  <span className="x-small x-lv-src">
-                    {checkedOnLabel({ lastChecked: rules.lastChecked }, lang)} · <Sources urls={f.sources} lang={lang} />
-                  </span>
-                  {f.conflict && (
-                    <Draft lang={lang} note={lang === "ml" ? "ഉറവിടങ്ങളിൽ വ്യത്യാസമുണ്ട്" : "Sources differ"}>
-                      <p>{f.conflict}</p>
-                    </Draft>
-                  )}
-                </span>
-              </li>
-            );
-          })}
+          <FactItems facts={info.facts} lang={lang} />
           {info.askRules?.map((id) => (
             <li key={id}>
               <span className="x-lv-tick" aria-hidden="true">

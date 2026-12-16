@@ -1,5 +1,5 @@
 {
-  "_help": "One file for every course detail page (/courses/degree/<slug>, /courses/pg/<slug>). Source: public/images/brochure/Live_to_Smile_Admission_Courses.docx. Every text has en and ml; \"NEEDS_MALAYALAM_REVIEW\" in ml means the page shows the English until a reviewed Malayalam string replaces it. universities[].siteCourse names the course card that already exists on the site (its duration is shown); null means a new offering added from the brochure (no duration shown until supplied). body links a university to src/content/bodies.ts; null means it is not listed there yet. Fees, durations, syllabus, exam dates and approval wording are deliberately absent: do not add them without a source.",
+  "_help": "One file for every course detail page (/courses/degree/<slug>, /courses/pg/<slug>). Source: public/images/brochure/Live_to_Smile_Admission_Courses.docx. Every text has en and ml; \"NEEDS_MALAYALAM_REVIEW\" in ml means the page shows the English until a reviewed Malayalam string replaces it. universities[].siteCourse names the course card that already exists on the site (its duration is shown); null means a new offering added from the brochure (no duration shown until supplied). body links a university to src/content/bodies.ts; null means it is not listed there yet. Fees, durations, syllabus, exam dates and approval wording are deliberately absent: do not add them without a source. Jain Online on BBA, B.Com and MBA comes from the site's existing course list (programmes.ts), not the brochure.",
   "marker": "NEEDS_MALAYALAM_REVIEW",
   "documents": {
     "degree": [
@@ -219,6 +219,30 @@
     "metaTitle": {
       "en": "{course} online: {universities}",
       "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "programmeLink": {
+      "en": "See the full programme",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "degreeNext": {
+      "en": "Degree courses after Plus Two",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "boardMetaTitle": {
+      "en": "{course} online: study in Malayalam",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "streamK": {
+      "en": "Streams",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "streamH": {
+      "en": "Choose your",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "streamHi": {
+      "en": "stream.",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
     }
   },
   "courses": [
@@ -273,7 +297,13 @@
             "en": "Subharti University",
             "ml": "സുഭാർതി യൂണിവേഴ്സിറ്റി"
           },
-          "siteCourse": null
+          "siteCourse": null,
+          "note": {
+            "en": "English is one of the three subjects you choose in Subharti's BA (General).",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "source": "https://subhartidde.com/assets/documents/ImportantDocuments/Prospectus_2026-27.pdf",
+          "checkedOn": "2026-12-16"
         }
       ],
       "related": [
@@ -376,7 +406,13 @@
             "en": "IGNOU",
             "ml": "IGNOU"
           },
-          "siteCourse": null
+          "siteCourse": null,
+          "duration": {
+            "en": "3 years",
+            "ml": "3 വർഷം"
+          },
+          "source": "https://www.ignou.ac.in/viewFile/services/common_prospectus/common-prospectus-july-2026-V-L-1-1.pdf",
+          "checkedOn": "2026-12-16"
         },
         {
           "id": "calicut",
@@ -596,6 +632,15 @@
             "ml": "സുഭാർതി യൂണിവേഴ്സിറ്റി"
           },
           "siteCourse": "BBA"
+        },
+        {
+          "id": "jain",
+          "body": "jain",
+          "name": {
+            "en": "Jain Online",
+            "ml": "ജെയിൻ ഓൺലൈൻ"
+          },
+          "siteCourse": "BBA"
         }
       ],
       "related": [
@@ -610,7 +655,7 @@
             "ml": "NEEDS_MALAYALAM_REVIEW"
           },
           "a": {
-            "en": "BBA is offered by IGNOU and Subharti University.",
+            "en": "BBA is offered by IGNOU, Subharti University and Jain Online.",
             "ml": "NEEDS_MALAYALAM_REVIEW"
           }
         },
@@ -707,12 +752,27 @@
         },
         {
           "id": "andhra",
-          "body": null,
+          "body": "andhra",
           "name": {
             "en": "Andhra University",
             "ml": "NEEDS_MALAYALAM_REVIEW"
           },
-          "siteCourse": null
+          "siteCourse": null,
+          "duration": {
+            "en": "3 years",
+            "ml": "3 വർഷം"
+          },
+          "source": "https://andhrauniversity.edu.in/file-desk/cdoe/circulars/Elgibility.pdf",
+          "checkedOn": "2026-12-16"
+        },
+        {
+          "id": "jain",
+          "body": "jain",
+          "name": {
+            "en": "Jain Online",
+            "ml": "ജെയിൻ ഓൺലൈൻ"
+          },
+          "siteCourse": "BCom"
         }
       ],
       "related": [
@@ -727,7 +787,7 @@
             "ml": "NEEDS_MALAYALAM_REVIEW"
           },
           "a": {
-            "en": "B.Com is offered by IGNOU, Subharti University and Andhra University.",
+            "en": "B.Com is offered by IGNOU, Subharti University, Andhra University and Jain Online.",
             "ml": "NEEDS_MALAYALAM_REVIEW"
           }
         },
@@ -815,12 +875,18 @@
         },
         {
           "id": "andhra",
-          "body": null,
+          "body": "andhra",
           "name": {
             "en": "Andhra University",
             "ml": "NEEDS_MALAYALAM_REVIEW"
           },
-          "siteCourse": null
+          "siteCourse": null,
+          "duration": {
+            "en": "2 years",
+            "ml": "2 വർഷം"
+          },
+          "source": "https://andhrauniversity.edu.in/file-desk/cdoe/circulars/Elgibility.pdf",
+          "checkedOn": "2026-12-16"
         }
       ],
       "related": [
@@ -1021,7 +1087,22 @@
             "en": "Subharti University",
             "ml": "സുഭാർതി യൂണിവേഴ്സിറ്റി"
           },
-          "siteCourse": null
+          "siteCourse": null,
+          "duration": {
+            "en": "2 years",
+            "ml": "2 വർഷം"
+          },
+          "source": "https://subhartionline.in/",
+          "checkedOn": "2026-12-16"
+        },
+        {
+          "id": "jain",
+          "body": "jain",
+          "name": {
+            "en": "Jain Online",
+            "ml": "ജെയിൻ ഓൺലൈൻ"
+          },
+          "siteCourse": "MBA"
         }
       ],
       "related": [
@@ -1035,7 +1116,7 @@
             "ml": "NEEDS_MALAYALAM_REVIEW"
           },
           "a": {
-            "en": "MBA is offered by IGNOU and Subharti University.",
+            "en": "MBA is offered by IGNOU, Subharti University and Jain Online.",
             "ml": "NEEDS_MALAYALAM_REVIEW"
           }
         },
@@ -1110,12 +1191,18 @@
       "universities": [
         {
           "id": "andhra",
-          "body": null,
+          "body": "andhra",
           "name": {
             "en": "Andhra University",
             "ml": "NEEDS_MALAYALAM_REVIEW"
           },
-          "siteCourse": null
+          "siteCourse": null,
+          "duration": {
+            "en": "2 years",
+            "ml": "2 വർഷം"
+          },
+          "source": "https://andhrauniversity.edu.in/file-desk/cdoe/circulars/Elgibility.pdf",
+          "checkedOn": "2026-12-16"
         }
       ],
       "related": [
@@ -1175,5 +1262,416 @@
         }
       ]
     }
-  ]
+  ],
+  "_helpBoards": "boards: one page per board for 10th and Plus Two (/courses/10th/<slug>, /courses/plus-two/<slug>). Summary, who it's for, courses, durations and notes come from the programme in src/content/programmes.ts (programme + siteCourses); eligibility from rules.v1.json (facts); FAQ from the level page. Only name and related live here.",
+  "boards": [
+    {
+      "slug": "nios",
+      "level": "10th",
+      "body": "nios",
+      "programme": "nios-10th-secondary",
+      "name": {
+        "en": "NIOS 10th",
+        "ml": "NIOS പത്താം ക്ലാസ്"
+      },
+      "siteCourses": [
+        "Secondary (10th)"
+      ],
+      "facts": [
+        "niosSecondaryMinAge",
+        "niosTocMaxSubjects",
+        "niosTocWindowYears"
+      ],
+      "nextBoard": "nios",
+      "siblings": [
+        "bosse",
+        "jamia-urdu"
+      ],
+      "documents": {
+        "value": [
+          {
+            "en": "Recent passport-size colour photo",
+            "ml": "പാസ്പോർട്ട് സൈസ് ഫോട്ടോ"
+          },
+          {
+            "en": "Signature",
+            "ml": "ഒപ്പ്"
+          },
+          {
+            "en": "ID proof",
+            "ml": "തിരിച്ചറിയൽ രേഖ"
+          },
+          {
+            "en": "Date of birth proof (birth certificate, passport, school leaving certificate or Aadhaar)",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          {
+            "en": "Residence proof",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          {
+            "en": "Class 8 marksheet or a self-certificate",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          {
+            "en": "Caste, ex-serviceman or disability certificate, if it applies",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        ],
+        "sources": [
+          "https://cdn.nios.ac.in/cms/documents/2026/Jun/24/1782278126_Academic_Prospectus_2026-27.pdf"
+        ],
+        "checkedOn": "2026-12-16"
+      }
+    },
+    {
+      "slug": "bosse",
+      "level": "10th",
+      "body": "bosse",
+      "programme": "bosse-jamia-urdu",
+      "name": {
+        "en": "BOSSE 10th",
+        "ml": "BOSSE പത്താം ക്ലാസ്"
+      },
+      "siteCourses": [
+        "Secondary (10th)"
+      ],
+      "facts": [
+        "bosseSecondary"
+      ],
+      "nextBoard": "bosse",
+      "siblings": [
+        "nios",
+        "jamia-urdu"
+      ],
+      "documents": {
+        "value": [
+          {
+            "en": "ID proof (Aadhaar, passport, ration card or PAN card)",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          {
+            "en": "Date of birth proof",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          {
+            "en": "Residence proof",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          {
+            "en": "Caste certificate (SC/ST/OBC) or disability certificate, if it applies",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        ],
+        "sources": [
+          "https://www.bosse.ac.in/admission/"
+        ],
+        "checkedOn": "2026-12-16"
+      }
+    },
+    {
+      "slug": "jamia-urdu",
+      "level": "10th",
+      "body": "jamia-urdu",
+      "programme": "bosse-jamia-urdu",
+      "name": {
+        "en": "Adeeb (High School level)",
+        "ml": "അദീബ് (ഹൈസ്കൂൾ തലം)"
+      },
+      "siteCourses": [
+        "Adeeb (High School level)"
+      ],
+      "facts": [
+        "jamiaUrdu"
+      ],
+      "nextBoard": "jamia-urdu",
+      "siblings": [
+        "nios",
+        "bosse"
+      ],
+      "documents": {
+        "value": [
+          {
+            "en": "Recent passport-size colour photo",
+            "ml": "പാസ്പോർട്ട് സൈസ് ഫോട്ടോ"
+          },
+          {
+            "en": "Signature",
+            "ml": "ഒപ്പ്"
+          },
+          {
+            "en": "ID proof (Aadhaar or passport)",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          {
+            "en": "Date of birth proof (birth certificate or Aadhaar)",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          {
+            "en": "Certificate of your previous qualification",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          {
+            "en": "Residence proof",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        ],
+        "sources": [
+          "https://juaonline.in/website-assets/jamia-guidlines.pdf"
+        ],
+        "checkedOn": "2026-12-16"
+      }
+    },
+    {
+      "slug": "nios",
+      "level": "plus-two",
+      "body": "nios",
+      "programme": "nios-plus-two",
+      "name": {
+        "en": "NIOS Plus Two",
+        "ml": "NIOS പ്ലസ് ടു"
+      },
+      "siteCourses": [
+        "Plus Two: Science",
+        "Plus Two: Commerce",
+        "Plus Two: Humanities"
+      ],
+      "facts": [
+        "niosSeniorSecondaryMinAge",
+        "niosTocMaxSubjects",
+        "niosTocWindowYears"
+      ],
+      "nextBoard": null,
+      "siblings": [
+        "bosse",
+        "jamia-urdu"
+      ],
+      "documents": {
+        "value": [
+          {
+            "en": "Recent passport-size colour photo",
+            "ml": "പാസ്പോർട്ട് സൈസ് ഫോട്ടോ"
+          },
+          {
+            "en": "Signature",
+            "ml": "ഒപ്പ്"
+          },
+          {
+            "en": "ID proof",
+            "ml": "തിരിച്ചറിയൽ രേഖ"
+          },
+          {
+            "en": "Class 10 marksheet or certificate (also the only date of birth proof accepted)",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          {
+            "en": "Residence proof",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          {
+            "en": "Caste, ex-serviceman or disability certificate, if it applies",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        ],
+        "sources": [
+          "https://cdn.nios.ac.in/cms/documents/2026/Jun/24/1782278126_Academic_Prospectus_2026-27.pdf"
+        ],
+        "checkedOn": "2026-12-16"
+      }
+    },
+    {
+      "slug": "bosse",
+      "level": "plus-two",
+      "body": "bosse",
+      "programme": "bosse-jamia-urdu",
+      "name": {
+        "en": "BOSSE Plus Two",
+        "ml": "BOSSE പ്ലസ് ടു"
+      },
+      "siteCourses": [
+        "Senior Secondary (Plus Two)"
+      ],
+      "facts": [
+        "bosseSecondary"
+      ],
+      "nextBoard": null,
+      "siblings": [
+        "nios",
+        "jamia-urdu"
+      ],
+      "documents": {
+        "value": [
+          {
+            "en": "ID proof (Aadhaar, passport, ration card or PAN card)",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          {
+            "en": "Date of birth proof",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          {
+            "en": "Residence proof",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          {
+            "en": "Class 10 certificate",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          {
+            "en": "Caste certificate (SC/ST/OBC) or disability certificate, if it applies",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        ],
+        "sources": [
+          "https://www.bosse.ac.in/admission/"
+        ],
+        "checkedOn": "2026-12-16"
+      }
+    },
+    {
+      "slug": "jamia-urdu",
+      "level": "plus-two",
+      "body": "jamia-urdu",
+      "programme": "bosse-jamia-urdu",
+      "name": {
+        "en": "Adeeb-e-Mahir (Intermediate level)",
+        "ml": "അദീബ്-എ-മാഹിർ (ഇന്റർമീഡിയറ്റ് തലം)"
+      },
+      "siteCourses": [
+        "Adeeb-e-Mahir (Intermediate level)"
+      ],
+      "facts": [
+        "jamiaUrdu"
+      ],
+      "nextBoard": null,
+      "siblings": [
+        "nios",
+        "bosse"
+      ],
+      "documents": {
+        "value": [
+          {
+            "en": "Recent passport-size colour photo",
+            "ml": "പാസ്പോർട്ട് സൈസ് ഫോട്ടോ"
+          },
+          {
+            "en": "Signature",
+            "ml": "ഒപ്പ്"
+          },
+          {
+            "en": "ID proof (Aadhaar or passport)",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          {
+            "en": "Class 10 (SSLC) certificate, also used as date of birth proof",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          {
+            "en": "Residence proof",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        ],
+        "sources": [
+          "https://juaonline.in/website-assets/jamia-guidlines.pdf",
+          "https://juaonline.in/"
+        ],
+        "checkedOn": "2026-12-16"
+      }
+    }
+  ],
+  "keralaState": {
+    "_help": "Kerala Government Plus One + Plus Two (2-year programme). Text supplied by the academy on 2026-12-16. Shown as a highlighted section on /courses/plus-two.",
+    "kicker": {
+      "en": "Kerala Government syllabus",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "h": {
+      "en": "Plus One and Plus Two,",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "hi": {
+      "en": "from anywhere.",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "badge": {
+      "en": "2-year course",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "lead": {
+      "en": "Students can now study Kerala Government Plus One and Plus Two from anywhere in the world.",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "years": [
+      {
+        "tag": {
+          "en": "Year 1",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        },
+        "name": {
+          "en": "Plus One",
+          "ml": "പ്ലസ് വൺ"
+        },
+        "body": {
+          "en": "Students can study the Kerala Government syllabus online from any country, with live classes by experienced teachers and regular follow-up.",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        }
+      },
+      {
+        "tag": {
+          "en": "Year 2",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        },
+        "name": {
+          "en": "Plus Two",
+          "ml": "പ്ലസ് ടു"
+        },
+        "body": {
+          "en": "Students can study the Kerala Government syllabus online and write the examination at a Government school. Applications are open to students from any country.",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        }
+      }
+    ],
+    "featuresH": {
+      "en": "Features",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "features": [
+      {
+        "en": "Kerala Government syllabus",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      },
+      {
+        "en": "Examination at a Government school",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      },
+      {
+        "en": "Open to applicants from any country",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      },
+      {
+        "en": "Experienced teachers",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      },
+      {
+        "en": "Regular follow-up",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      },
+      {
+        "en": "Online live classes",
+        "ml": "ലൈവ് ക്ലാസുകൾ"
+      },
+      {
+        "en": "Skill development programmes",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      }
+    ],
+    "cta": {
+      "en": "Ask about Kerala Plus One and Plus Two",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "whatsapp": {
+      "en": "Hi, I'd like to know more about Kerala Government Plus One and Plus Two at Live to Smile Digital Academy.",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    }
+  }
 }

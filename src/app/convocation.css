@@ -1189,6 +1189,14 @@ html[data-skin="convocation"] .x-cp-block { margin-top: clamp(1.5rem, 1rem + 2vw
 html[data-skin="convocation"] .x-cp-sub { margin: 0; font-family: var(--font-display); font-size: clamp(1.15rem, 1rem + 0.5vw, 1.35rem); }
 html[data-skin="convocation"] .x-cp-note { max-width: 48rem; margin: clamp(1.5rem, 1rem + 1.5vw, 2.25rem) 0 0; font-weight: 600; line-height: 1.55; }
 html[data-skin="convocation"] .x-cp-note a, html[data-skin="convocation"] .x-cp-link { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+html[data-skin="convocation"] .x-cp-card-note { margin: -0.5rem 0 0.75rem; font-size: 0.95rem; line-height: 1.55; }
+html[data-skin="convocation"] .x-cp-hero-note { max-width: 38rem; margin: 0.75rem 0 0; opacity: 0.9; }
+/* Kerala Government Plus One + Plus Two: highlighted programme on the Plus Two page */
+html[data-skin="convocation"] .x-cp-badge { display: inline-flex; align-items: center; min-height: 2rem; margin: 0 0 0.75rem; padding: 0.3rem 0.95rem; border-radius: 999px; background: var(--yellow); color: var(--on-yellow); font-weight: 700; font-size: 0.9rem; letter-spacing: 0.02em; }
+html[data-skin="convocation"] .x-lv[data-surface="yellow"] .x-cp-badge { background: var(--on-yellow); color: var(--yellow); }
+html[data-skin="convocation"] .x-cp-kerala .x-cp-years .x-lv-card { border-width: 2px; border-color: currentColor; }
+html[data-skin="convocation"] .x-cp-years { counter-reset: none; }
+html[data-skin="convocation"] .x-cp-years .x-cp-card-note { margin: 0.5rem 0 0; }
 html[data-skin="convocation"] .x-cp-link:hover { text-decoration-thickness: 2.5px; }
 html[data-skin="convocation"] .x-cp-features .x-lv-card { display: flex; gap: 0.85rem; align-items: center; }
 html[data-skin="convocation"] .x-cp-features h3 { font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem); }

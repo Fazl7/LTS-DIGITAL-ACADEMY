@@ -8,7 +8,18 @@ One page per course, built from the academy's admission brochure
 | Degree | `/courses/degree/ba-english`, `ba-history`, `ba-sociology`, `bba`, `bcom` |
 | PG | `/courses/pg/ma-english`, `mcom`, `mba`, `ma-hrm` |
 
+| 10th | `/courses/10th/nios`, `bosse`, `jamia-urdu` |
+| Plus Two | `/courses/plus-two/nios`, `bosse`, `jamia-urdu` |
+
 Each page also exists in Malayalam under `/ml/...`.
+
+**10th and Plus Two board pages** (`src/components/x/BoardPage.tsx`, `boards` in `content/courses.json`) use only content the site already publishes:
+
+- The programme's summary, who it's for, courses, durations and notes (`src/content/programmes.ts`).
+- The sourced eligibility rules, with their dates (`rules.v1.json`).
+- The level page's FAQ. The "Is an NIOS certificate valid?" question appears on NIOS pages only.
+
+Each page shows the board's admission documents, from its official website, with the source and the date checked. Each card on `/courses/10th` and `/courses/plus-two` links to its board page.
 
 ## Where things live
 
@@ -20,6 +31,39 @@ Each page also exists in Malayalam under `/ml/...`.
 - **Plus Two page:** shows the line "Don't have your +2 yet? Complete it in just 6 months, then join a degree." Every degree page repeats it and links to `/courses/plus-two`.
 - **Phone and WhatsApp:** the site's existing numbers (`src/content/contact.ts`). The brochure's numbers are not used.
 - **Styles:** a small `x-cp-*` block in `src/app/convocation.css`. It uses only existing tokens: no new colours and no new fonts.
+
+## Filled in from official websites (checked 2026-12-16)
+
+Each fact below is shown on the page with its source link and the date it was checked.
+
+- **Andhra University**
+  - Added to `src/content/bodies.ts`, so it now appears on the approvals and partners pages and in the home page strip.
+  - Status, from andhrauniversity.edu.in: founded in 1926 by the Madras University Act, NAAC A++ (3.74, 2023 to 2030), distance programmes entitled by UGC-DEB.
+  - No logo file yet, so the name is shown instead.
+  - Its Malayalam status line is still in English and needs translating.
+- **Andhra durations**
+  - B.Com: 3 years. MA English and MA HRM: 2 years.
+  - Source: the CDOE eligibility PDF.
+- **10th and Plus Two documents** for NIOS, BOSSE and Jamia Urdu, from:
+  - the NIOS Academic Prospectus 2026-27
+  - bosse.ac.in/admission
+  - the Jamia Urdu admission guidelines. These are dated 2024-25, the newest version found.
+- **Not used: Jain BCA and MCA.** The official pages give the duration and the roles they lead to, but no description of what the course covers, so those cards still link to the Jain programme page.
+
+## Kerala Government Plus One + Plus Two
+
+A highlighted section on `/courses/plus-two` with the "2-year course" badge. The text was supplied by the academy on 2026-12-16 and lives in `keralaState` in `content/courses.json`. All its Malayalam is marked for review except "Plus One", "Plus Two" and "Live classes".
+
+## Cards without a course page
+
+Jain Online's BBA, BCom and MBA (already on the site, with durations) are listed as universities on the BBA, B.Com and MBA pages. Cards with no course-level content anywhere link to their university's existing programme page instead:
+
+- BCA (Jain)
+- MCA (Jain)
+- BA (Triple Main) (SVSU)
+- The SNGOU degree and PG groups
+
+To give one of these its own page, add it to `courses` in `content/courses.json` with a description and careers.
 
 ## Courses added to the website from the brochure
 
@@ -36,8 +80,8 @@ These course–university pairs were not on the site before. They now appear as 
 
 These rows are not rendered at all. Supply the facts to show them.
 
-1. **Duration** for every new pair listed above. Durations shown elsewhere come from what the site already lists: IGNOU 3 years (UG) and 2 years (PG), SVSU 3 years, Calicut BA Honours 4 years.
-2. **Andhra University profile:** official website, status wording and sources. Without them it can't be added to `src/content/bodies.ts`, the approvals page or the programme pages. Today it appears only by name on course cards.
+1. **Subharti BA English: duration.** Subharti has no separate BA English. English is one of three subjects in its BA (General), per the CDOE Prospectus 2026-27, and the card says so. The prospectus gives only a 6-year maximum, so no duration is shown. This BA (General) is probably the site's existing "BA (Triple Main)" card; the client should confirm. Every other new pair now shows a sourced duration: IGNOU BA History 3 years, Subharti MBA 2 years (online), and Andhra B.Com 3 years, MA English 2 years, MA HRM 2 years.
+2. **Andhra University logo:** there is no logo file yet. Add one to `public/images/bodies/` and set `logo` and `LOGO_SIZE` in `src/content/bodies.ts`.
 3. **"Government approved"** feature: left out until the client confirms the wording.
 4. **Fees, syllabus or semesters, exam dates, recognition or approval statements, batch timings per course:** none are in the brochure, so none are shown. Fees stay with the counsellor, per the academy's decision on 2026-12-06.
 5. **Course names at Calicut:** the site lists "BA History (Honours)" and "BA Sociology (Honours)", 4 years. The brochure says "BA History" and "BA Sociology". The pages link the existing Honours cards. Confirm these are the same programmes.
