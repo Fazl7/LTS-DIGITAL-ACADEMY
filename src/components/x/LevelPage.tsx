@@ -14,7 +14,8 @@ import { siteCopy } from "@/content/copy/site";
 import { bodies } from "@/content/bodies";
 import { DEGREE_DOCUMENTS, DOCS_NOTE, END_TO_END, METHOD, programmes } from "@/content/programmes";
 import { LEVEL_SLUGS, LEVELS, levelCourses, levelWaText, type LevelSlug } from "@/content/levels";
-import { COURSE_DATA, boardForCard, boardPath, courseForCard, coursePath, courseWaText, newOfferings, tr, tx } from "@/content/courses";
+import { COURSE_DATA, boardForCard, boardPath, courseForCard, coursePath, courseWaText, newOfferings, tx } from "@/content/courses";
+import { T } from "./CoursePage";
 import { rules } from "@/lib/checker/engine";
 import { checkedOnLabel } from "@/lib/content/publish";
 import { getBatches, getStories } from "@/lib/trust";
@@ -113,7 +114,7 @@ export function LevelPage({ lang, level }: { lang: Lang; level: LevelSlug }) {
 
   const offered = [...new Set(courses.map((c) => c.programme))];
   const kerala = level === "plus-two" ? COURSE_DATA.keralaState : null;
-  const ids = ["hero", ...(kerala ? ["kerala"] : []), "who", "study", "boards", "eligibility", "how", "batches", "fees", ...(stories.length ? ["stories"] : []), "faq", "path", "talk"];
+  const ids = ["hero", "who", "study", "boards", "eligibility", "how", "batches", "fees", ...(stories.length ? ["stories"] : []), "faq", "path", "talk"];
   const order = surfaces(info.hero, ids.length);
   const tone = Object.fromEntries(ids.map((id, i) => [id, order[i]])) as Record<string, Surface>;
 
@@ -121,7 +122,9 @@ export function LevelPage({ lang, level }: { lang: Lang; level: LevelSlug }) {
     { label: t.crumb, path: "/courses" },
     { label: name, path: `/courses/${level}` },
   ];
-  const providers = [...new Set(courses.map((c) => bodies[c.course.body].short))].join(", ");
+  const providers = [
+    ...new Set([...courses.map((c) => bodies[c.course.body].short), ...extra.map((e) => (e.university.body ? bodies[e.university.body].short : e.university.name.en))]),
+  ].join(", ");
 
   return (
     <div className="x-page x-lv-page">
@@ -140,48 +143,11 @@ export function LevelPage({ lang, level }: { lang: Lang; level: LevelSlug }) {
           <Kicker>{t.kicker}</Kicker>
           <Title as="h1" id="hero-title" a={info.name[lang]} hi={lang === "ml" ? "ഓൺലൈനായി." : "online."} className="x-lv-h1" />
           <p className="x-lead">{info.promise[lang]}</p>
-          {level === "plus-two" && (
-            <p className="x-cp-note" lang={tr(COURSE_DATA.plusTwoLine, lang).fallback ? "en" : undefined}>
-              {tr(COURSE_DATA.plusTwoLine, lang).text}
-            </p>
-          )}
           <div className="x-cta-row">
             <WaBtn href={wa}>{t.wa}</WaBtn>
           </div>
         </div>
       </section>
-
-      {/* 1b. Plus Two only: the Kerala Government Plus One + Plus Two programme, highlighted */}
-      {kerala && (
-        <Sec id="kerala" surface={tone.kerala} className="x-cp-kerala">
-          <div className="x-head">
-            <Kicker>{tx(kerala.kicker, lang)}</Kicker>
-            <p className="x-cp-badge">{tx(kerala.badge, lang)}</p>
-            <Title id="kerala-title" a={tx(kerala.h, lang)} hi={tx(kerala.hi, lang)} />
-            <p className="x-lead">{tx(kerala.lead, lang)}</p>
-          </div>
-          <ol className="x-lv-courses x-cp-years">
-            {kerala.years.map((y) => (
-              <li key={y.name.en} className="x-lv-card">
-                <p className="x-small">{tx(y.tag, lang)}</p>
-                <h3>{tx(y.name, lang)}</h3>
-                <p className="x-cp-card-note">{tx(y.body, lang)}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="x-cp-block">
-            <h3 className="x-cp-sub">{tx(kerala.featuresH, lang)}</h3>
-            <ul className="x-cp-chips">
-              {kerala.features.map((f) => (
-                <li key={f.en}>{tx(f, lang)}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="x-cta-row x-lv-cta">
-            <WaBtn href={whatsappHref(tx(kerala.whatsapp, lang))}>{tx(kerala.cta, lang)}</WaBtn>
-          </div>
-        </Sec>
-      )}
 
       {/* 2. Who it's for */}
       <Sec id="who" surface={tone.who}>
@@ -217,7 +183,11 @@ export function LevelPage({ lang, level }: { lang: Lang; level: LevelSlug }) {
               const href = detail ? L(coursePath(detail)) : board ? L(boardPath(board)) : L(`/courses/${programme}`);
               return (
                 <li key={`${programme}-${course.name.en}`} className="x-lv-card">
-                  <h3>{href ? <a href={href} className="x-cp-link">{cname}</a> : cname}</h3>
+                  <h3>
+                    <a href={href} className="x-cp-link">
+                      {cname}
+                    </a>
+                  </h3>
                   <p className="x-small">
                     {bodies[course.body].short} · {course.duration[lang]}
                   </p>
@@ -229,22 +199,60 @@ export function LevelPage({ lang, level }: { lang: Lang; level: LevelSlug }) {
             })}
             {/* Offerings from the admission brochure that had no card yet; no duration until one is supplied. */}
             {extra.map(({ course: c, university: u }) => {
-              const cname = tx(c.name, lang);
-              const uname = tx(u.name, lang);
+
               return (
                 <li key={`${c.slug}-${u.id}`} className="x-lv-card">
                   <h3>
                     <a href={L(coursePath(c))} className="x-cp-link">
-                      {cname}
+                      <T v={c.name} lang={lang} />
                     </a>
                   </h3>
-                  <p className="x-small">{uname}</p>
+                  <p className="x-small">
+                    <T v={u.name} lang={lang} />
+                  </p>
                   <a className="x-lv-ask" href={whatsappHref(courseWaText(lang, c, u))} target="_blank" rel="noopener noreferrer">
                     <WaIcon /> {t.askCourse}
                   </a>
                 </li>
               );
             })}
+            {/* Plus Two only: the Kerala Government Plus One + Plus Two programme, a 2-year course, highlighted */}
+            {kerala && (
+              <li className="x-lv-card x-cp-hl">
+                <p className="x-cp-badge">
+                  <T v={kerala.badge} lang={lang} />
+                </p>
+                <h3>
+                  <T v={kerala.name} lang={lang} />
+                </h3>
+                <p className="x-small">
+                  <T v={kerala.kicker} lang={lang} /> · {kerala.duration[lang]}
+                </p>
+                <p className="x-cp-card-note">
+                  <T v={kerala.lead} lang={lang} />
+                </p>
+                <ul className="x-cp-years">
+                  {kerala.years.map((y) => (
+                    <li key={y.name.en}>
+                      <b>
+                        <T v={y.tag} lang={lang} />: <T v={y.name} lang={lang} />
+                      </b>{" "}
+                      <T v={y.body} lang={lang} />
+                    </li>
+                  ))}
+                </ul>
+                <ul className="x-cp-chips x-cp-chips-sm">
+                  {kerala.features.map((f) => (
+                    <li key={f.en}>
+                      <T v={f} lang={lang} />
+                    </li>
+                  ))}
+                </ul>
+                <a className="x-lv-ask" href={whatsappHref(tx(kerala.whatsapp, lang))} target="_blank" rel="noopener noreferrer">
+                  <WaIcon /> {t.askCourse}
+                </a>
+              </li>
+            )}
           </ul>
         ) : (
           <p className="x-lead">{t.studyNone}</p>

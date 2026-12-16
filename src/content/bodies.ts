@@ -5,6 +5,8 @@
  *  - NIOS, IGNOU, Jain Online, SVSU, SNGOU and the University of Calicut:
  *    Live to Smile is an independent support provider. Admission, exams and
  *    the certificate are the board's or university's own.
+ *  - Andhra University: independent support provider (confirmed by the
+ *    academy, 2026-12-16; status line checked on its website the same day).
  * TeamLease is no longer listed (removed by the academy, 2026-12-06).
  *
  * Status lines are facts as each body's own website states them, with the

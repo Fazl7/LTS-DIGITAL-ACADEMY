@@ -3,9 +3,9 @@
  * /courses/plus-two/<board>). Same family as CoursePage. Every fact comes from
  * what the site already publishes: the programme in programmes.ts (summary,
  * who it's for, courses, durations, notes), the sourced rules in
- * rules.v1.json and the level page's FAQ. Only the name and the related links
- * live in content/courses.json. No documents section: the data has none for
- * school levels.
+ * rules.v1.json and the level page's FAQ. The name, related links and the
+ * admission documents (sourced from each board's website) live in
+ * content/courses.json.
  */
 import { localePath, type Lang } from "@/i18n/config";
 import { SITE_NAME, SITE_URL } from "@/i18n/meta";
@@ -265,11 +265,6 @@ export function BoardPage({ lang, board }: { lang: Lang; board: BoardDetail }) {
             </p>
             <p className="x-small">{DOCS_NOTE[lang]}</p>
           </div>
-        )}
-        {board.level === "plus-two" && (
-          <p className="x-cp-note">
-            <T v={D.plusTwoLine} lang={lang} />
-          </p>
         )}
       </Sec>
 

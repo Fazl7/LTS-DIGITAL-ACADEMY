@@ -52,7 +52,7 @@ Each fact below is shown on the page with its source link and the date it was ch
 
 ## Kerala Government Plus One + Plus Two
 
-A highlighted section on `/courses/plus-two` with the "2-year course" badge. The text was supplied by the academy on 2026-12-16 and lives in `keralaState` in `content/courses.json`. All its Malayalam is marked for review except "Plus One", "Plus Two" and "Live classes".
+The sixth card in "What you can study" on `/courses/plus-two`, highlighted with a thicker border and a "2-year course" badge. It shows Year 1 (Plus One), Year 2 (Plus Two), the features and an "Ask on WhatsApp" link. The text was supplied by the academy on 2026-12-16 and lives in `keralaState` in `content/courses.json`. All its Malayalam is marked for review except "Plus One", "Plus Two" and "Live classes".
 
 ## Cards without a course page
 
@@ -86,6 +86,11 @@ These rows are not rendered at all. Supply the facts to show them.
 4. **Fees, syllabus or semesters, exam dates, recognition or approval statements, batch timings per course:** none are in the brochure, so none are shown. Fees stay with the counsellor, per the academy's decision on 2026-12-06.
 5. **Course names at Calicut:** the site lists "BA History (Honours)" and "BA Sociology (Honours)", 4 years. The brochure says "BA History" and "BA Sociology". The pages link the existing Honours cards. Confirm these are the same programmes.
 6. **Contact details in the brochure:** +91 88916 35527, +91 88483 83196 and www.livetosmile.in differ from the site's numbers and domain. The site's numbers were kept on instruction. Confirm whether the brochure needs updating.
+
+## Known gaps left as they are
+
+- **Durations on the new brochure cards.** The cards added from the brochure on `/courses/degree` and `/courses/pg` (for example MA HRM from Andhra University) show only the university name. Their sourced durations appear on the course pages, in "Choose your university", but not on the level-page cards. The academy decided on 2026-12-16 to leave it this way. To show them, render `siteDuration(c, u)` in the `extra` cards in `src/components/x/LevelPage.tsx`.
+- **Andhra University's relationship** ("independent learner support") was confirmed by the academy on 2026-12-16.
 
 ## (b) Malayalam needing review
 

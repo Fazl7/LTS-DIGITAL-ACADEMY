@@ -1580,22 +1580,22 @@
     }
   ],
   "keralaState": {
-    "_help": "Kerala Government Plus One + Plus Two (2-year programme). Text supplied by the academy on 2026-12-16. Shown as a highlighted section on /courses/plus-two.",
-    "kicker": {
-      "en": "Kerala Government syllabus",
-      "ml": "NEEDS_MALAYALAM_REVIEW"
-    },
-    "h": {
-      "en": "Plus One and Plus Two,",
-      "ml": "NEEDS_MALAYALAM_REVIEW"
-    },
-    "hi": {
-      "en": "from anywhere.",
+    "_help": "Kerala Government Plus One + Plus Two (2-year programme). Text supplied by the academy on 2026-12-16. Shown as a highlighted card in \"What you can study\" on /courses/plus-two.",
+    "name": {
+      "en": "Kerala Government Plus One + Plus Two",
       "ml": "NEEDS_MALAYALAM_REVIEW"
     },
     "badge": {
       "en": "2-year course",
       "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "kicker": {
+      "en": "Kerala Government syllabus",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "duration": {
+      "en": "2 years",
+      "ml": "2 വർഷം"
     },
     "lead": {
       "en": "Students can now study Kerala Government Plus One and Plus Two from anywhere in the world.",
@@ -1631,10 +1631,6 @@
         }
       }
     ],
-    "featuresH": {
-      "en": "Features",
-      "ml": "NEEDS_MALAYALAM_REVIEW"
-    },
     "features": [
       {
         "en": "Kerala Government syllabus",
@@ -1665,10 +1661,6 @@
         "ml": "NEEDS_MALAYALAM_REVIEW"
       }
     ],
-    "cta": {
-      "en": "Ask about Kerala Plus One and Plus Two",
-      "ml": "NEEDS_MALAYALAM_REVIEW"
-    },
     "whatsapp": {
       "en": "Hi, I'd like to know more about Kerala Government Plus One and Plus Two at Live to Smile Digital Academy.",
       "ml": "NEEDS_MALAYALAM_REVIEW"
