@@ -1580,13 +1580,9 @@
     }
   ],
   "keralaState": {
-    "_help": "Kerala Government Plus One + Plus Two (2-year programme). Text supplied by the academy on 2026-12-16. Shown as a highlighted card in \"What you can study\" on /courses/plus-two.",
+    "_help": "Kerala Government Plus One + Plus Two (2-year programme). Text supplied by the academy on 2026-12-16. A card in \"What you can study\" on /courses/plus-two links to its page, /courses/plus-two/kerala-state.",
     "name": {
       "en": "Kerala Government Plus One + Plus Two",
-      "ml": "NEEDS_MALAYALAM_REVIEW"
-    },
-    "badge": {
-      "en": "2-year course",
       "ml": "NEEDS_MALAYALAM_REVIEW"
     },
     "kicker": {
@@ -1663,6 +1659,30 @@
     ],
     "whatsapp": {
       "en": "Hi, I'd like to know more about Kerala Government Plus One and Plus Two at Live to Smile Digital Academy.",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "yearsK": {
+      "en": "Two years",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "yearsH": {
+      "en": "Plus One,",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "yearsHi": {
+      "en": "then Plus Two.",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "featuresK": {
+      "en": "Features",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "featuresH": {
+      "en": "What you",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "featuresHi": {
+      "en": "get.",
       "ml": "NEEDS_MALAYALAM_REVIEW"
     }
   }

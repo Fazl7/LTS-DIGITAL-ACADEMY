@@ -77,6 +77,10 @@ export const ML_REVIEW = COURSE_DATA.marker;
 export const COURSES = COURSE_DATA.courses;
 export const BOARDS = COURSE_DATA.boards;
 
+/** The Kerala Government Plus One + Plus Two programme page (content in keralaState). */
+export const KERALA_SLUG = "kerala-state";
+export const KERALA_PATH = `/courses/plus-two/${KERALA_SLUG}`;
+
 export const findBoard = (level: string, slug: string) => BOARDS.find((b) => b.level === level && b.slug === slug);
 export const boardPath = (b: Pick<BoardDetail, "level" | "slug">) => `/courses/${b.level}/${b.slug}`;
 /** Courses on this board's page, straight from programmes.ts. */

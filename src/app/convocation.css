@@ -1194,11 +1194,6 @@ html[data-skin="convocation"] .x-cp-hero-note { max-width: 38rem; margin: 0.75re
 /* Kerala Government Plus One + Plus Two: highlighted programme on the Plus Two page */
 html[data-skin="convocation"] .x-cp-badge { display: inline-flex; align-items: center; min-height: 2rem; margin: 0 0 0.75rem; padding: 0.3rem 0.95rem; border-radius: 999px; background: var(--yellow); color: var(--on-yellow); font-weight: 700; font-size: 0.9rem; letter-spacing: 0.02em; }
 html[data-skin="convocation"] .x-lv[data-surface="yellow"] .x-cp-badge { background: var(--on-yellow); color: var(--yellow); }
-html[data-skin="convocation"] .x-cp-hl { border-width: 2.5px; border-color: currentColor; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 20%, transparent); }
-html[data-skin="convocation"] .x-cp-hl .x-cp-badge { margin-bottom: 0.6rem; }
-html[data-skin="convocation"] .x-cp-years { display: grid; gap: 0.5rem; margin: 0 0 0.75rem; padding: 0; list-style: none; font-size: 0.95rem; line-height: 1.5; }
-html[data-skin="convocation"] .x-cp-chips-sm { gap: 0.35rem; margin: 0 0 0.5rem; }
-html[data-skin="convocation"] .x-cp-chips-sm > li { min-height: 1.8rem; padding: 0.2rem 0.7rem; font-size: 0.82rem; }
 html[data-skin="convocation"] .x-cp-link:hover { text-decoration-thickness: 2.5px; }
 html[data-skin="convocation"] .x-cp-features .x-lv-card { display: flex; gap: 0.85rem; align-items: center; }
 html[data-skin="convocation"] .x-cp-features h3 { font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem); }

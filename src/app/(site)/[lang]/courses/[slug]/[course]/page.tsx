@@ -8,10 +8,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { pageMeta } from "@/i18n/meta";
 import { langOf } from "@/i18n/page";
-import { BOARDS, COURSES, COURSE_DATA, boardPath, coursePath, findBoard, findCourse, tx, uniList } from "@/content/courses";
+import { BOARDS, COURSES, COURSE_DATA, KERALA_PATH, KERALA_SLUG, boardPath, coursePath, findBoard, findCourse, tx, uniList } from "@/content/courses";
 import { programmes } from "@/content/programmes";
 import { CoursePage } from "@/components/x/CoursePage";
 import { BoardPage } from "@/components/x/BoardPage";
+import { KeralaPage } from "@/components/x/KeralaPage";
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -19,11 +20,16 @@ export const dynamicParams = false;
 export const generateStaticParams = ({ params }: { params: { lang: string; slug: string } }) => [
   ...COURSES.filter((c) => c.level === params.slug).map((c) => ({ course: c.slug })),
   ...BOARDS.filter((b) => b.level === params.slug).map((b) => ({ course: b.slug })),
+  ...(params.slug === "plus-two" ? [{ course: KERALA_SLUG }] : []),
 ];
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/courses/[slug]/[course]">): Promise<Metadata> {
   const lang = await langOf(params);
   const { slug, course } = await params;
+  if (slug === "plus-two" && course === KERALA_SLUG) {
+    const k = COURSE_DATA.keralaState;
+    return pageMeta(lang, KERALA_PATH, tx(COURSE_DATA.labels.boardMetaTitle, lang).replace("{course}", tx(k.name, lang)), tx(k.lead, lang));
+  }
   const b = findBoard(slug, course);
   if (b) return pageMeta(lang, boardPath(b), tx(COURSE_DATA.labels.boardMetaTitle, lang).replace("{course}", tx(b.name, lang)), programmes[b.programme].summary[lang]);
   const c = findCourse(slug, course);
@@ -35,6 +41,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/courses/[s
 export default async function CourseDetailPage({ params }: PageProps<"/[lang]/courses/[slug]/[course]">) {
   const lang = await langOf(params);
   const { slug, course } = await params;
+  if (slug === "plus-two" && course === KERALA_SLUG) return <KeralaPage lang={lang} />;
   const b = findBoard(slug, course);
   if (b) return <BoardPage lang={lang} board={b} />;
   const c = findCourse(slug, course);

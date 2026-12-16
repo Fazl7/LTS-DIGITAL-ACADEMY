@@ -14,7 +14,7 @@ import { siteCopy } from "@/content/copy/site";
 import { bodies } from "@/content/bodies";
 import { DEGREE_DOCUMENTS, DOCS_NOTE, END_TO_END, METHOD, programmes } from "@/content/programmes";
 import { LEVEL_SLUGS, LEVELS, levelCourses, levelWaText, type LevelSlug } from "@/content/levels";
-import { COURSE_DATA, boardForCard, boardPath, courseForCard, coursePath, courseWaText, newOfferings, tx } from "@/content/courses";
+import { COURSE_DATA, KERALA_PATH, boardForCard, boardPath, courseForCard, coursePath, courseWaText, newOfferings, tx } from "@/content/courses";
 import { T } from "./CoursePage";
 import { rules } from "@/lib/checker/engine";
 import { checkedOnLabel } from "@/lib/content/publish";
@@ -216,38 +216,17 @@ export function LevelPage({ lang, level }: { lang: Lang; level: LevelSlug }) {
                 </li>
               );
             })}
-            {/* Plus Two only: the Kerala Government Plus One + Plus Two programme, a 2-year course, highlighted */}
+            {/* Plus Two only: the Kerala Government Plus One + Plus Two programme (2 years); details on its own page */}
             {kerala && (
-              <li className="x-lv-card x-cp-hl">
-                <p className="x-cp-badge">
-                  <T v={kerala.badge} lang={lang} />
-                </p>
+              <li className="x-lv-card">
                 <h3>
-                  <T v={kerala.name} lang={lang} />
+                  <a href={L(KERALA_PATH)} className="x-cp-link">
+                    <T v={kerala.name} lang={lang} />
+                  </a>
                 </h3>
                 <p className="x-small">
                   <T v={kerala.kicker} lang={lang} /> · {kerala.duration[lang]}
                 </p>
-                <p className="x-cp-card-note">
-                  <T v={kerala.lead} lang={lang} />
-                </p>
-                <ul className="x-cp-years">
-                  {kerala.years.map((y) => (
-                    <li key={y.name.en}>
-                      <b>
-                        <T v={y.tag} lang={lang} />: <T v={y.name} lang={lang} />
-                      </b>{" "}
-                      <T v={y.body} lang={lang} />
-                    </li>
-                  ))}
-                </ul>
-                <ul className="x-cp-chips x-cp-chips-sm">
-                  {kerala.features.map((f) => (
-                    <li key={f.en}>
-                      <T v={f} lang={lang} />
-                    </li>
-                  ))}
-                </ul>
                 <a className="x-lv-ask" href={whatsappHref(tx(kerala.whatsapp, lang))} target="_blank" rel="noopener noreferrer">
                   <WaIcon /> {t.askCourse}
                 </a>

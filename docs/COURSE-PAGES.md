@@ -52,7 +52,7 @@ Each fact below is shown on the page with its source link and the date it was ch
 
 ## Kerala Government Plus One + Plus Two
 
-The sixth card in "What you can study" on `/courses/plus-two`, highlighted with a thicker border and a "2-year course" badge. It shows Year 1 (Plus One), Year 2 (Plus Two), the features and an "Ask on WhatsApp" link. The text was supplied by the academy on 2026-12-16 and lives in `keralaState` in `content/courses.json`. All its Malayalam is marked for review except "Plus One", "Plus Two" and "Live classes".
+A normal card in "What you can study" on `/courses/plus-two` ("Kerala Government syllabus · 2 years") links to its own page, `/courses/plus-two/kerala-state` (`src/components/x/KeralaPage.tsx`). The page has a hero, the two years, features, How it works, FAQ (the general site FAQ, without the NIOS and exam-centre questions), related routes and a CTA. The text was supplied by the academy on 2026-12-16 and lives in `keralaState` in `content/courses.json`. All its Malayalam is marked for review except "Plus One", "Plus Two" and "Live classes".
 
 ## Cards without a course page
 
