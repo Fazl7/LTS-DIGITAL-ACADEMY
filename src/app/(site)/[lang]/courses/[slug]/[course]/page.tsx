@@ -6,6 +6,7 @@
  */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { LANGS } from "@/i18n/config";
 import { pageMeta } from "@/i18n/meta";
 import { langOf } from "@/i18n/page";
 import { BOARDS, COURSES, COURSE_DATA, KERALA_PATH, KERALA_SLUG, boardPath, coursePath, findBoard, findCourse, tx, uniList } from "@/content/courses";
@@ -16,12 +17,18 @@ import { KeralaPage } from "@/components/x/KeralaPage";
 
 export const revalidate = 3600;
 export const dynamicParams = false;
-/** Runs once per parent { lang, slug }: only the four level slugs have children. */
-export const generateStaticParams = ({ params }: { params: { lang: string; slug: string } }) => [
-  ...COURSES.filter((c) => c.level === params.slug).map((c) => ({ course: c.slug })),
-  ...BOARDS.filter((b) => b.level === params.slug).map((b) => ({ course: b.slug })),
-  ...(params.slug === "plus-two" ? [{ course: KERALA_SLUG }] : []),
-];
+/**
+ * Every { lang, slug, course } is listed here, "bottom up". The parent
+ * /courses/[slug] renders dynamically, so it does not hand its params down;
+ * filtering on a parent param built zero pages, and with dynamicParams off
+ * every course page was a 404 in production.
+ */
+export const generateStaticParams = () =>
+  LANGS.flatMap((lang) => [
+    ...COURSES.map((c) => ({ lang, slug: c.level, course: c.slug })),
+    ...BOARDS.map((b) => ({ lang, slug: b.level, course: b.slug })),
+    { lang, slug: "plus-two", course: KERALA_SLUG },
+  ]);
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/courses/[slug]/[course]">): Promise<Metadata> {
   const lang = await langOf(params);
