@@ -1,0 +1,1179 @@
+{
+  "_help": "One file for every course detail page (/courses/degree/<slug>, /courses/pg/<slug>). Source: public/images/brochure/Live_to_Smile_Admission_Courses.docx. Every text has en and ml; \"NEEDS_MALAYALAM_REVIEW\" in ml means the page shows the English until a reviewed Malayalam string replaces it. universities[].siteCourse names the course card that already exists on the site (its duration is shown); null means a new offering added from the brochure (no duration shown until supplied). body links a university to src/content/bodies.ts; null means it is not listed there yet. Fees, durations, syllabus, exam dates and approval wording are deliberately absent: do not add them without a source.",
+  "marker": "NEEDS_MALAYALAM_REVIEW",
+  "documents": {
+    "degree": [
+      {
+        "en": "SSLC certificate",
+        "ml": "SSLC സർട്ടിഫിക്കറ്റ്"
+      },
+      {
+        "en": "+2 certificate",
+        "ml": "പ്ലസ് ടു സർട്ടിഫിക്കറ്റ്"
+      },
+      {
+        "en": "Passport size photo",
+        "ml": "പാസ്പോർട്ട് സൈസ് ഫോട്ടോ"
+      },
+      {
+        "en": "ID proof",
+        "ml": "തിരിച്ചറിയൽ രേഖ"
+      },
+      {
+        "en": "Signature",
+        "ml": "ഒപ്പ്"
+      }
+    ],
+    "pg": [
+      {
+        "en": "SSLC certificate",
+        "ml": "SSLC സർട്ടിഫിക്കറ്റ്"
+      },
+      {
+        "en": "+2 certificate",
+        "ml": "പ്ലസ് ടു സർട്ടിഫിക്കറ്റ്"
+      },
+      {
+        "en": "Degree mark sheet and certificate",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      },
+      {
+        "en": "Passport size photo",
+        "ml": "പാസ്പോർട്ട് സൈസ് ഫോട്ടോ"
+      },
+      {
+        "en": "ID proof",
+        "ml": "തിരിച്ചറിയൽ രേഖ"
+      },
+      {
+        "en": "Signature",
+        "ml": "ഒപ്പ്"
+      }
+    ],
+    "pgNote": {
+      "en": "Please confirm with the university before applying.",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    }
+  },
+  "plusTwoLine": {
+    "en": "Don't have your +2 yet? Complete it in just 6 months, then join a degree.",
+    "ml": "NEEDS_MALAYALAM_REVIEW"
+  },
+  "features": [
+    {
+      "en": "Join from home",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    {
+      "en": "Qualified faculties",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    {
+      "en": "Live classes",
+      "ml": "ലൈവ് ക്ലാസുകൾ"
+    },
+    {
+      "en": "Skill enhancement programmes",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    {
+      "en": "Previous question analysis",
+      "ml": "മുൻ ചോദ്യപേപ്പർ വിശകലനം"
+    },
+    {
+      "en": "Spoken English",
+      "ml": "സ്പോക്കൺ ഇംഗ്ലീഷ്"
+    },
+    {
+      "en": "Study materials provided",
+      "ml": "പഠന സാമഗ്രികൾ"
+    },
+    {
+      "en": "Plus Two in 6 months, then join a degree",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    }
+  ],
+  "whatsappText": {
+    "en": "Hi, I'd like to know more about {course} ({university}) at Live to Smile Digital Academy.",
+    "ml": "NEEDS_MALAYALAM_REVIEW"
+  },
+  "whatsappTextCourse": {
+    "en": "Hi, I'd like to know more about {course} at Live to Smile Digital Academy.",
+    "ml": "NEEDS_MALAYALAM_REVIEW"
+  },
+  "labels": {
+    "heroHi": {
+      "en": "online.",
+      "ml": "ഓൺലൈനായി."
+    },
+    "applyWa": {
+      "en": "Apply on WhatsApp",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "callNow": {
+      "en": "Call now",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "aboutK": {
+      "en": "About this course",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "aboutH": {
+      "en": "What you",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "aboutHi": {
+      "en": "will learn.",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "chips": {
+      "careers": {
+        "en": "Where it can lead",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      },
+      "useful": {
+        "en": "Useful for",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      },
+      "ideal": {
+        "en": "Who is this for",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      }
+    },
+    "uniK": {
+      "en": "Universities",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "uniH": {
+      "en": "Choose your",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "uniHi": {
+      "en": "university.",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "docsK": {
+      "en": "What you need to apply",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "docsH": {
+      "en": "What you need",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "docsHi": {
+      "en": "to apply.",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "degreeNeeds": {
+      "en": "Degree courses need +2.",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "pgNeeds": {
+      "en": "PG courses need a degree.",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "plusTwoLink": {
+      "en": "See Plus Two",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "whyK": {
+      "en": "Why Live to Smile",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "whyH": {
+      "en": "Why learn with",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "whyHi": {
+      "en": "Live to Smile.",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "relatedK": {
+      "en": "Related courses",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "relatedH": {
+      "en": "You may also",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "relatedHi": {
+      "en": "like.",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "nextLevel": {
+      "en": "Next step",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "endH": {
+      "en": "Free demo",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "endHi": {
+      "en": "and guidance.",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "endSub": {
+      "en": "Tell us the course and the university you have in mind. A counsellor replies with the next steps.",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    },
+    "metaTitle": {
+      "en": "{course} online: {universities}",
+      "ml": "NEEDS_MALAYALAM_REVIEW"
+    }
+  },
+  "courses": [
+    {
+      "slug": "ba-english",
+      "level": "degree",
+      "name": {
+        "en": "BA English",
+        "ml": "BA ഇംഗ്ലീഷ്"
+      },
+      "summary": {
+        "en": "Explore English literature, language and communication skills.",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      },
+      "about": {
+        "en": "Explore English literature, language and communication skills. Builds strong reading, writing and speaking abilities.",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      },
+      "chipsKind": "careers",
+      "chips": [
+        {
+          "en": "Teaching",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        },
+        {
+          "en": "Content writing",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        },
+        {
+          "en": "Media",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        },
+        {
+          "en": "Civil service preparation",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        }
+      ],
+      "universities": [
+        {
+          "id": "ignou",
+          "body": "ignou",
+          "name": {
+            "en": "IGNOU",
+            "ml": "IGNOU"
+          },
+          "siteCourse": "BA English"
+        },
+        {
+          "id": "subharti",
+          "body": "svsu",
+          "name": {
+            "en": "Subharti University",
+            "ml": "സുഭാർതി യൂണിവേഴ്സിറ്റി"
+          },
+          "siteCourse": null
+        }
+      ],
+      "related": [
+        "ma-english",
+        "ba-history",
+        "ba-sociology"
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "Which universities offer BA English?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "BA English is offered by IGNOU and Subharti University.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What will I study in BA English?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "Explore English literature, language and communication skills. Builds strong reading, writing and speaking abilities.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What can BA English lead to?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "It suits careers in teaching, content writing, media and civil service preparation.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What do I need to join BA English?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "You need to have passed +2. Don't have your +2 yet? Complete it in just 6 months, then join a degree.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "Which documents do I need to apply for BA English?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "SSLC certificate, +2 certificate, passport size photo, ID proof and signature.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ba-history",
+      "level": "degree",
+      "name": {
+        "en": "BA History",
+        "ml": "BA ഹിസ്റ്ററി"
+      },
+      "summary": {
+        "en": "Indian and world history, culture and heritage.",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      },
+      "about": {
+        "en": "Indian and world history, culture and heritage. Develops analytical and research skills.",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      },
+      "chipsKind": "careers",
+      "chips": [
+        {
+          "en": "Teaching",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        },
+        {
+          "en": "PSC exams",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        },
+        {
+          "en": "Civil services",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        },
+        {
+          "en": "Research",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        }
+      ],
+      "universities": [
+        {
+          "id": "ignou",
+          "body": "ignou",
+          "name": {
+            "en": "IGNOU",
+            "ml": "IGNOU"
+          },
+          "siteCourse": null
+        },
+        {
+          "id": "calicut",
+          "body": "calicut",
+          "name": {
+            "en": "University of Calicut",
+            "ml": "കാലിക്കറ്റ് സർവകലാശാല"
+          },
+          "siteCourse": "BA History (Honours)"
+        }
+      ],
+      "related": [
+        "ba-english",
+        "ba-sociology"
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "Which universities offer BA History?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "BA History is offered by IGNOU and University of Calicut.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What will I study in BA History?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "Indian and world history, culture and heritage. Develops analytical and research skills.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What can BA History lead to?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "It suits teaching, PSC exams, civil services and research.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What do I need to join BA History?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "You need to have passed +2. Don't have your +2 yet? Complete it in just 6 months, then join a degree.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "Which documents do I need to apply for BA History?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "SSLC certificate, +2 certificate, passport size photo, ID proof and signature.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ba-sociology",
+      "level": "degree",
+      "name": {
+        "en": "BA Sociology",
+        "ml": "BA സോഷ്യോളജി"
+      },
+      "summary": {
+        "en": "Society, culture, social change and institutions.",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      },
+      "about": {
+        "en": "Society, culture, social change and institutions.",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      },
+      "chipsKind": "useful",
+      "chips": [
+        {
+          "en": "Social work",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        },
+        {
+          "en": "NGOs",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        },
+        {
+          "en": "Competitive exams",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        }
+      ],
+      "universities": [
+        {
+          "id": "ignou",
+          "body": "ignou",
+          "name": {
+            "en": "IGNOU",
+            "ml": "IGNOU"
+          },
+          "siteCourse": "BA Sociology"
+        },
+        {
+          "id": "calicut",
+          "body": "calicut",
+          "name": {
+            "en": "University of Calicut",
+            "ml": "കാലിക്കറ്റ് സർവകലാശാല"
+          },
+          "siteCourse": "BA Sociology (Honours)"
+        }
+      ],
+      "related": [
+        "ba-english",
+        "ba-history"
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "Which universities offer BA Sociology?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "BA Sociology is offered by IGNOU and University of Calicut.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What will I study in BA Sociology?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "Society, culture, social change and institutions.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What can BA Sociology lead to?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "It is useful for social work, NGOs and competitive exams.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What do I need to join BA Sociology?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "You need to have passed +2. Don't have your +2 yet? Complete it in just 6 months, then join a degree.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "Which documents do I need to apply for BA Sociology?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "SSLC certificate, +2 certificate, passport size photo, ID proof and signature.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "bba",
+      "level": "degree",
+      "name": {
+        "en": "BBA",
+        "ml": "BBA"
+      },
+      "summary": {
+        "en": "Business management, marketing and finance.",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      },
+      "about": {
+        "en": "Business management, marketing and finance. A strong foundation for management careers and for an MBA later.",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      },
+      "chipsKind": "careers",
+      "chips": [
+        {
+          "en": "Management careers",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        },
+        {
+          "en": "An MBA later",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        }
+      ],
+      "universities": [
+        {
+          "id": "ignou",
+          "body": "ignou",
+          "name": {
+            "en": "IGNOU",
+            "ml": "IGNOU"
+          },
+          "siteCourse": "BBA"
+        },
+        {
+          "id": "subharti",
+          "body": "svsu",
+          "name": {
+            "en": "Subharti University",
+            "ml": "സുഭാർതി യൂണിവേഴ്സിറ്റി"
+          },
+          "siteCourse": "BBA"
+        }
+      ],
+      "related": [
+        "mba",
+        "bcom",
+        "ba-english"
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "Which universities offer BBA?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "BBA is offered by IGNOU and Subharti University.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What will I study in BBA?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "Business management, marketing and finance. A strong foundation for management careers and for an MBA later.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What can BBA lead to?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "It gives a strong foundation for management careers and for an MBA later.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What do I need to join BBA?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "You need to have passed +2. Don't have your +2 yet? Complete it in just 6 months, then join a degree.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "Which documents do I need to apply for BBA?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "SSLC certificate, +2 certificate, passport size photo, ID proof and signature.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "bcom",
+      "level": "degree",
+      "name": {
+        "en": "B.Com",
+        "ml": "B.Com"
+      },
+      "summary": {
+        "en": "Accounting, finance, taxation and business studies.",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      },
+      "about": {
+        "en": "Accounting, finance, taxation and business studies.",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      },
+      "chipsKind": "careers",
+      "chips": [
+        {
+          "en": "Banking",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        },
+        {
+          "en": "Accounting",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        },
+        {
+          "en": "Commerce jobs",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        }
+      ],
+      "universities": [
+        {
+          "id": "ignou",
+          "body": "ignou",
+          "name": {
+            "en": "IGNOU",
+            "ml": "IGNOU"
+          },
+          "siteCourse": "BCom"
+        },
+        {
+          "id": "subharti",
+          "body": "svsu",
+          "name": {
+            "en": "Subharti University",
+            "ml": "സുഭാർതി യൂണിവേഴ്സിറ്റി"
+          },
+          "siteCourse": "BCom"
+        },
+        {
+          "id": "andhra",
+          "body": null,
+          "name": {
+            "en": "Andhra University",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "siteCourse": null
+        }
+      ],
+      "related": [
+        "mcom",
+        "bba",
+        "ba-english"
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "Which universities offer B.Com?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "B.Com is offered by IGNOU, Subharti University and Andhra University.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What will I study in B.Com?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "Accounting, finance, taxation and business studies.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What can B.Com lead to?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "It suits careers in banking, accounting and other commerce jobs.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What do I need to join B.Com?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "You need to have passed +2. Don't have your +2 yet? Complete it in just 6 months, then join a degree.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "Which documents do I need to apply for B.Com?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "SSLC certificate, +2 certificate, passport size photo, ID proof and signature.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ma-english",
+      "level": "pg",
+      "name": {
+        "en": "MA English",
+        "ml": "MA ഇംഗ്ലീഷ്"
+      },
+      "summary": {
+        "en": "Deeper English literature, literary criticism and linguistics.",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      },
+      "about": {
+        "en": "Deeper English literature, literary criticism and linguistics.",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      },
+      "chipsKind": "ideal",
+      "chips": [
+        {
+          "en": "Teachers",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        },
+        {
+          "en": "Lecturers",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        },
+        {
+          "en": "Researchers",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        }
+      ],
+      "universities": [
+        {
+          "id": "ignou",
+          "body": "ignou",
+          "name": {
+            "en": "IGNOU",
+            "ml": "IGNOU"
+          },
+          "siteCourse": "MA English"
+        },
+        {
+          "id": "andhra",
+          "body": null,
+          "name": {
+            "en": "Andhra University",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "siteCourse": null
+        }
+      ],
+      "related": [
+        "mcom",
+        "mba"
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "Which universities offer MA English?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "MA English is offered by IGNOU and Andhra University.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What will I study in MA English?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "Deeper English literature, literary criticism and linguistics.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What can MA English lead to?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "It is ideal for those who want to become teachers, lecturers or researchers.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What do I need to join MA English?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "You need a degree.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "Which documents do I need to apply for MA English?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "SSLC certificate, +2 certificate, degree mark sheet and certificate, passport size photo, ID proof and signature. Please confirm with the university before applying.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "mcom",
+      "level": "pg",
+      "name": {
+        "en": "M.Com",
+        "ml": "M.Com"
+      },
+      "summary": {
+        "en": "Advanced accounting, finance and management.",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      },
+      "about": {
+        "en": "Advanced accounting, finance and management.",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      },
+      "chipsKind": "careers",
+      "chips": [
+        {
+          "en": "Finance careers",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        },
+        {
+          "en": "Teaching",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        },
+        {
+          "en": "Higher studies",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        }
+      ],
+      "universities": [
+        {
+          "id": "ignou",
+          "body": "ignou",
+          "name": {
+            "en": "IGNOU",
+            "ml": "IGNOU"
+          },
+          "siteCourse": "MCom"
+        }
+      ],
+      "related": [
+        "mba",
+        "ma-english"
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "Which universities offer M.Com?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "M.Com is offered by IGNOU.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What will I study in M.Com?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "Advanced accounting, finance and management.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What can M.Com lead to?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "It suits finance careers, teaching and higher studies.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What do I need to join M.Com?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "You need a degree.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "Which documents do I need to apply for M.Com?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "SSLC certificate, +2 certificate, degree mark sheet and certificate, passport size photo, ID proof and signature. Please confirm with the university before applying.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "mba",
+      "level": "pg",
+      "name": {
+        "en": "MBA",
+        "ml": "MBA"
+      },
+      "summary": {
+        "en": "Management, leadership, HR, marketing and finance.",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      },
+      "about": {
+        "en": "Management, leadership, HR, marketing and finance.",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      },
+      "chipsKind": "careers",
+      "chips": [
+        {
+          "en": "Corporate roles",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        },
+        {
+          "en": "Managerial roles",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        }
+      ],
+      "universities": [
+        {
+          "id": "ignou",
+          "body": "ignou",
+          "name": {
+            "en": "IGNOU",
+            "ml": "IGNOU"
+          },
+          "siteCourse": "MBA"
+        },
+        {
+          "id": "subharti",
+          "body": "svsu",
+          "name": {
+            "en": "Subharti University",
+            "ml": "സുഭാർതി യൂണിവേഴ്സിറ്റി"
+          },
+          "siteCourse": null
+        }
+      ],
+      "related": [
+        "ma-hrm",
+        "mcom"
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "Which universities offer MBA?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "MBA is offered by IGNOU and Subharti University.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What will I study in MBA?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "Management, leadership, HR, marketing and finance.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What can MBA lead to?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "It prepares you for corporate and managerial roles.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What do I need to join MBA?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "You need a degree.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "Which documents do I need to apply for MBA?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "SSLC certificate, +2 certificate, degree mark sheet and certificate, passport size photo, ID proof and signature. Please confirm with the university before applying.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ma-hrm",
+      "level": "pg",
+      "name": {
+        "en": "MA HRM",
+        "ml": "MA HRM"
+      },
+      "summary": {
+        "en": "Human resource management: recruitment, training and employee relations.",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      },
+      "about": {
+        "en": "Human resource management: recruitment, training and employee relations.",
+        "ml": "NEEDS_MALAYALAM_REVIEW"
+      },
+      "chipsKind": "careers",
+      "chips": [
+        {
+          "en": "HR roles",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        },
+        {
+          "en": "Corporate roles",
+          "ml": "NEEDS_MALAYALAM_REVIEW"
+        }
+      ],
+      "universities": [
+        {
+          "id": "andhra",
+          "body": null,
+          "name": {
+            "en": "Andhra University",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "siteCourse": null
+        }
+      ],
+      "related": [
+        "mba",
+        "ma-english"
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "Which universities offer MA HRM?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "MA HRM is offered by Andhra University.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What will I study in MA HRM?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "Human resource management: recruitment, training and employee relations.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What can MA HRM lead to?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "It suits HR and corporate roles.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "What do I need to join MA HRM?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "You need a degree.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        },
+        {
+          "q": {
+            "en": "Which documents do I need to apply for MA HRM?",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          },
+          "a": {
+            "en": "SSLC certificate, +2 certificate, degree mark sheet and certificate, passport size photo, ID proof and signature. Please confirm with the university before applying.",
+            "ml": "NEEDS_MALAYALAM_REVIEW"
+          }
+        }
+      ]
+    }
+  ]
+}

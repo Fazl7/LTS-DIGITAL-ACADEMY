@@ -1179,6 +1179,22 @@ html[data-skin="convocation"] .x-lv-end .x-lead { margin-inline: auto; }
 html[data-skin="convocation"] .x-lv-end .x-cta-row { justify-content: center; }
 html[data-skin="convocation"] .x-lv .x-cta-row:has(.x-lv-ask) { align-items: center; gap: 1rem 1.5rem; }
 
+/* course detail pages (CoursePage.tsx): existing tokens only, currentColor follows each surface */
+html[data-skin="convocation"] .x-lv-hero .x-cp-crumbs ol { color: inherit; opacity: 0.85; }
+html[data-skin="convocation"] .x-lv-hero .x-cp-crumbs a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+html[data-skin="convocation"] .x-cp-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+html[data-skin="convocation"] .x-cp-chips > li { display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0.35rem 0.95rem; border: 1.5px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: 999px; font-weight: 600; font-size: 0.95rem; line-height: 1.3; }
+html[data-skin="convocation"] .x-lv-hero .x-cp-chips { margin-bottom: 0.5rem; }
+html[data-skin="convocation"] .x-cp-block { margin-top: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+html[data-skin="convocation"] .x-cp-sub { margin: 0; font-family: var(--font-display); font-size: clamp(1.15rem, 1rem + 0.5vw, 1.35rem); }
+html[data-skin="convocation"] .x-cp-note { max-width: 48rem; margin: clamp(1.5rem, 1rem + 1.5vw, 2.25rem) 0 0; font-weight: 600; line-height: 1.55; }
+html[data-skin="convocation"] .x-cp-note a, html[data-skin="convocation"] .x-cp-link { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+html[data-skin="convocation"] .x-cp-link:hover { text-decoration-thickness: 2.5px; }
+html[data-skin="convocation"] .x-cp-features .x-lv-card { display: flex; gap: 0.85rem; align-items: center; }
+html[data-skin="convocation"] .x-cp-features h3 { font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem); }
+html[data-skin="convocation"] .x-lv[data-surface="yellow"] .x-btn-ghost { color: var(--on-yellow) !important; border-color: var(--on-yellow); }
+html[data-skin="convocation"] .x-lv[data-surface="yellow"] .x-btn-ghost::before { background: rgb(0 0 0 / 0.08); }
+
 /* footer: brand + four link columns on desktop, two on tablet, one on phones */
 @media (min-width: 64rem) { html[data-skin="convocation"] .x-foot-grid { grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr)); gap: 2.5rem; } }
 html[data-skin="convocation"] .x-foot-col ul { gap: 0.1rem; margin: 0; padding: 0; list-style: none; }

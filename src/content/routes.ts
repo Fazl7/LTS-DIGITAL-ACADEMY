@@ -5,6 +5,7 @@
  */
 import { PROGRAMME_SLUGS } from "./programmes";
 import { LEVEL_SLUGS } from "./levels";
+import { COURSES, coursePath } from "./courses";
 
 export const STATIC_ROUTES = [
   "/",
@@ -17,6 +18,7 @@ export const STATIC_ROUTES = [
   "/courses",
   ...PROGRAMME_SLUGS.map((s) => `/courses/${s}`),
   ...LEVEL_SLUGS.map((s) => `/courses/${s}`),
+  ...COURSES.map(coursePath),
   "/fees",
   "/free-demo-class",
   "/resources",

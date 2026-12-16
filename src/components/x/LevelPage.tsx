@@ -14,6 +14,7 @@ import { siteCopy } from "@/content/copy/site";
 import { bodies } from "@/content/bodies";
 import { DEGREE_DOCUMENTS, DOCS_NOTE, END_TO_END, METHOD, programmes } from "@/content/programmes";
 import { LEVEL_SLUGS, LEVELS, levelCourses, levelWaText, type LevelSlug } from "@/content/levels";
+import { COURSE_DATA, courseForCard, coursePath, courseWaText, newOfferings, tr, tx } from "@/content/courses";
 import { rules } from "@/lib/checker/engine";
 import { checkedOnLabel } from "@/lib/content/publish";
 import { getBatches, getStories } from "@/lib/trust";
@@ -29,14 +30,14 @@ import { WaIcon, type Surface } from "./sections";
 const CYCLE: Surface[] = ["yellow", "black", "red"];
 
 /** Hero colour first, then the three colours in turn; the last is never yellow (the footer is). */
-function surfaces(hero: Surface, count: number): Surface[] {
+export function surfaces(hero: Surface, count: number): Surface[] {
   const start = CYCLE.indexOf(hero);
   const out = Array.from({ length: count }, (_, i) => CYCLE[(start + i) % 3]);
   if (out[count - 1] === "yellow") out[count - 1] = out[count - 2] === "black" ? "red" : "black";
   return out;
 }
 
-function WaBtn({ href, children, size = "lg" }: { href: string; children: ReactNode; size?: "md" | "lg" }) {
+export function WaBtn({ href, children, size = "lg" }: { href: string; children: ReactNode; size?: "md" | "lg" }) {
   return (
     <a className={`x-btn x-btn-primary x-btn-${size} x-ripple`} href={href} target="_blank" rel="noopener noreferrer">
       <span className="x-btn-label">{children}</span>
@@ -47,7 +48,7 @@ function WaBtn({ href, children, size = "lg" }: { href: string; children: ReactN
   );
 }
 
-function Sec({ id, surface, children, className = "" }: { id: string; surface: Surface; children: ReactNode; className?: string }) {
+export function Sec({ id, surface, children, className = "" }: { id: string; surface: Surface; children: ReactNode; className?: string }) {
   return (
     <section id={id} className={`x-sec x-lv ${className}`} data-surface={surface} aria-labelledby={`${id}-title`}>
       <div className="x-wrap">{children}</div>
@@ -64,6 +65,8 @@ export function LevelPage({ lang, level }: { lang: Lang; level: LevelSlug }) {
   const name = info.full[lang];
   const wa = whatsappHref(levelWaText(lang, name));
   const courses = levelCourses(level);
+  const uniLevel = level === "degree" || level === "pg" ? level : null;
+  const extra = uniLevel ? newOfferings(uniLevel) : [];
 
   const seen = new Set<string>();
   const slots = [...new Set(courses.map((c) => c.programme))]
@@ -109,6 +112,11 @@ export function LevelPage({ lang, level }: { lang: Lang; level: LevelSlug }) {
           <Kicker>{t.kicker}</Kicker>
           <Title as="h1" id="hero-title" a={info.name[lang]} hi={lang === "ml" ? "ഓൺലൈനായി." : "online."} className="x-lv-h1" />
           <p className="x-lead">{info.promise[lang]}</p>
+          {level === "plus-two" && (
+            <p className="x-cp-note" lang={tr(COURSE_DATA.plusTwoLine, lang).fallback ? "en" : undefined}>
+              {tr(COURSE_DATA.plusTwoLine, lang).text}
+            </p>
+          )}
           <div className="x-cta-row">
             <WaBtn href={wa}>{t.wa}</WaBtn>
           </div>
@@ -143,13 +151,32 @@ export function LevelPage({ lang, level }: { lang: Lang; level: LevelSlug }) {
           <ul className="x-lv-courses">
             {courses.map(({ programme, course }) => {
               const cname = course.name[lang];
+              const detail = uniLevel ? courseForCard(uniLevel, course.body, course.name.en) : undefined;
               return (
                 <li key={`${programme}-${course.name.en}`} className="x-lv-card">
-                  <h3>{cname}</h3>
+                  <h3>{detail ? <a href={L(coursePath(detail))} className="x-cp-link">{cname}</a> : cname}</h3>
                   <p className="x-small">
                     {bodies[course.body].short} · {course.duration[lang]}
                   </p>
                   <a className="x-lv-ask" href={whatsappHref(levelWaText(lang, `${cname} (${bodies[course.body].short})`))} target="_blank" rel="noopener noreferrer">
+                    <WaIcon /> {t.askCourse}
+                  </a>
+                </li>
+              );
+            })}
+            {/* Offerings from the admission brochure that had no card yet; no duration until one is supplied. */}
+            {extra.map(({ course: c, university: u }) => {
+              const cname = tx(c.name, lang);
+              const uname = tx(u.name, lang);
+              return (
+                <li key={`${c.slug}-${u.id}`} className="x-lv-card">
+                  <h3>
+                    <a href={L(coursePath(c))} className="x-cp-link">
+                      {cname}
+                    </a>
+                  </h3>
+                  <p className="x-small">{uname}</p>
+                  <a className="x-lv-ask" href={whatsappHref(courseWaText(lang, c, u))} target="_blank" rel="noopener noreferrer">
                     <WaIcon /> {t.askCourse}
                   </a>
                 </li>
